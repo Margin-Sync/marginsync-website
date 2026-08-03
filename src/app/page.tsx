@@ -109,9 +109,7 @@ function Hero() {
           {hasHero ? (
             <Shot name="hero" alt="Margin syncing Apple Notes to Notion" priority />
           ) : (
-            <div className="force-dark">
-              <SyncDemo />
-            </div>
+            <SyncDemo />
           )}
         </div>
       </div>
@@ -176,9 +174,7 @@ function SyncStory() {
         />
 
         <div className="mt-14">
-          <div className="force-dark">
-            <SyncDemo forceMotion />
-          </div>
+          <SyncDemo forceMotion />
         </div>
       </div>
     </section>
@@ -247,7 +243,7 @@ function InTheApp() {
 
 function FeatureVisual({ kind }: { kind: "folders" | "menubar" | "issues" }) {
   return (
-    <div className="force-dark overflow-hidden rounded-lg border border-line-2 bg-card shadow-[0_28px_90px_-40px_rgba(0,0,0,0.78)]">
+    <div className="overflow-hidden rounded-lg border border-line-2 bg-card shadow-[0_28px_90px_-40px_rgba(0,0,0,0.78)]">
       <div className="flex items-center gap-2 border-b border-line bg-surface px-4 py-3">
         <span className="h-[11px] w-[11px] rounded-full bg-[#ff5f57]" />
         <span className="h-[11px] w-[11px] rounded-full bg-[#febc2e]" />
