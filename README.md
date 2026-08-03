@@ -1,13 +1,8 @@
 # marginsync.app
 
-Marketing site for **Margin** - the macOS app that syncs Apple Notes to Notion.
+Marketing site for **Margin**, the macOS app that syncs Apple Notes to Notion.
 
-Not to be confused with [margin9.com](https://margin9.com), which is a separate
-project that happens to share the name.
-
-## Stack
-
-Next.js 16 (App Router, Turbopack) - React 19 - Tailwind CSS v4 - TypeScript.
+## Running it
 
 ```bash
 npm install
@@ -15,90 +10,73 @@ npm run dev      # http://localhost:3000
 npm run build
 ```
 
-## Brand
+Next.js 16 (App Router), React 19, Tailwind CSS v4, TypeScript.
 
-Sourced from the app monorepo (`packages/core/brand/README.md` and
-`apps/sync/src/styles/tokens.css`) - **green `#40C558` on ink `#14131A`**, the
-aperture mark, Newsreader for display, Inter for body, JetBrains Mono for labels.
-All tokens live in `src/app/globals.css`. Dark is the default; light is opt-in
-and persisted to `localStorage` under `margin-theme`.
+## Where things live
 
-> The gold `#FFC233` palette in the monorepo's `packages/core/design-system/colors.ts`
-> is dead. Don't reintroduce it.
+| What | Where |
+| --- | --- |
+| Every fact the site repeats | `src/lib/site.ts` |
+| Every data-handling claim | `src/lib/privacy.ts` |
+| Design tokens, both themes | `src/app/globals.css` |
+| Product screenshots | `public/shots/` |
 
-## Where the content comes from
-
-`src/lib/site.ts` holds every fact the site repeats (price, sync interval, system
-requirements). Change it there, not in the pages.
+Change facts in `site.ts` rather than in the pages, so two pages can never
+disagree with each other.
 
 The download page reads the **live** GitHub release from
 [`martinoyovo/margin-releases`](https://github.com/martinoyovo/margin-releases)
-via `src/lib/releases.ts`, revalidating hourly - so the version, size and date
-follow whatever `release.sh` last published. If an Intel DMG ever ships, the page
-picks it up on its own.
+via `src/lib/releases.ts`, revalidating hourly, so the version, size and date
+follow whatever the release script last published.
 
-## The positioning
+## Screenshots
 
-Margin is a **struggle-fixer for a problem nobody had solved**, not "another sync
-app" and not an AI product. The whole argument of the homepage is:
+Generated, never taken by hand:
 
-1. You've already tried copy-paste, Zapier, Shortcuts, exporting to a folder.
-2. None of them work because **Apple publishes no Apple Notes API** - that's why
-   Zapier has no trigger for it, and it isn't your fault.
-3. Then straight to the product: what the app looks like, what survives the
-   trip, and why your notes are safe.
+```bash
+cd ../apple-notes-to-notion/apps/sync
+npm run shots
+```
 
-**Do not publish the implementation.** A removed `Pipeline.tsx` section once
-listed the actual sync stages by name, which is a blueprint for cloning the
-product and buys nothing a buyer cares about. Keep public copy at the level of
-"this is harder than it looks, and it's handled". The same applies to change
-detection and attachment de-duplication: describe the outcome, never the method.
-The no-API argument still lives where it converts, in the comparison table and
-the FAQ, without the recipe attached.
+That runs the app's own renderer against invented demo fixtures and writes both
+themes straight into `public/shots/`. Fixtures rather than a real machine
+because these files ship publicly, and capturing a real library would publish
+whatever folder names and note titles happen to be on it.
 
-Don't foreground the AI assistant. It isn't in the shipping build, and it pulls
-the site away from the problem people are actually searching for.
-
-## Claims to keep honest
-
-The copy deliberately describes only what the shipping app does:
-
-- Sync, folders, attachments and soft deletes are **real** and described as such.
-- The AI assistant is **not** in the build. It appears only in the "on the
-  roadmap" section - don't promote it until it ships.
-- Only an arm64 build is published, so the site says Apple silicon.
-- Deleting a note does **not** delete in Notion by default (`deleteRemovedNotes`
-  is off), so the site says "off by default" rather than "deletes are soft".
+The captures are clean app UI. `Shot.tsx` draws the macOS titlebar and traffic
+lights in CSS, so they stay sharp at any size and follow the page theme.
 
 ## The privacy claims are load-bearing
 
-`src/lib/privacy.ts` is the single source for every data-handling statement, and
-each line was read out of the app source rather than written from memory. The
-homepage section and `/privacy` both render from it, so they cannot drift apart.
-If the app's data flow changes, change that file first.
+`src/lib/privacy.ts` is the single source for every data-handling statement on
+the site, and each line was read out of the app source rather than written from
+memory. The homepage trust section and `/privacy` both render from it, so the
+two cannot drift apart.
 
-Two earlier drafts of this site shipped claims that were **false**, and both are
-the kind a technical reader disproves in an afternoon:
+**If the app's data flow changes, change that file first.** For a tool that
+reads private notes, a claim a reader can disprove costs more than whatever it
+was hiding, so the copy states the awkward parts deliberately: folder names do
+reach the server, note titles and bodies never do.
 
-- *"There is no Margin server in the middle."* There is. Supabase holds
-  `note_mappings` / `folder_mappings` / `account_mappings` so a reinstall
-  re-links pages instead of duplicating the library.
-- *"Your notes never leave your Mac."* They leave for Notion the moment you
-  sync, which is the entire product.
+Verify against the app source before repeating any claim here. More than one has
+needed correcting already.
 
-The current copy states the awkward parts on purpose, including that
-`apple_folder_path` means **folder names do reach the server** (note titles and
-bodies never do). Don't quietly smooth that back out: for a tool that reads
-private notes, a disprovable claim costs more than the thing it was hiding.
+## Notes
 
-Verified absent from the app, and therefore claimed on the site: no analytics,
-crash-reporting or ad SDK of any kind, and exactly one macOS permission
-(Automation for Notes). Re-check with a grep before repeating either claim.
+- Dark is the default theme. Light is opt-in and persisted to `localStorage`
+  under `margin-theme`.
+- `/pricing` exists but is unlisted: nothing links to it, it is out of the
+  sitemap, and it is marked `noindex`. To restore it, re-add the nav and footer
+  entries, put it back in `sitemap.ts`, and drop the `robots` block on the page.
+- The site counts page views with Vercel Web Analytics. Cookieless, no profile,
+  and disclosed on `/privacy`. It only reports when hosted on Vercel.
+- The copy avoids the characters `—`, `·` and `→` throughout.
 
 ## Before launch
 
-- [ ] Point `marginsync.app` at this Vercel project
-- [ ] Have the privacy policy and terms reviewed - they're written in good faith
-      from how the app actually behaves, not by a lawyer
-- [ ] Confirm the macOS version floor (currently stated as 11+)
+- [ ] Point `marginsync.app` at the Vercel project
+- [ ] Have the privacy policy and terms reviewed by a lawyer. They are written
+      in good faith from how the app actually behaves, not by one.
+- [ ] Confirm the macOS version floor, currently stated as 11 or later
 - [ ] Set up a real inbox for `hello@marginsync.app`
+- [ ] Click through the five footer social links and confirm they resolve
