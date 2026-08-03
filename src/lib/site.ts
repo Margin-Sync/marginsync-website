@@ -24,7 +24,7 @@ export const site = {
    * a claim a technical reader can disprove is worse than no claim at all.
    */
   description:
-    "Apple ships no Notes API, so Zapier and Shortcuts can't do this. Margin can: every note, folder and image synced to Notion automatically, from your Mac's menu bar. Read-only at the source, and your notes never touch our servers.",
+    "Apple ships no Notes API, so Zapier and Shortcuts can't do this. Margin can: the notes, folders and images you choose, synced to Notion automatically from your Mac's menu bar. Read-only at the source, and your notes never touch our servers.",
 
   /** The repo holding the notarized DMG and the electron-updater feed. */
   releasesRepo: "martinoyovo/margin-releases",
