@@ -5,6 +5,7 @@ import { ThemeToggle } from "./ThemeToggle";
 /** Three, like every site that feels light. FAQ is reachable from the page. */
 const links = [
   { href: "/#how", label: "How it works" },
+  { href: "/how-to-sync-apple-notes-to-notion", label: "Guide" },
   { href: "/privacy", label: "Privacy" },
 ];
 

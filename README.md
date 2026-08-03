@@ -18,6 +18,8 @@ Next.js 16 (App Router), React 19, Tailwind CSS v4, TypeScript.
 | --- | --- |
 | Every fact the site repeats | `src/lib/site.ts` |
 | Every data-handling claim | `src/lib/privacy.ts` |
+| The homepage FAQ, and its schema | `src/lib/faq.ts` |
+| Structured data (JSON-LD) | `src/lib/schema.ts` |
 | Design tokens, both themes | `src/app/globals.css` |
 | Product screenshots | `public/shots/` |
 
@@ -61,6 +63,33 @@ reach the server, note titles and bodies never do.
 Verify against the app source before repeating any claim here. More than one has
 needed correcting already.
 
+## Search
+
+The site has to be findable by someone searching the problem, not the product
+name, because "Margin" collides with MarginNote in every result. Three pages
+exist for that, and they are written to be useful whether or not you install
+anything:
+
+| Page | The search it answers |
+| --- | --- |
+| `/apple-notes-api` | "is there an apple notes api", "apple notes zapier trigger" |
+| `/how-to-sync-apple-notes-to-notion` | "how to sync apple notes to notion" |
+| `/alternatives` | "apple notes shortcuts notion", "export apple notes to notion" |
+
+They are linked from the nav, the footer and the homepage body. An orphan page
+doesn't rank, so anything added here needs a link from somewhere real.
+
+**Structured data** lives in `src/lib/schema.ts`: `SoftwareApplication` and
+`FAQPage` on the homepage, `Article` and `BreadcrumbList` on each guide. Two
+rules, both non-negotiable: every value must also be visible to a human on the
+page, and no `aggregateRating` or `review` until there are real ones to report.
+Fabricated stars are the fastest route to a manual action.
+
+**Search Console** ownership is verified by a meta tag, switched on by setting
+`GOOGLE_SITE_VERIFICATION` in the Vercel project to the token Google gives you.
+Unset, the tag is omitted, which is what preview deployments and forks should
+do. After it verifies, submit `/sitemap.xml` once.
+
 ## Notes
 
 - Dark is the default theme. Light is opt-in and persisted to `localStorage`
@@ -75,6 +104,8 @@ needed correcting already.
 ## Before launch
 
 - [ ] Point `marginsync.app` at the Vercel project
+- [ ] Set `GOOGLE_SITE_VERIFICATION`, verify in Search Console, submit the
+      sitemap. Nothing else about search matters until this is done.
 - [ ] Have the privacy policy and terms reviewed by a lawyer. They are written
       in good faith from how the app actually behaves, not by one.
 - [ ] Confirm the macOS version floor, currently stated as 11 or later

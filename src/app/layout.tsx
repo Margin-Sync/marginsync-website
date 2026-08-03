@@ -62,6 +62,16 @@ export const metadata: Metadata = {
   icons: {
     icon: [{ url: "/icon.svg", type: "image/svg+xml" }],
   },
+  /**
+   * Search Console ownership. The token is not a secret - it ships in the HTML
+   * of every page by design - but it lives in an env var so that a fork or a
+   * preview deployment doesn't claim ownership of the production property.
+   * Set GOOGLE_SITE_VERIFICATION in the Vercel project to switch it on; when
+   * it's unset Next omits the tag entirely.
+   */
+  verification: process.env.GOOGLE_SITE_VERIFICATION
+    ? { google: process.env.GOOGLE_SITE_VERIFICATION }
+    : undefined,
 };
 
 export const viewport: Viewport = {

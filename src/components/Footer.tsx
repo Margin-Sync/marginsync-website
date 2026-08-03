@@ -29,7 +29,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="grid grid-cols-2 gap-x-14 gap-y-8 sm:grid-cols-3">
+        <div className="grid grid-cols-2 gap-x-14 gap-y-8 sm:grid-cols-4">
           <FooterCol
             title="Product"
             items={[
@@ -37,6 +37,19 @@ export function Footer() {
               { href: "/#how", label: "How it works" },
               { href: "/limitations", label: "Limitations" },
               { href: "/#faq", label: "FAQ" },
+            ]}
+          />
+          {/* The written pages need a permanent link from every page on the
+              site, or they're orphans that only the sitemap knows about. */}
+          <FooterCol
+            title="Guides"
+            items={[
+              {
+                href: "/how-to-sync-apple-notes-to-notion",
+                label: "Sync setup guide",
+              },
+              { href: "/alternatives", label: "Every method compared" },
+              { href: "/apple-notes-api", label: "Apple Notes API" },
             ]}
           />
           <FooterCol

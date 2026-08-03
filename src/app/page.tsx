@@ -7,11 +7,17 @@ import { Faq } from "@/components/Faq";
 import { Alternatives } from "@/components/Alternatives";
 import { Shot, shotExists } from "@/components/Shot";
 import { Logo } from "@/components/Logo";
+import { JsonLd } from "@/components/JsonLd";
 import { site } from "@/lib/site";
+import { faqPageSchema, softwareApplicationSchema } from "@/lib/schema";
 
 export default function Home() {
   return (
     <>
+      {/* The FAQ schema belongs on this page specifically: it is where the
+          questions are actually visible, which is what Google requires. */}
+      <JsonLd schema={softwareApplicationSchema()} />
+      <JsonLd schema={faqPageSchema()} />
       <Nav />
       <main className="pt-16">
         <Hero />
@@ -157,6 +163,23 @@ function Tried() {
         <div className="mt-14">
           <Alternatives />
         </div>
+        <p className="mt-8 max-w-3xl text-[14.5px] leading-relaxed text-muted">
+          Each of these is examined properly on{" "}
+          <Link
+            href="/alternatives"
+            className="text-accent underline decoration-accent-line underline-offset-4 transition hover:text-paper"
+          >
+            the comparison page
+          </Link>
+          , and the reason none of them can work is{" "}
+          <Link
+            href="/apple-notes-api"
+            className="text-accent underline decoration-accent-line underline-offset-4 transition hover:text-paper"
+          >
+            that Apple ships no Apple Notes API
+          </Link>
+          .
+        </p>
       </div>
     </section>
   );
@@ -176,6 +199,16 @@ function SyncStory() {
         <div className="mt-14">
           <SyncDemo forceMotion />
         </div>
+
+        <p className="mx-auto mt-10 max-w-xl text-center text-[14.5px] leading-relaxed text-muted">
+          <Link
+            href="/how-to-sync-apple-notes-to-notion"
+            className="text-accent underline decoration-accent-line underline-offset-4 transition hover:text-paper"
+          >
+            The full setup, step by step
+          </Link>
+          . About five minutes, most of it macOS asking permission.
+        </p>
       </div>
     </section>
   );
