@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Nav } from "@/components/Nav";
+import { DownloadButton } from "@/components/DownloadButton";
 import { Footer } from "@/components/Footer";
 import { Logo } from "@/components/Logo";
 import { PermissionExplainer } from "@/components/PermissionExplainer";
@@ -33,13 +34,14 @@ export default async function DownloadPage() {
 
           {primary ? (
             <>
-              <a
+              <DownloadButton
                 href={primary.url}
+                version={release?.version}
                 className="mt-9 inline-flex items-center gap-2.5 rounded-full bg-green px-7 py-3.5 text-[15px] font-semibold text-ink shadow-[0_18px_50px_-24px_rgba(99,212,111,0.85)] transition hover:bg-green-hi"
               >
                 <AppleIcon />
                 Download for Mac
-              </a>
+              </DownloadButton>
               <p className="mt-5 font-mono text-[11px] text-faint">
                 {release?.version && `v${release.version}, `}
                 {formatSize(primary.size)}
