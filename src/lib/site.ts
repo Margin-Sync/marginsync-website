@@ -30,11 +30,18 @@ export const site = {
   releasesRepo: "martinoyovo/margin-releases",
   releasesUrl: "https://github.com/martinoyovo/margin-releases/releases",
 
-  /** Pricing - free during the beta, one-time afterwards. See go-live-runbook.md */
+  /**
+   * Pricing, such as it is: free for the whole beta.
+   *
+   * The future price deliberately does not live here. It used to, and the site
+   * quoted it as settled fact: a specific number plus a founding discount for
+   * beta users. Both were promises that would have to be honoured, made before
+   * anyone knew what the product would be worth. If a price is set later, it
+   * gets announced on its own terms rather than sitting on a marketing page
+   * waiting to become a commitment.
+   */
   price: {
     beta: "Free",
-    full: "$29",
-    founding: "$19",
   },
 
   /**
@@ -47,6 +54,30 @@ export const site = {
 
   email: "hello@marginsync.app",
 
+  /**
+   * Where to find the person who makes it.
+   *
+   * An indie Mac app is bought partly on the strength of there being a real
+   * name behind it, so these are an asset rather than an aside. Framed as
+   * "built by", never as "it is only me". The same fact reads as either
+   * craftsmanship or apology depending entirely on the wording.
+   *
+   * Only verifiable handles belong here. Add a platform by adding a line; the
+   * footer renders whatever it finds.
+   */
+  author: {
+    name: "Martino Yovo",
+    socials: [
+      { label: "X", href: "https://x.com/martinoyovo" },
+      { label: "LinkedIn", href: "https://linkedin.com/in/martino-yovo" },
+      { label: "Instagram", href: "https://instagram.com/martinoyovo" },
+      // TikTok profiles only resolve with the @ prefix; without it the path
+      // 404s rather than redirecting.
+      { label: "TikTok", href: "https://tiktok.com/@martinoyovo1" },
+      { label: "GitHub", href: "https://github.com/martinoyovo" },
+    ] as { label: string; href: string }[],
+  },
+
   /** How often the app syncs, stated once so the copy can't drift. */
-  syncInterval: "every 2 minutes",
+  syncInterval: "every 15 minutes or on your schedule",
 } as const;

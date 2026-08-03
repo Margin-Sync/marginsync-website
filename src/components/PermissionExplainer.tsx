@@ -13,7 +13,7 @@ export function PermissionExplainer() {
 
       <div>
         <p className="text-[15px] font-medium text-paper">
-          {permissions.asked.name}, the only thing Margin asks for
+          {permissions.asked.name}, the one Margin needs
         </p>
         <p className="mt-3 text-[14.5px] leading-relaxed text-muted">
           {permissions.asked.why}
@@ -24,6 +24,13 @@ export function PermissionExplainer() {
         </p>
         <p className="mt-3 text-[14.5px] leading-relaxed text-muted">
           {permissions.asked.scary}
+        </p>
+
+        <p className="mt-6 text-[15px] font-medium text-paper">
+          {permissions.optional.name}, offered but optional
+        </p>
+        <p className="mt-3 text-[14.5px] leading-relaxed text-muted">
+          {permissions.optional.why}
         </p>
 
         <div className="mt-8">
@@ -54,30 +61,41 @@ export function PermissionExplainer() {
 }
 
 /** A facsimile of the real macOS prompt, not a screenshot - stays crisp anywhere. */
+/**
+ * The real prompt, photographed on a Mac, rather than the CSS reconstruction
+ * that used to live here.
+ *
+ * This block exists to defuse a dialog people find alarming, and a drawn
+ * approximation undercuts that: anyone who has seen the real one notices the
+ * differences, and the section arguing "this wording is Apple's, not ours"
+ * loses its footing if the thing shown is ours. The subtitle in the image is
+ * the app's own NSAppleEventsUsageDescription, so it stays truthful only as
+ * long as that string does; both come from `permissions.asked.prompt`.
+ *
+ * Capped near its natural width: the capture is 473px across, so letting it
+ * stretch would show the softness rather than the dialog.
+ */
 function MacDialog() {
   return (
     <div className="rounded-2xl border border-line bg-surface p-6 sm:p-8">
-      <div className="mx-auto max-w-[19rem] rounded-2xl border border-line-2 bg-card p-6 shadow-[0_24px_60px_-30px_rgba(0,0,0,0.7)]">
-        <div className="flex justify-center">
-          <GearHandIcon />
-        </div>
-        <p className="mt-4 text-center text-[13.5px] font-semibold leading-snug text-paper">
-          &ldquo;Margin&rdquo; wants access to control &ldquo;Notes&rdquo;.
-          Allowing control will provide access to documents and data in
-          &ldquo;Notes&rdquo;, and to perform actions within that app.
-        </p>
-        <p className="mt-3 text-center text-[12.5px] leading-snug text-muted">
-          {permissions.asked.prompt}
-        </p>
-        <div className="mt-5 flex gap-2.5">
-          <span className="flex-1 rounded-md border border-line-2 py-1.5 text-center text-[12.5px] text-muted">
-            Don&apos;t Allow
-          </span>
-          <span className="flex-1 rounded-md bg-accent-soft py-1.5 text-center text-[12.5px] font-medium text-accent">
-            Allow
-          </span>
-        </div>
-      </div>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src="/permission-prompt.png"
+        alt={'The macOS prompt: "Margin" wants access to control "Notes". ' + permissions.asked.prompt}
+        width={472}
+        height={511}
+        className="mx-auto block h-auto w-full max-w-[19rem] shadow-[0_24px_60px_-30px_rgba(0,0,0,0.7)]"
+        // The capture is a rectangle; the dialog inside it is not. Its corners
+        // are rounded and the desktop behind them is black, so square corners
+        // leave four dark wedges sitting on the page background.
+        //
+        // Measured off the pixels rather than guessed: the fill starts 37px in
+        // on the top row of a 472px-wide image, which is the radius. Expressed
+        // as a percentage of each axis so the clip stays on the arc when the
+        // image scales down on narrow screens, where a fixed radius would
+        // drift and let the wedges reappear.
+        style={{ borderRadius: "7.84% / 7.24%" }}
+      />
       <p className="mt-5 text-center font-mono text-[11px] text-faint">
         You will see this once, on first run
       </p>
@@ -85,21 +103,3 @@ function MacDialog() {
   );
 }
 
-function GearHandIcon() {
-  return (
-    <span className="relative grid h-12 w-12 place-items-center rounded-xl bg-surface-2">
-      <svg
-        width="24"
-        height="24"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.6"
-        className="text-muted"
-      >
-        <circle cx="12" cy="12" r="3.2" />
-        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9c.14.31.4.55.71.66" />
-      </svg>
-    </span>
-  );
-}

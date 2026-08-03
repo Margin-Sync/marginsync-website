@@ -59,7 +59,7 @@ export function Alternatives() {
           </p>
           <p className="text-[14px] leading-relaxed text-paper">
             Watches your notes, works out what changed, rebuilds it as real
-            Notion blocks and carries the images across. Every two minutes,
+            Notion blocks and carries the images across. On your schedule,
             from your menu bar, without being asked.
           </p>
         </div>

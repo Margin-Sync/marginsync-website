@@ -56,7 +56,7 @@ export function Wordmark({
   return (
     <span className={`inline-flex items-center gap-2.5 ${className}`}>
       <Logo size={size} />
-      <span className="font-serif text-[1.35rem] font-medium tracking-[-0.01em] text-paper">
+      <span className="text-[1.25rem] font-semibold text-paper">
         Margin
       </span>
     </span>

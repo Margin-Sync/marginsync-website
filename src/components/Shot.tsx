@@ -8,14 +8,37 @@ import path from "node:path";
  * existence check happens at build time, so the page degrades gracefully:
  * until a file is dropped in, the caller's fallback renders instead and the
  * layout never collapses. Drop `public/shots/<name>.png` in and it appears.
+ * Theme-aware pairs use `public/shots/<name>-dark.png` and
+ * `public/shots/<name>-light.png`; when both exist the site swaps them with
+ * the page theme.
  */
 
 export function shotExists(name: string): boolean {
+  return Boolean(getShotSources(name));
+}
+
+function shotFileExists(fileName: string): boolean {
   try {
-    return fs.existsSync(path.join(process.cwd(), "public", "shots", `${name}.png`));
+    return fs.existsSync(path.join(process.cwd(), "public", "shots", fileName));
   } catch {
     return false;
   }
+}
+
+function getShotSources(name: string):
+  | {
+      fallback?: string;
+      dark?: string;
+      light?: string;
+    }
+  | null {
+  const fallback = shotFileExists(`${name}.png`) ? `/shots/${name}.png` : undefined;
+  const dark = shotFileExists(`${name}-dark.png`) ? `/shots/${name}-dark.png` : undefined;
+  const light = shotFileExists(`${name}-light.png`) ? `/shots/${name}-light.png` : undefined;
+
+  if (!fallback && !dark && !light) return null;
+
+  return { fallback, dark, light };
 }
 
 export function Shot({
@@ -31,20 +54,64 @@ export function Shot({
   className?: string;
   priority?: boolean;
 }) {
-  if (!shotExists(name)) return null;
+  const sources = getShotSources(name);
+
+  if (!sources) return null;
+
+  const loading = priority ? "eager" : "lazy";
+  const singleSource = sources.dark ?? sources.light ?? sources.fallback;
 
   return (
     <div className={`relative ${className}`}>
       {glow && <Glow />}
-      <div className="relative overflow-hidden rounded-xl border border-line-2 shadow-[0_40px_120px_-40px_rgba(0,0,0,0.85)] sm:rounded-2xl">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={`/shots/${name}.png`}
-          alt={alt}
-          loading={priority ? "eager" : "lazy"}
-          className="block h-auto w-full"
-        />
+      <div className="relative overflow-hidden rounded-xl border border-line-2 shadow-[0_36px_100px_-42px_rgba(0,0,0,0.82)]">
+        <TitleBar />
+        {sources.dark && sources.light ? (
+          <>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={sources.dark}
+              alt={alt}
+              loading={loading}
+              className="theme-shot theme-shot-dark h-auto w-full"
+            />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={sources.light}
+              alt={alt}
+              loading={loading}
+              className="theme-shot theme-shot-light h-auto w-full"
+            />
+          </>
+        ) : (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={singleSource} alt={alt} loading={loading} className="block h-auto w-full" />
+        )}
       </div>
+    </div>
+  );
+}
+
+/**
+ * The macOS titlebar, drawn rather than photographed.
+ *
+ * The captures are clean app UI with no window chrome, so the frame lives here:
+ * it stays sharp at any size, follows the page theme, and can be restyled
+ * without recapturing ten screenshots. Baking it into the PNGs would fix it at
+ * one resolution and one appearance.
+ *
+ * Traffic lights only. No title text, because the captures already carry the
+ * app's own header and a second one reads as a mistake.
+ */
+function TitleBar() {
+  return (
+    <div
+      aria-hidden
+      className="flex h-11 items-center gap-2 border-b border-line-2 bg-surface px-5"
+    >
+      <span className="h-3 w-3 rounded-full bg-[#ff5f57]" />
+      <span className="h-3 w-3 rounded-full bg-[#febc2e]" />
+      <span className="h-3 w-3 rounded-full bg-[#28c840]" />
     </div>
   );
 }

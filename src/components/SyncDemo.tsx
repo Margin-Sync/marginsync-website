@@ -46,27 +46,29 @@ const NOTE_BLOCKS = [
   { kind: "img", text: "roadmap.png" },
 ] as const;
 
-export function SyncDemo() {
+export function SyncDemo({ forceMotion = false }: { forceMotion?: boolean }) {
   const [step, setStep] = useState(0);
   const reduced = usePrefersReducedMotion();
+  const shouldReduce = reduced && !forceMotion;
 
   useEffect(() => {
-    if (reduced) return;
+    if (shouldReduce) return;
     const id = setInterval(() => {
       setStep((s) => (s + 1) % (PHASES.length + 1)); // +1 = a beat on "Synced"
     }, 1700);
     return () => clearInterval(id);
-  }, [reduced]);
+  }, [shouldReduce]);
 
   // With reduced motion we show the finished state rather than animating to it.
-  const phase = reduced
+  const phase = shouldReduce
     ? PHASES[PHASES.length - 1]
     : PHASES[Math.min(step, PHASES.length - 1)];
+  const visibleBlocks = forceMotion ? NOTE_BLOCKS.length : phase.blocks;
 
   return (
-    <div className="relative mx-auto w-full max-w-5xl">
+    <div className={`relative mx-auto w-full max-w-5xl ${forceMotion ? "sync-demo-motion" : ""}`}>
       {/* Window frame */}
-      <div className="overflow-hidden rounded-2xl border border-line-2 bg-card shadow-[0_24px_80px_-24px_rgba(0,0,0,0.55)]">
+      <div className="overflow-hidden rounded-lg border border-line-2 bg-card shadow-[0_28px_90px_-34px_rgba(0,0,0,0.72)]">
         {/* Title bar */}
         <div className="flex items-center gap-2 border-b border-line bg-surface px-4 py-3">
           <span className="h-[11px] w-[11px] rounded-full bg-[#ff5f57]" />
@@ -81,35 +83,64 @@ export function SyncDemo() {
 
           {/* The bridge */}
           <div className="relative flex items-center justify-center border-line px-4 py-6 md:border-x md:px-6">
-            <Bridge active={step > 0 && step < PHASES.length} />
+            <Bridge active={forceMotion || (!shouldReduce && step > 0 && step < PHASES.length)} />
           </div>
 
-          <TargetPane visible={phase.blocks} />
+          <TargetPane visible={visibleBlocks} forceMotion={forceMotion} />
         </div>
 
         {/* Status bar: the menu-bar popover, flattened into the frame */}
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-line bg-surface px-4 py-3">
-          <span className="flex items-center gap-2">
-            <span
-              className="status-dot"
-              style={{
-                background: phase.progress === 100 ? "var(--color-green)" : "var(--color-green-hi)",
-                animation: phase.progress === 100 || phase.progress === 0 ? "none" : "core-pulse 1.4s ease-in-out infinite",
-              }}
-            />
-            <span className="text-[12.5px] font-medium text-paper">{phase.label}</span>
-          </span>
-          <span className="font-mono text-[11px] text-faint">{phase.detail}</span>
+          {forceMotion ? (
+            <ForcedStatusTicker />
+          ) : (
+            <>
+              <span className="flex items-center gap-2">
+                <span
+                  className={`status-dot ${
+                    phase.progress === 100 || phase.progress === 0 ? "" : "sync-demo-status-active"
+                  }`}
+                  style={{
+                    background: phase.progress === 100 ? "var(--color-green)" : "var(--color-green-hi)",
+                  }}
+                />
+                <span className="text-[12.5px] font-medium text-paper">{phase.label}</span>
+              </span>
+              <span className="font-mono text-[11px] text-faint">{phase.detail}</span>
+            </>
+          )}
 
           <span className="ml-auto hidden h-1 w-32 overflow-hidden rounded-full bg-surface-2 sm:block">
             <span
-              className="block h-full rounded-full bg-green transition-[width] duration-700 ease-out"
+              className={`block h-full rounded-full bg-green transition-[width] duration-700 ease-out ${
+                forceMotion ? "sync-demo-progress-cycle" : ""
+              }`}
+              data-sync-demo-progress
               style={{ width: `${phase.progress}%` }}
             />
           </span>
         </div>
       </div>
     </div>
+  );
+}
+
+function ForcedStatusTicker() {
+  return (
+    <span className="relative min-h-[1rem] min-w-[19rem]">
+      {PHASES.map((phase, index) => (
+        <span
+          key={phase.label}
+          className={`sync-demo-phase sync-demo-phase-${index} absolute inset-y-0 left-0 flex items-center gap-4`}
+        >
+          <span className="flex items-center gap-2">
+            <span className="status-dot sync-demo-status-active bg-green-hi" />
+            <span className="text-[12.5px] font-medium text-paper">{phase.label}</span>
+          </span>
+          <span className="font-mono text-[11px] text-faint">{phase.detail}</span>
+        </span>
+      ))}
+    </span>
   );
 }
 
@@ -132,7 +163,7 @@ function SourcePane() {
           <SourceTodo done>Lock the attachment pipeline</SourceTodo>
           <SourceTodo>Beta invites, wave two</SourceTodo>
         </div>
-        <div className="flex items-center gap-2 rounded-lg border border-line bg-surface px-3 py-2">
+        <div className="flex items-center gap-2 rounded-md border border-line bg-surface px-3 py-2">
           <ImageIcon />
           <span className="font-mono text-[11px] text-faint">roadmap.png</span>
         </div>
@@ -163,7 +194,7 @@ function SourceTodo({ children, done }: { children: React.ReactNode; done?: bool
 }
 
 /* ── Right: Notion ────────────────────────────────────────────────────────── */
-function TargetPane({ visible }: { visible: number }) {
+function TargetPane({ visible, forceMotion = false }: { visible: number; forceMotion?: boolean }) {
   return (
     <div className="border-t border-line p-5 sm:p-6 md:border-t-0">
       <PaneHeader icon={<NotionIcon />} title="Notion" meta="Apple Notes / Work" />
@@ -171,11 +202,18 @@ function TargetPane({ visible }: { visible: number }) {
         {NOTE_BLOCKS.map((b, i) => (
           <div
             key={b.text}
-            className="transition-all duration-500 ease-out"
-            style={{
-              opacity: i < visible ? 1 : 0,
-              transform: i < visible ? "none" : "translateY(8px)",
-            }}
+            className={`transition-all duration-500 ease-out ${
+              forceMotion ? `sync-demo-forced-block sync-demo-block-${i}` : ""
+            }`}
+            data-sync-demo-block
+            style={
+              forceMotion
+                ? undefined
+                : {
+                    opacity: i < visible ? 1 : 0,
+                    transform: i < visible ? "none" : "translateY(8px)",
+                  }
+            }
           >
             <NotionBlock block={b} />
           </div>
@@ -195,7 +233,7 @@ function NotionBlock({ block }: { block: (typeof NOTE_BLOCKS)[number] }) {
     return <p className="text-[13px] leading-relaxed text-muted">{block.text}</p>;
   if (block.kind === "img")
     return (
-      <div className="flex items-center gap-2 rounded-lg border border-line bg-surface px-3 py-2">
+      <div className="flex items-center gap-2 rounded-md border border-line bg-surface px-3 py-2">
         <ImageIcon />
         <span className="font-mono text-[11px] text-faint">{block.text}</span>
         <span className="ml-auto font-mono text-[10px] text-green">uploaded</span>

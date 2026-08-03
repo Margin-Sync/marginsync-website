@@ -1,12 +1,14 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Newsreader, JetBrains_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Newsreader } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import { site } from "@/lib/site";
 import "./globals.css";
 
-const inter = Inter({
+const geist = Geist({
   subsets: ["latin"],
-  variable: "--font-inter",
+  variable: "--font-geist",
   display: "swap",
+  preload: false,
 });
 
 const newsreader = Newsreader({
@@ -15,13 +17,14 @@ const newsreader = Newsreader({
   weight: ["400", "500"],
   style: ["normal", "italic"],
   display: "swap",
+  preload: false,
 });
 
-const jetbrains = JetBrains_Mono({
+const geistMono = Geist_Mono({
   subsets: ["latin"],
-  variable: "--font-jetbrains",
-  weight: ["400", "500"],
+  variable: "--font-geist-mono",
   display: "swap",
+  preload: false,
 });
 
 export const metadata: Metadata = {
@@ -65,8 +68,8 @@ export const viewport: Viewport = {
   /** Must track the real grounds in globals.css, or mobile browser chrome
       shows a colour the page never uses. */
   themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#0a0a0a" },
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#0b0e0d" },
+    { media: "(prefers-color-scheme: light)", color: "#f7f9f7" },
   ],
 };
 
@@ -76,10 +79,47 @@ export const viewport: Viewport = {
  */
 const themeScript = `
 (function(){
+  var key = "margin-theme";
+  var root = document.documentElement;
+  function applyTheme(t) {
+    var light = t === "light";
+    root.dataset.theme = light ? "light" : "dark";
+    root.classList.toggle("light", light);
+    var buttons = document.querySelectorAll("[data-theme-toggle]");
+    for (var i = 0; i < buttons.length; i++) {
+      buttons[i].setAttribute(
+        "aria-label",
+        light ? "Switch to dark theme" : "Switch to light theme"
+      );
+    }
+  }
+  function storedTheme() {
+    try {
+      return localStorage.getItem(key);
+    } catch (e) {
+      return null;
+    }
+  }
+  function persistTheme(t) {
+    try {
+      localStorage.setItem(key, t);
+    } catch (e) {}
+  }
   try {
-    var t = localStorage.getItem("margin-theme");
-    if (t === "light") document.documentElement.classList.add("light");
+    applyTheme(storedTheme() === "light" ? "light" : "dark");
   } catch (e) {}
+  document.addEventListener("DOMContentLoaded", function(){
+    applyTheme(root.dataset.theme === "light" ? "light" : "dark");
+  });
+  document.addEventListener("click", function(event){
+    var target = event.target;
+    if (!target || !target.closest) return;
+    var button = target.closest("[data-theme-toggle]");
+    if (!button) return;
+    var next = root.dataset.theme === "light" ? "dark" : "light";
+    applyTheme(next);
+    persistTheme(next);
+  });
 })();
 `;
 
@@ -92,12 +132,21 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${inter.variable} ${newsreader.variable} ${jetbrains.variable} h-full`}
+      className={`${geist.variable} ${newsreader.variable} ${geistMono.variable} h-full`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body className="flex min-h-full flex-col">{children}</body>
+      <body className="flex min-h-full flex-col">
+        {children}
+        {/* Cookieless page counts. Chosen over the usual options because this
+            site argues that its claims are checkable, and loading a tracker
+            that follows people between sites would undercut every privacy
+            paragraph on it. No cookies, no cross-site identity, no profile.
+            Disclosed on /privacy rather than left for someone to find in the
+            network tab. Only reports when hosted on Vercel. */}
+        <Analytics />
+      </body>
     </html>
   );
 }

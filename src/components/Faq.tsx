@@ -28,11 +28,11 @@ const items = [
   },
   {
     q: "Is there any tracking or analytics?",
-    a: "No behavioural tracking of any kind: nothing records which screens you open, what you click, or when you use the app, and there is no advertising code in it. There is one optional error report, switched off until you turn it on in Permissions. When it's on, a failed sync sends the error type, how long it ran and how many notes it saw. It cannot send note content, titles or folder names, because the app only accepts a fixed list of error codes and numbers. There is no field for your words to travel in.",
+    a: "Not in the app. Nothing records which screens you open, what you click, or when you use it, and there is no advertising code in the build. (This website counts page views, cookielessly; that is described on the privacy page.) There is one optional error report, switched off until you turn it on in Permissions. When it's on, a failed sync sends the error type, how long it ran and how many notes it saw. It cannot send note content, titles or folder names, because the app only accepts a fixed list of error codes and numbers. There is no field for your words to travel in.",
   },
   {
     q: "Why does macOS ask for access to my Notes?",
-    a: "That's macOS's standard Automation prompt, the same one every app that talks to another app has to show, worded by Apple. Margin uses it to ask the Notes app for your notes. It's the only permission Margin requests: no Full Disk Access, no contacts, no location. You can revoke it any time in System Settings.",
+    a: "That's macOS's standard Automation prompt, the same one every app that talks to another app has to show, worded by Apple. Margin uses it to ask the Notes app for your notes, and it's the only permission needed to sync. The app also offers Full Disk Access, which is optional and does one thing: it lets Margin notice a new or renamed folder straight away instead of at the next scan. Nothing else is requested, and you can revoke any of it in System Settings.",
   },
   {
     q: "What if I edit the synced page in Notion?",
@@ -44,7 +44,7 @@ const items = [
   },
   {
     q: "What about images and attachments?",
-    a: "Images sync, and each one is uploaded once then reused wherever it appears, so a photo pasted into five notes is uploaded once, not five times. PDFs and other file attachments don't sync yet: Apple keeps them in a protected folder that can't be read without Full Disk Access, and that permission is much broader than the one Margin asks for. It's being built.",
+    a: "Images sync, and each one is uploaded once then reused wherever it appears, so a photo pasted into five notes is uploaded once, not five times. PDFs and other file attachments don't sync yet. It's being built.",
   },
   {
     q: "Notion asks me to pick pages. Which do I choose?",
@@ -56,11 +56,11 @@ const items = [
   },
   {
     q: "Who builds Margin?",
-    a: "An independent developer, working on it full time. Every release is code-signed with an Apple Developer ID tied to a verified identity, so you always know exactly who wrote the software you're running, and when you email support you reach the person who wrote the code.",
+    a: "An independent developer. Every release is code-signed with an Apple Developer ID tied to a verified identity, so you always know exactly who wrote the software you're running, and when you email support you reach the person who wrote the code.",
   },
   {
     q: "Is it a subscription?",
-    a: `No. Free during the beta, then ${site.price.full} once. You buy the app and it keeps working. Beta users keep a founding price of ${site.price.founding}. And because sync runs one way into your own Notion workspace, everything Margin creates is already in an account you control.`,
+    a: "No, and right now it isn't anything: Margin is free for the whole beta, with no card and nothing to cancel. If it becomes paid later you'll be told before it happens. Either way, sync runs one way into your own Notion workspace, so everything Margin creates already sits in an account you control.",
   },
   {
     q: "What are the requirements?",

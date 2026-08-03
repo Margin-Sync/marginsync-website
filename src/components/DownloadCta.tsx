@@ -26,23 +26,15 @@ export function DownloadCta({
       >
         <Link
           href="/download"
-          className="inline-flex items-center gap-2.5 rounded-full bg-green px-8 py-4 text-[15.5px] font-medium text-ink transition hover:bg-green-hi"
+          className="inline-flex items-center gap-2.5 rounded-full bg-green px-7 py-3.5 text-[15px] font-semibold text-ink shadow-[0_18px_50px_-24px_rgba(99,212,111,0.85)] transition hover:bg-green-hi"
         >
           <AppleIcon />
           Get Margin for Mac
         </Link>
-        {!only && (
-          <Link
-            href="/pricing"
-            className="inline-flex items-center rounded-full border border-line-2 px-6 py-4 text-[15.5px] text-muted transition hover:border-paper hover:text-paper"
-          >
-            See pricing
-          </Link>
-        )}
       </div>
       {note && !only && (
         <p className="mt-5 font-mono text-[11px] text-faint">
-          Free during the beta. {site.requirements}
+          Free to use during the beta. {site.requirements}
         </p>
       )}
     </div>

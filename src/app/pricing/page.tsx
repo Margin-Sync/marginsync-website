@@ -4,10 +4,22 @@ import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { site } from "@/lib/site";
 
+/**
+ * Unlisted, not deleted.
+ *
+ * Nothing links here and it is out of the sitemap, so the page stays reachable
+ * by URL without inviting the pricing conversation before there is a price to
+ * discuss. `robots` keeps it out of search results too, since an unlinked page
+ * can still be indexed from an old link or a crawler that guessed the path.
+ *
+ * To bring it back: restore the nav and footer entries, add it to sitemap.ts,
+ * and drop the robots block below.
+ */
 export const metadata: Metadata = {
   title: "Pricing",
   description:
-    "Margin is free during the beta, then a one-time purchase. No subscription.",
+    "Margin is free while it is in beta. No subscription, no card, no trial clock.",
+  robots: { index: false, follow: false },
 };
 
 const included = [
@@ -27,12 +39,13 @@ export default function PricingPage() {
         <div className="relative z-10 mx-auto max-w-2xl text-center">
           <p className="eyebrow mb-5">Pricing</p>
           <h1 className="font-serif text-[2.3rem] font-medium leading-tight tracking-[-0.02em] text-paper sm:text-[3rem]">
-            Buy it once. It stays yours.
+            Free while it&apos;s in beta.
           </h1>
-          <p className="mx-auto mt-5 max-w-md text-[1.02rem] leading-relaxed text-muted">
-            Margin is a tool, not a tenancy. There is no subscription and no
-            per-note limit.
-          </p>
+          {/* No standfirst. The headline and the card both already say "free",
+              and the line that sat here said it a third time while conceding
+              the app had not yet earned a price, an apology on the page that
+              is supposed to close. */}
+
         </div>
 
         {/* The card */}
@@ -50,7 +63,7 @@ export default function PricingPage() {
               </p>
               <Link
                 href="/download"
-                className="mt-7 inline-flex w-full items-center justify-center rounded-full bg-green px-7 py-3.5 text-[15px] font-medium text-ink transition hover:bg-green-hi"
+                className="mt-7 inline-flex w-full items-center justify-center rounded-full bg-green px-7 py-3.5 text-[15px] font-semibold text-ink shadow-[0_18px_50px_-24px_rgba(99,212,111,0.85)] transition hover:bg-green-hi"
               >
                 Download for Mac
               </Link>
@@ -76,45 +89,17 @@ export default function PricingPage() {
           {/* What happens after the beta */}
           <div className="mt-6 rounded-2xl border border-line p-7">
             <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-faint">
-              When Margin hits 1.0
+              After the beta
             </p>
             <p className="mt-4 text-[14.5px] leading-relaxed text-muted">
-              Margin becomes a{" "}
-              <span className="text-paper">
-                one-time {site.price.full} purchase
-              </span>
-              . Everyone who used the beta gets a founding price of{" "}
-              <span className="text-paper">{site.price.founding}</span>, and
-              keeps every feature they already had.
-            </p>
-            <p className="mt-3 text-[14.5px] leading-relaxed text-muted">
-              No subscription, no seats, no usage tiers.
+              Margin may become a paid app once it leaves beta. If that happens
+              you will hear it from us first, with the terms in plain language
+              and enough notice to decide. Nothing will start charging quietly,
+              and nothing you have already synced is taken away.
             </p>
           </div>
         </div>
 
-        {/* Small print */}
-        <div className="relative z-10 mx-auto mt-16 max-w-md space-y-5">
-          {[
-            {
-              q: "Why is the beta free?",
-              a: "Because it's still earning your trust. You're syncing real notes with it, and that feedback is worth more to us right now than the licence fee.",
-            },
-            {
-              q: "Will my price go up later?",
-              a: "Not for a version you've bought. A one-time purchase covers the release you bought and every update to it.",
-            },
-            {
-              q: "How do I pay when the time comes?",
-              a: "Through the app, on a checkout page hosted by Polar. We never handle your card details.",
-            },
-          ].map((i) => (
-            <div key={i.q}>
-              <p className="text-[14.5px] font-medium text-paper">{i.q}</p>
-              <p className="mt-1.5 text-[14px] leading-relaxed text-muted">{i.a}</p>
-            </div>
-          ))}
-        </div>
       </main>
       <Footer />
     </>

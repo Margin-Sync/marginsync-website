@@ -14,6 +14,19 @@ export function Footer() {
           <p className="mt-4 font-mono text-[11px] text-faint">
             Made for macOS. Notarized by Apple.
           </p>
+          <div className="mt-5 flex flex-wrap gap-x-4 gap-y-2">
+            {site.author.socials.map((s) => (
+              <a
+                key={s.label}
+                href={s.href}
+                target="_blank"
+                rel="noreferrer"
+                className="text-[13px] text-muted transition hover:text-paper"
+              >
+                {s.label}
+              </a>
+            ))}
+          </div>
         </div>
 
         <div className="grid grid-cols-2 gap-x-14 gap-y-8 sm:grid-cols-3">
@@ -21,7 +34,6 @@ export function Footer() {
             title="Product"
             items={[
               { href: "/download", label: "Download" },
-              { href: "/pricing", label: "Pricing" },
               { href: "/#how", label: "How it works" },
               { href: "/limitations", label: "Limitations" },
               { href: "/#faq", label: "FAQ" },
@@ -46,7 +58,7 @@ export function Footer() {
 
       <div className="mx-auto mt-12 max-w-6xl border-t border-line pt-6">
         <p className="font-mono text-[11px] text-faint">
-          © {new Date().getFullYear()} Margin. Your notes, where your work is.
+          © {new Date().getFullYear()} Margin. Built by {site.author.name}.
         </p>
       </div>
     </footer>

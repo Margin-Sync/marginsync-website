@@ -14,7 +14,7 @@ const gaps = [
     t: "PDFs and other file attachments",
     status: "Being built",
     tone: "soon" as const,
-    d: "Images inside your notes sync today. PDFs, audio, sketches and scanned documents don't yet. Apple only puts images inside a note's content; everything else sits in a protected folder that can't be opened without Full Disk Access, a far broader permission than the one Margin asks for. It's coming, but not by quietly widening what Margin is able to read.",
+    d: "Images inside your notes sync today. PDFs, audio, sketches and scanned documents don't yet. Apple stores images inside a note's content, where Margin already reads them, and keeps everything else in a separate folder it reads nothing from. Support for those is being built.",
   },
   {
     t: "Syncing while your Mac is asleep",

@@ -95,12 +95,26 @@ export const permissions = {
   asked: {
     name: "Automation for Notes",
     prompt: "Margin needs access to read your Notes for syncing to Notion.",
-    why: "This is the only permission Margin requests. It is macOS's way of asking whether one app may talk to another. Margin uses it to ask the Notes app to hand over your notes, the same route the Notes app's own export uses. It never reads Apple's notes database directly.",
+    why: "This is the permission that matters, and the only one Margin needs in order to sync. It is macOS's way of asking whether one app may talk to another. Margin uses it to ask the Notes app to hand over your notes, the same route the Notes app's own export uses. It never reads the contents of Apple's notes database.",
     scary:
       "macOS words this dialog alarmingly. It warns about \"documents and data\" and the ability to \"perform actions\". That text is written by Apple and is identical for every app that automates another, whether it reads one note or rewrites your whole library. It is not describing what Margin does.",
   },
+  /**
+   * Listed as optional rather than left out, because the app has a Permissions
+   * screen that offers Full Disk Access. A site claiming Margin never asks for
+   * it would be contradicted by the product within a minute of installing.
+   *
+   * What it actually buys: Margin watches the modification time of the Notes
+   * database file, so a new or renamed folder shows up immediately. It never
+   * opens that file or reads a byte out of it. Folder names and note content
+   * both come from the Notes app over Automation. Declined, syncing is
+   * unaffected; folder changes are picked up on the next scan instead.
+   */
+  optional: {
+    name: "Full Disk Access",
+    why: "Only so Margin notices a new or renamed folder straight away, by watching when the Notes database file last changed. It never opens that file or reads anything out of it, and syncing works the same without it. Skip it if you would rather.",
+  },
   notAsked: [
-    "Full Disk Access",
     "Contacts, Calendar or Reminders",
     "Camera, microphone or screen recording",
     "Location",
@@ -116,11 +130,11 @@ export const syncRules = [
   },
   {
     t: "Apple Notes is the source of truth",
-    d: "Margin decides what to sync by comparing the Apple note against the version it last saw. It never reads Notion to look for changes.",
+    d: "Margin decides what to sync by comparing the Apple note against the version it last saw, never by reading your Notion pages back. It does ask Notion whether a page still exists before writing to it, so an archived page is reported rather than silently recreated.",
   },
   {
     t: "An unchanged note is never touched",
-    d: "If the Apple note hasn't changed, Margin makes zero network calls for it. Anything you added on the Notion side stays exactly where it is.",
+    d: "If the Apple note hasn't changed, Margin does not rewrite its page, and anything you added on the Notion side stays exactly where it is. A periodic check does ask Notion whether the page is still there, so you get told if one was archived or deleted.",
   },
   {
     t: "A changed note is rebuilt, not merged",
@@ -129,5 +143,9 @@ export const syncRules = [
   {
     t: "Deleting is off by default",
     d: "Removing a note in Apple Notes does not remove it from Notion unless you turn that on. When you do, the page is moved to a Deleted folder rather than destroyed.",
+  },
+  {
+    t: "A run that looks wrong stops itself",
+    d: "Apple renumbers your notes when an account is re-added, or when you move to a new Mac, which can make a synced library look brand new. Rather than create it all a second time, Margin halts the run and tells you what it was about to do.",
   },
 ] as const;

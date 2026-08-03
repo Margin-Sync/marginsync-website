@@ -35,7 +35,7 @@ export default function PrivacyPage() {
 
       <Section heading="The permission Margin asks for">
         <p>
-          Exactly one: <span className="text-paper">{permissions.asked.name}</span>.
+          One that matters: <span className="text-paper">{permissions.asked.name}</span>.
           {" "}
           {permissions.asked.why}
         </p>
@@ -101,6 +101,13 @@ export default function PrivacyPage() {
           That is the complete list. There is no third-party analytics service
           and no advertising network in Margin, because no such library is
           included in the build.
+        </p>
+        <p>
+          This website is a separate thing from the app, and it does count page
+          views, through Vercel Web Analytics. It sets no cookies, does not
+          follow you to other sites, and builds no profile of you. It is how we
+          learn that a page was read, not who read it. The app itself remains
+          untouched by any of it.
         </p>
       </Section>
 

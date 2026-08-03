@@ -9,7 +9,7 @@ import { getLatestRelease, formatSize, formatDate } from "@/lib/releases";
 
 export const metadata: Metadata = {
   title: "Download",
-  description: `Margin for macOS, free during the beta. ${site.requirements}.`,
+  description: `Download the free beta of Margin for macOS. ${site.requirements}.`,
 };
 
 export default async function DownloadPage() {
@@ -24,7 +24,7 @@ export default async function DownloadPage() {
           <Logo size={56} className="mx-auto text-paper" pulse />
           <p className="eyebrow mt-8 mb-5">Margin for macOS</p>
           <h1 className="font-serif text-[2.3rem] font-medium leading-tight tracking-[-0.02em] text-paper sm:text-[3rem]">
-            Free while we&apos;re in beta.
+            Download the free beta.
           </h1>
           <p className="mx-auto mt-5 max-w-md text-[1.02rem] leading-relaxed text-muted">
             Install it, connect Notion, and your notes start arriving. It updates
@@ -35,7 +35,7 @@ export default async function DownloadPage() {
             <>
               <a
                 href={primary.url}
-                className="mt-9 inline-flex items-center gap-2.5 rounded-full bg-green px-8 py-4 text-[15px] font-medium text-ink transition hover:bg-green-hi"
+                className="mt-9 inline-flex items-center gap-2.5 rounded-full bg-green px-7 py-3.5 text-[15px] font-semibold text-ink shadow-[0_18px_50px_-24px_rgba(99,212,111,0.85)] transition hover:bg-green-hi"
               >
                 <AppleIcon />
                 Download for Mac
@@ -52,7 +52,7 @@ export default async function DownloadPage() {
                 href={site.releasesUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-9 inline-flex items-center gap-2.5 rounded-full bg-green px-8 py-4 text-[15px] font-medium text-ink transition hover:bg-green-hi"
+                className="mt-9 inline-flex items-center gap-2.5 rounded-full bg-green px-7 py-3.5 text-[15px] font-semibold text-ink shadow-[0_18px_50px_-24px_rgba(99,212,111,0.85)] transition hover:bg-green-hi"
               >
                 <AppleIcon />
                 Get the latest release
@@ -89,7 +89,7 @@ export default async function DownloadPage() {
               {
                 n: "02",
                 t: "Grant access to Apple Notes",
-                d: "macOS asks once, and words it alarmingly. That wording is Apple's, and it is identical for every app that automates another. It is the only permission Margin requests, and the connection is read-only.",
+                d: "macOS asks once, and words it alarmingly. That wording is Apple's, and it is identical for every app that automates another. It is the only permission Margin needs to sync, and the connection is read-only.",
               },
               {
                 n: "03",
