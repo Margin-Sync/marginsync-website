@@ -5,7 +5,6 @@ import { Faq } from "@/components/Faq";
 import { Shot } from "@/components/Shot";
 import { JsonLd } from "@/components/JsonLd";
 import { Ways } from "@/components/Ways";
-import { SyncStage } from "@/components/SyncStage";
 import { CountUp } from "@/components/CountUp";
 import { Logo } from "@/components/Logo";
 import { stats, floorLabel } from "@/lib/stats";
@@ -170,11 +169,7 @@ function Hero() {
           </p>
         </div>
 
-        <div className="animate-rise mt-16 sm:mt-20" style={{ animationDelay: "220ms" }}>
-          <SyncStage />
-        </div>
-
-        <div className="tilt-stage mx-auto mt-20 max-w-5xl sm:mt-24">
+        <div className="tilt-stage mx-auto mt-16 max-w-5xl sm:mt-20">
           <div className="tilt-in">
             <Shot
               name="hero"
