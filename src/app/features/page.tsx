@@ -17,28 +17,28 @@ export const metadata: Metadata = {
 const features = [
   {
     shot: "folders",
-    title: "Choose exactly what goes to Notion.",
-    body: "Pick whole accounts or single folders. Margin only ever reads the ones you tick.",
+    title: "Pick the folders to sync.",
+    body: "Choose whole accounts or single folders. Margin only reads the ones you tick.",
     points: [
       "iCloud, On My Mac and other accounts stay separate",
-      "Every note shows whether it's in Notion yet",
+      "Each note shows whether it's in Notion yet",
       "Unticked folders are never read",
     ],
   },
   {
     shot: "activity",
-    title: "See every change it makes.",
-    body: "Each page Margin creates, updates or removes in Notion is logged with the time it happened.",
+    title: "See what changed.",
+    body: "Every page Margin creates, updates or removes in Notion is listed with the time.",
     points: [
       "New pages, updates and removals, newest first",
       "An Issues page for anything that needs you",
-      "Nothing happens without a record",
+      "Grouped by day",
     ],
   },
   {
     shot: "schedule",
-    title: "Runs on its own.",
-    body: "Set it once. Margin syncs in the background, as often or as rarely as you like.",
+    title: "Set how often it runs.",
+    body: "Margin syncs in the background on the schedule you pick.",
     points: [
       "Every 15 minutes, up to once a day",
       "Pause any time, or sync now by hand",
@@ -47,12 +47,12 @@ const features = [
   },
   {
     shot: "notion",
-    title: "You decide how Notion is kept.",
-    body: "Two switches cover what happens on the Notion side, and you can disconnect whenever you like.",
+    title: "Choose what happens in Notion.",
+    body: "Two switches control the Notion side. You can disconnect at any time.",
     points: [
       "Edits in Apple Notes update their page",
       "Deleted notes are archived only if you say so",
-      "Disconnect any time. Your pages stay",
+      "If you disconnect, your pages stay in Notion",
     ],
   },
 ];
@@ -60,15 +60,15 @@ const features = [
 const safety = [
   {
     t: "Never writes to Apple Notes",
-    d: "The connection is read-only. No bug in a sync can touch a note you wrote.",
+    d: "The connection is read-only, so Margin can't edit or delete your notes.",
   },
   {
     t: "Leaves unchanged notes alone",
-    d: "If a note hasn't changed, its page isn't touched, so anything you added in Notion stays put.",
+    d: "If a note hasn't changed, Margin doesn't touch its page, so anything you added in Notion stays."
   },
   {
-    t: "Stops itself if a run looks wrong",
-    d: "Move to a new Mac and your library can look brand new. Margin pauses and asks rather than duplicating it.",
+    t: "Asks before a big change",
+    d: "On a new Mac, your notes can look brand new to Margin. It stops and asks instead of creating duplicates.",
   },
 ];
 
@@ -78,11 +78,11 @@ export default function FeaturesPage() {
       <PageHero
         title={
           <>
-            Built for the notes
-            <br className="hidden sm:block" /> you already have.
+            Everything
+            <br className="hidden sm:block" /> Margin does.
           </>
         }
-        body="Pick your folders, set a schedule, and Margin keeps Notion in step with Apple Notes. Here's everything it does."
+        body="Pick folders, set a schedule, and check what changed. Here's each part of the app."
       >
         <DownloadButton large />
       </PageHero>
@@ -122,14 +122,14 @@ export default function FeaturesPage() {
           <Formats showNotYet={false} />
         </div>
         <p className="mt-8 text-[14px] text-muted">
-          PDFs and other attachments are next. <TextLink href="/roadmap">See the roadmap</TextLink>
+          PDFs and other attachments are in progress. <TextLink href="/roadmap">See the roadmap</TextLink>
         </p>
       </Section>
 
       <Section className="section-band">
         <Head
-          title="Careful with your notes, by design."
-          body="A sync tool touches the things you can't afford to lose. These rules are built into how Margin works."
+          title="How Margin keeps your notes safe."
+          body="Three rules that are built into every sync."
         />
         <div className="mt-12 grid gap-4 md:grid-cols-3">
           {safety.map((s) => (
@@ -140,7 +140,7 @@ export default function FeaturesPage() {
           ))}
         </div>
         <p className="mt-8 text-[14px] text-muted">
-          What leaves your Mac, and what never does. <TextLink href="/security">Privacy and security</TextLink>
+          More on what leaves your Mac: <TextLink href="/security">Privacy and security</TextLink>
         </p>
       </Section>
 

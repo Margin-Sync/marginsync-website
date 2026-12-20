@@ -13,25 +13,25 @@ const ways = [
   {
     name: "Copy and paste",
     verdict: "Goes stale",
-    why: "Works once. Edit the note tomorrow and the Notion copy is quietly wrong.",
+    why: "Fine once. After that, every edit has to be pasted again by hand.",
     art: <CopyPasteArt />,
   },
   {
     name: "Zapier, Make, IFTTT",
     verdict: "Nothing to connect to",
-    why: "Apple publishes no Apple Notes API, so there's no trigger for them to offer.",
+    why: "None of them list Apple Notes as a trigger, because Apple doesn't provide one.",
     art: <NoPlugArt />,
   },
   {
     name: "Apple Shortcuts",
     verdict: "Only when you tap",
-    why: "Fetches a note when you run it. Can't spot a change or build Notion blocks.",
+    why: "Can grab a note when you run it, but can't watch for changes or create Notion blocks.",
     art: <TapArt />,
   },
   {
     name: "Export to files",
     verdict: "A pile of files",
-    why: "HTML and PDFs, folders flattened, images detached. Out of date on arrival.",
+    why: "You get HTML or PDF files with no folders, loose images, and no updates.",
     art: <FilesArt />,
   },
 ];
@@ -58,17 +58,17 @@ export function Ways() {
       <div className="card mt-4 grid items-center gap-8 overflow-hidden p-7 sm:p-9 lg:grid-cols-[1fr_1.1fr]">
         <div>
           <p className="display-sm text-[1.7rem] text-paper sm:text-[2rem]">
-            Reads your notes on your Mac, where they actually live.
+            Margin reads notes straight from the Notes app on your Mac.
           </p>
           <p className="mt-3 max-w-md text-[14.5px] leading-relaxed text-muted">
-            No API needed. Margin asks the Notes app directly, spots what changed,
-            and rebuilds only those pages in Notion. On a schedule, without you.
+            It checks for changes on a schedule and updates only the Notion pages
+            that changed. No API or automation account needed.
           </p>
           <Link
             href="/alternatives"
             className="mt-5 inline-flex items-center gap-1.5 text-[14px] font-medium text-paper underline decoration-line-2 underline-offset-4 hover:decoration-paper"
           >
-            Every method compared <IconArrowRight size={14} />
+            Compare every method <IconArrowRight size={14} />
           </Link>
         </div>
         <ul className="grid gap-2.5 sm:grid-cols-2">

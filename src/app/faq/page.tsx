@@ -16,8 +16,8 @@ export default function FaqPage() {
     <PageShell>
       <JsonLd schema={faqPageSchema()} />
       <PageHero
-        title="Questions, answered."
-        body="What people ask before they install. Don't see yours?"
+        title="Frequently asked questions."
+        body="Can't find your question here? Email us."
       >
         <a
           href={`mailto:${site.email}`}

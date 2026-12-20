@@ -20,12 +20,12 @@ const columns = [
     tone: "bg-tile-green text-accent",
     dot: "bg-green",
     items: [
-      { t: "Notes as real Notion blocks", d: "Headings, checklists, tables, code, quotes and 15 formats in all." },
-      { t: "Images inside notes", d: "Uploaded once and reused, never duplicated." },
-      { t: "Folders mirrored", d: "Each folder becomes a Notion page holding its notes." },
+      { t: "Notes as Notion blocks", d: "15 kinds of formatting, including checklists, tables and code." },
+      { t: "Images in notes", d: "Each image is uploaded once and reused." },
+      { t: "Folders", d: "Each folder becomes a Notion page that holds its notes." },
       { t: "Background sync on a schedule", d: "Every 15 minutes up to daily, or by hand." },
-      { t: "Activity log and Issues", d: "A record of every change, and anything that needs you." },
-      { t: "New-Mac duplicate guard", d: "Pauses and asks instead of copying your library twice." },
+      { t: "Activity and Issues", d: "A list of every change, and anything that needs your attention." },
+      { t: "Duplicate protection", d: "Stops and asks if a new Mac would create a second copy of your notes." },
     ],
   },
   {
@@ -35,7 +35,7 @@ const columns = [
     items: [
       {
         t: "PDFs and file attachments",
-        d: "Also audio, sketches and scanned documents. Apple keeps these outside the note itself, so they need their own path into Notion.",
+        d: "Also audio, sketches and scanned documents. Apple stores these separately from the note, so they need extra work.",
       },
     ],
   },
@@ -46,7 +46,7 @@ const columns = [
     items: [
       {
         t: "Intel Macs",
-        d: "Today's build is for Apple silicon. Email us and you'll be first to try an Intel build.",
+        d: "Margin only runs on Apple silicon today. Email us if you'd like to test an Intel build.",
       },
     ],
   },
@@ -56,8 +56,8 @@ export default function RoadmapPage() {
   return (
     <PageShell>
       <PageHero
-        title="Where Margin is going."
-        body="What it does today, what we're building, and what comes next. Updated as things ship."
+        title="Roadmap."
+        body="What's done, what we're working on, and what's next. We update it when things ship."
       />
 
       <section className="px-6 pb-24">
@@ -93,8 +93,8 @@ export default function RoadmapPage() {
 
       <Section className="section-band">
         <Head
-          title="Two things we won't do, on purpose."
-          body="Both are choices that keep your notes safe, not gaps waiting to be filled."
+          title="What Margin won't do."
+          body="We decided against these to keep your notes safe."
         />
         <div className="mt-12 grid gap-4 md:grid-cols-2">
           <div className="card p-7 sm:p-8">
@@ -103,20 +103,20 @@ export default function RoadmapPage() {
             </span>
             <p className="mt-5 text-[1.3rem] font-semibold text-paper">One direction only</p>
             <p className="mt-2 text-[14.5px] leading-relaxed text-muted">
-              Margin copies Apple Notes into Notion and never writes back. Two-way
-              sync means guessing which edit wins, and that guess is exactly where
-              sync tools quietly lose notes. One direction is a promise we can keep.
+              Margin copies Apple Notes into Notion and never writes back. With
+              two-way sync, a conflict between edits can overwrite a note, and we
+              don&apos;t want that risk.
             </p>
           </div>
           <div className="card p-7 sm:p-8">
             <span className="tile h-10 w-10 bg-tile-blue text-blue dark:text-[#8fb0ff]">
               <IconMac size={19} />
             </span>
-            <p className="mt-5 text-[1.3rem] font-semibold text-paper">Your Mac does the reading</p>
+            <p className="mt-5 text-[1.3rem] font-semibold text-paper">Sync while your Mac is asleep</p>
             <p className="mt-2 text-[14.5px] leading-relaxed text-muted">
-              Notes are read on your Mac, never by a server, so sync runs while your
-              Mac is awake. Close the lid and it picks up where it left off. A note
-              written on your iPhone arrives once your Mac has seen it.
+              Your notes are read on your Mac, not on a server, so Margin only syncs
+              while your Mac is awake. When it wakes, it catches up. Notes written on
+              your iPhone sync once they reach your Mac.
             </p>
           </div>
         </div>
@@ -128,9 +128,9 @@ export default function RoadmapPage() {
             <IconSync size={22} />
           </span>
           <div className="flex-1">
-            <p className="text-[1.4rem] font-semibold text-paper">Something you need?</p>
+            <p className="text-[1.4rem] font-semibold text-paper">Missing something?</p>
             <p className="mt-1.5 text-[15px] text-muted">
-              The roadmap is shaped by the people using Margin. Tell us what would make it work for you.
+              Tell us what you need. Requests from users decide what we build next.
             </p>
           </div>
           <a href={`mailto:${site.email}?subject=Margin%20feature%20request`} className="btn-primary px-6 py-3 text-[15px]">

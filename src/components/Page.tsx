@@ -120,8 +120,8 @@ export function DownloadButton({ large = false }: { large?: boolean }) {
 
 /** The dark closing band every page ends on. */
 export function CtaBand({
-  title = "Stop copying. Start syncing.",
-  body = "Five minutes from download to your first page in Notion.",
+  title = "Try Margin free.",
+  body = "Free during the beta. Setup takes about five minutes.",
 }: {
   title?: string;
   body?: string;

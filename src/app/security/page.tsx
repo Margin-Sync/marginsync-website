@@ -19,25 +19,25 @@ const promises = [
     icon: <IconShield size={19} />,
     tone: "bg-tile-green text-accent",
     t: "Read-only at the source",
-    d: "Margin can't change or delete a note you wrote. It reads, and that's all it can do.",
+    d: "Margin can read your notes but can't change or delete them.",
   },
   {
     icon: <IconServer size={19} />,
     tone: "bg-tile-blue text-blue dark:text-[#8fb0ff]",
-    t: "Notes go to your Notion only",
-    d: "Straight from your Mac to the workspace you connected. Never through our servers.",
+    t: "Notes only go to your Notion",
+    d: "They go from your Mac to the workspace you connected, not through our servers.",
   },
   {
     icon: <IconLock size={19} />,
     tone: "bg-tile-violet text-violet dark:text-[#b4a0ff]",
     t: "Your Notion key stays on your Mac",
-    d: "Kept in the macOS Keychain, never in a file or on a server. Revoke it from Notion any time.",
+    d: "It's stored in the macOS Keychain. You can revoke it from Notion at any time.",
   },
   {
     icon: <IconMac size={19} />,
     tone: "bg-tile-grey text-paper",
     t: "One permission to sync",
-    d: "Automation for Notes. No contacts, location, camera or control of your Mac.",
+    d: "Automation for Notes. Margin doesn't ask for contacts, location or your camera.",
   },
 ];
 
@@ -47,11 +47,11 @@ export default function SecurityPage() {
       <PageHero
         title={
           <>
-            Your notes are yours.
-            <br className="hidden sm:block" /> Here&apos;s the proof.
+            Privacy and
+            <br className="hidden sm:block" /> security.
           </>
         }
-        body="Margin reads your notes on your Mac and writes them to your Notion. Below is every server it can contact, everything it keeps, and every permission it asks for."
+        body="Margin reads your notes on your Mac and sends them only to your Notion. This page lists every server the app connects to, what we store, and the permissions it asks for."
       />
 
       <section className="px-6 pb-24">
@@ -68,8 +68,8 @@ export default function SecurityPage() {
 
       <Section className="section-band">
         <Head
-          title="Every server the app can talk to."
-          body="All four of them, and exactly what each one receives. Only one ever sees a note: your own Notion."
+          title="Servers the app connects to."
+          body="There are four. Only Notion receives your notes."
         />
         <div className="card mt-12 overflow-x-auto">
           <table className="w-full min-w-[42rem] text-left">
@@ -108,8 +108,8 @@ export default function SecurityPage() {
 
       <Section className="section-band">
         <Head
-          title="What our server keeps. And what it never does."
-          body="Just enough to link each note to its Notion page, so a reinstall never duplicates your library."
+          title="What we store."
+          body="Only IDs that link each note to its Notion page, so reinstalling doesn't create duplicates."
         />
         <div className="mt-12 grid gap-4 lg:grid-cols-[1.5fr_1fr]">
           <div className="grid gap-4 sm:grid-cols-3">
@@ -147,14 +147,14 @@ export default function SecurityPage() {
       </Section>
 
       <Section className="section-band">
-        <Head title="The permissions it asks for." body="One to sync. One optional. The rest, never." />
+        <Head title="Permissions." body="One is needed to sync and one is optional." />
         <div className="mt-12 grid gap-4 md:grid-cols-3">
           <div className="card p-6">
             <span className="pill bg-tile-green text-accent">Needed</span>
             <p className="mt-4 text-[16px] font-semibold text-paper">{permissions.asked.name}</p>
             <p className="mt-2 text-[14px] leading-relaxed text-muted">
-              How macOS lets one app ask another for its content. Margin uses it to ask
-              the Notes app for your notes, the same route Notes&apos; own export uses.
+              Lets Margin ask the Notes app for your notes. It&apos;s the same access
+              Notes uses for its own export.
             </p>
           </div>
           <div className="card p-6">
@@ -163,7 +163,7 @@ export default function SecurityPage() {
             <p className="mt-2 text-[14px] leading-relaxed text-muted">{permissions.optional.why}</p>
           </div>
           <div className="card p-6">
-            <span className="pill bg-[rgba(196,49,75,0.09)] text-danger">Never asked</span>
+            <span className="pill bg-[rgba(196,49,75,0.09)] text-danger">Not requested</span>
             <ul className="mt-4 space-y-2.5">
               {permissions.notAsked.map((n) => (
                 <li key={n} className="flex items-center gap-2.5 text-[14px] text-paper">
