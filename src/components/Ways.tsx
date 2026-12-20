@@ -159,16 +159,16 @@ function NoPlugArt() {
       <path d="M70 64h24" className="stroke-faint" strokeWidth="2.2" strokeLinecap="round" />
       <rect x="94" y="56" width="14" height="16" rx="3.5" className="fill-surface-2 stroke-line-2" strokeWidth="1.2" />
       <path d="M108 60.5h6M108 67.5h6" className="stroke-faint" strokeWidth="2" strokeLinecap="round" />
-      <circle cx="129" cy="64" r="9" className="fill-danger" />
-      <path d="M125.5 60.5l7 7M132.5 60.5l-7 7" stroke="white" strokeWidth="1.8" strokeLinecap="round" />
+      <circle cx="131" cy="64" r="9" className="fill-danger" />
+      <path d="M127.5 60.5l7 7M134.5 60.5l-7 7" stroke="white" strokeWidth="1.8" strokeLinecap="round" />
 
-      {/* Apple Notes page, the same drawing as the copy-and-paste card */}
-      <rect x="146" y="26" width="60" height="76" rx="10" className="fill-card stroke-line-2" strokeWidth="1.2" />
-      <path d="M146.6 36a9.4 9.4 0 0 1 9.4-9.4h40a9.4 9.4 0 0 1 9.4 9.4v6.6h-58.8z" className="fill-[#f6c343]" />
-      <Line x={155} y={54} w={42} />
-      <Line x={155} y={66} w={34} />
-      <Line x={155} y={78} w={38} />
-      <text x="176" y="118" textAnchor="middle" className="fill-faint" fontSize="9.5" fontWeight="500">
+      {/* Apple Notes, the same tile size and shape as the automation node */}
+      <rect x="150" y="36" width="56" height="56" rx="14" className="fill-card stroke-line-2" strokeWidth="1.2" />
+      <path d="M150.6 50a13.4 13.4 0 0 1 13.4-13.4h28a13.4 13.4 0 0 1 13.4 13.4z" className="fill-[#f6c343]" />
+      <Line x={160} y={59} w={36} />
+      <Line x={160} y={69} w={28} />
+      <Line x={160} y={79} w={32} />
+      <text x="178" y="110" textAnchor="middle" className="fill-faint" fontSize="9.5" fontWeight="500">
         no Notes API
       </text>
     </svg>
