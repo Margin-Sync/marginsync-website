@@ -602,25 +602,13 @@ html[data-theme="dark"] .theme-toggle-icon-moon {
   border: 1px solid rgba(255, 255, 255, 0.06);
 }
 
-/* The hero screenshot settles flat as it scrolls into view (where supported). */
-.tilt-stage {
-  perspective: 2200px;
-}
-@supports (animation-timeline: view()) {
-  .tilt-in {
-    transform-origin: 50% 0%;
-    animation: tilt-in linear both;
-    animation-timeline: view();
-    animation-range: entry 0% cover 35%;
-  }
-}
-@keyframes tilt-in {
-  from {
-    transform: rotateX(16deg) scale(0.94);
-    opacity: 0.6;
-  }
-  to {
-    transform: none;
-    opacity: 1;
-  }
+
+/* No motion anywhere on the site, by request: no fades, count-ups, tilts,
+   pulses or hover lifts. Hover colour changes still apply, instantly. */
+*,
+*::before,
+*::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
 }

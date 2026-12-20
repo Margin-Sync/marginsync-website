@@ -66,8 +66,8 @@ export function ProductTour({ items }: { items: TourItem[] }) {
             id={`tour-${item.id}`}
             role="tabpanel"
             aria-hidden={item.id !== current.id}
-            className={`[grid-area:1/1] transition-opacity duration-300 ${
-              item.id === current.id ? "opacity-100" : "pointer-events-none invisible opacity-0"
+            className={`[grid-area:1/1] ${
+              item.id === current.id ? "" : "pointer-events-none invisible"
             }`}
           >
             {item.shot}

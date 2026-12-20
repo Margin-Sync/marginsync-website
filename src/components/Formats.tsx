@@ -162,7 +162,7 @@ export function Formats({ showNotYet = true }: { showNotYet?: boolean }) {
     <div>
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
         {formats.map((f) => (
-          <div key={f.name} className="card group overflow-hidden transition hover:-translate-y-0.5 hover:border-line-2">
+          <div key={f.name} className="card group overflow-hidden  hover:border-line-2">
             <div className="grid h-28 place-items-center bg-surface/60 px-4">{f.demo}</div>
             <p className="border-t border-line px-4 py-3 text-[13.5px] font-medium text-paper">{f.name}</p>
           </div>

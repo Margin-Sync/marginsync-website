@@ -31,19 +31,18 @@ export function PageHero({
   return (
     <section className="px-6 pb-16 pt-20 sm:pb-20 sm:pt-28">
       <div className="mx-auto max-w-4xl text-center">
-        <h1 className="display animate-rise text-[2.9rem] leading-[1.02] text-paper sm:text-[4.6rem]">
+        <h1 className="display text-[2.9rem] leading-[1.02] text-paper sm:text-[4.6rem]">
           {title}
         </h1>
         {body && (
           <p
-            className="animate-rise mx-auto mt-6 max-w-2xl text-[1.1rem] leading-relaxed text-muted sm:text-[1.25rem]"
-            style={{ animationDelay: "80ms" }}
+            className="mx-auto mt-6 max-w-2xl text-[1.1rem] leading-relaxed text-muted sm:text-[1.25rem]"
           >
             {body}
           </p>
         )}
         {children && (
-          <div className="animate-rise mt-9" style={{ animationDelay: "140ms" }}>
+          <div className="mt-9">
             {children}
           </div>
         )}
@@ -130,7 +129,7 @@ export function CtaBand({
     <section className="px-3 pb-10 pt-6 sm:px-6">
       <div className="ink-band relative mx-auto max-w-[84rem] overflow-hidden rounded-[32px] px-6 py-24 text-center sm:py-32">
         <div className="mx-auto grid h-20 w-20 place-items-center rounded-[24px] bg-white text-ink shadow-[0_0_0_8px_rgba(64,197,88,0.14)]">
-          <Logo size={44} pulse />
+          <Logo size={44} />
         </div>
         <h2 className="display mx-auto mt-8 max-w-3xl text-[2.6rem] text-white sm:text-[4.4rem]">
           {title}

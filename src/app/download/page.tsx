@@ -22,7 +22,7 @@ export default async function DownloadPage() {
       <Nav />
       <main className="aperture relative overflow-hidden px-6 pb-28 pt-32">
         <div className="relative z-10 mx-auto max-w-xl text-center">
-          <Logo size={56} className="mx-auto text-paper" pulse />
+          <Logo size={56} className="mx-auto text-paper" />
           <h1 className="display-sm text-[2.3rem] leading-tight text-paper sm:text-[3rem]">
             Download the free beta.
           </h1>

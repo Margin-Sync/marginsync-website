@@ -2,7 +2,6 @@ import Link from "next/link";
 import { Shot } from "@/components/Shot";
 import { JsonLd } from "@/components/JsonLd";
 import { Ways } from "@/components/Ways";
-import { CountUp } from "@/components/CountUp";
 import { Formats } from "@/components/Formats";
 import { ProductTour } from "@/components/ProductTour";
 import { PageShell, Section, Head, AppleIcon, CtaBand } from "@/components/Page";
@@ -46,28 +45,26 @@ function Hero() {
         <div className="mx-auto max-w-4xl text-center">
           <Link
             href="/download"
-            className="animate-rise inline-flex items-center gap-2 rounded-full border border-line bg-card py-1 pl-1 pr-3 text-[13px] font-medium text-muted transition hover:text-paper"
+            className="inline-flex items-center gap-2 rounded-full border border-line bg-card py-1 pl-1 pr-3 text-[13px] font-medium text-muted transition hover:text-paper"
           >
             <span className="pill bg-green text-ink">New</span>
             Free during the public beta
             <IconArrowRight size={14} />
           </Link>
-          <h1 className="display animate-rise mt-8 text-[3.3rem] leading-[0.98] text-paper sm:text-[5.6rem] lg:text-[6.6rem]">
+          <h1 className="display mt-8 text-[3.3rem] leading-[0.98] text-paper sm:text-[5.6rem] lg:text-[6.6rem]">
             Your Apple Notes.
             <span className="block bg-[linear-gradient(90deg,var(--color-accent),#2fb3a0)] bg-clip-text text-transparent">
               Now in Notion.
             </span>
           </h1>
           <p
-            className="animate-rise mx-auto mt-7 max-w-2xl text-[1.12rem] leading-relaxed text-muted sm:text-[1.3rem]"
-            style={{ animationDelay: "80ms" }}
+            className="mx-auto mt-7 max-w-2xl text-[1.12rem] leading-relaxed text-muted sm:text-[1.3rem]"
           >
             Margin copies the Apple Notes folders you pick into Notion, then keeps
             them up to date in the background.
           </p>
           <div
-            className="animate-rise mt-10 flex flex-wrap items-center justify-center gap-3"
-            style={{ animationDelay: "140ms" }}
+            className="mt-10 flex flex-wrap items-center justify-center gap-3"
           >
             <Link href="/download" className="btn-primary px-8 py-4 text-[16px]">
               <AppleIcon />
@@ -78,13 +75,9 @@ function Hero() {
             </a>
           </div>
           <p
-            className="animate-rise mt-6 inline-flex items-center gap-2 text-[14px] text-muted"
-            style={{ animationDelay: "180ms" }}
+            className="mt-6 inline-flex items-center gap-2 text-[14px] text-muted"
           >
-            <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-green opacity-60" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-green" />
-            </span>
+            <span className="h-2 w-2 rounded-full bg-green" />
             <span>
               <span className="font-semibold text-paper">{floorLabel(stats.notes)}</span> notes
               already synced to Notion
@@ -92,8 +85,8 @@ function Hero() {
           </p>
         </div>
 
-        <div className="tilt-stage mx-auto mt-16 max-w-5xl sm:mt-20">
-          <div className="tilt-in">
+        <div className="mx-auto mt-16 max-w-5xl sm:mt-20">
+          <div>
             <Shot
               name="hero"
               alt="Margin's Home screen: 331 notes synced from 10 folders, recent changes and sync health"
@@ -125,7 +118,7 @@ function Numbers() {
             {items.map((it) => (
               <div key={it.label} className="border-t border-white/12 pt-6">
                 <p className="text-[3.2rem] font-semibold leading-none tracking-tight text-white sm:text-[3.4rem] lg:text-[4.4rem]">
-                  <CountUp to={it.n} suffix="+" />
+                  {it.n.toLocaleString("en-US")}+
                 </p>
                 <p className="mt-3 text-[15px] text-white/60">{it.label}</p>
               </div>
@@ -259,12 +252,12 @@ function Explore() {
           <Link
             key={c.href}
             href={c.href}
-            className="card group flex flex-col p-7 transition hover:-translate-y-0.5 hover:border-line-2"
+            className="card group flex flex-col p-7  hover:border-line-2"
           >
             <span className={`tile h-10 w-10 ${c.tone}`}>{c.icon}</span>
             <p className="mt-6 flex items-center gap-2 text-[1.25rem] font-semibold text-paper">
               {c.t}
-              <span className="text-faint transition group-hover:translate-x-1 group-hover:text-paper">
+              <span className="text-faint  group-hover:text-paper">
                 <IconArrowRight size={17} />
               </span>
             </p>
