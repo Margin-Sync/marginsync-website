@@ -177,7 +177,7 @@ export default function AlternativesPage() {
             It is not the answer to every version of this question. If you are
             moving twenty notes once, the first method on this page is better
             and free.{" "}
-            <A href="/limitations">
+            <A href="/roadmap">
               What Margin doesn&apos;t do yet is listed in public
             </A>
             , and the{" "}

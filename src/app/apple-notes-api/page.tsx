@@ -161,7 +161,7 @@ export default function AppleNotesApiPage() {
               The other approaches, and where each one stops working
             </A>
             , are worth reading first, along with{" "}
-            <A href="/limitations">what Margin doesn&apos;t do yet</A>.
+            <A href="/roadmap">what Margin doesn&apos;t do yet</A>.
           </p>
           <p>
             If you already know you want the sync, the{" "}

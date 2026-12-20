@@ -37,7 +37,7 @@ export default function PricingPage() {
       <Nav />
       <main className="aperture relative overflow-hidden px-6 pb-28 pt-32">
         <div className="relative z-10 mx-auto max-w-2xl text-center">
-          <h1 className="font-serif text-[2.3rem] font-medium leading-tight tracking-[-0.02em] text-paper sm:text-[3rem]">
+          <h1 className="display-sm text-[2.3rem] leading-tight text-paper sm:text-[3rem]">
             Free while it&apos;s in beta.
           </h1>
           {/* No standfirst. The headline and the card both already say "free",
@@ -51,10 +51,10 @@ export default function PricingPage() {
         <div className="relative z-10 mx-auto mt-14 max-w-md">
           <div className="overflow-hidden rounded-2xl border border-accent-line bg-card">
             <div className="border-b border-line px-8 py-8 text-center">
-              <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-accent">
+              <p className="text-[13px] font-medium text-accent">
                 Public beta
               </p>
-              <p className="mt-4 font-serif text-[3.4rem] font-medium leading-none text-paper">
+              <p className="mt-4 display text-[3.4rem] leading-none text-paper">
                 {site.price.beta}
               </p>
               <p className="mt-3 text-[14px] text-muted">
@@ -66,7 +66,7 @@ export default function PricingPage() {
               >
                 Download for Mac
               </Link>
-              <p className="mt-4 font-mono text-[11px] text-faint">
+              <p className="mt-4 text-[13px] text-faint">
                 {site.requirements}
               </p>
             </div>
@@ -87,7 +87,7 @@ export default function PricingPage() {
 
           {/* What happens after the beta */}
           <div className="mt-6 rounded-2xl border border-line p-7">
-            <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-faint">
+            <p className="text-[13px] font-medium text-faint">
               After the beta
             </p>
             <p className="mt-4 text-[14.5px] leading-relaxed text-muted">

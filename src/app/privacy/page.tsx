@@ -40,9 +40,14 @@ export default function PrivacyPage() {
           {permissions.asked.why}
         </p>
         <p>
-          Margin does not request Full Disk Access, contacts, calendars,
-          reminders, camera, microphone, screen recording, location, or
-          accessibility control. You can withdraw the Automation permission at
+          One that is optional: <span className="text-paper">{permissions.optional.name}</span>.
+          {" "}
+          {permissions.optional.why}
+        </p>
+        <p>
+          Margin does not request contacts, calendars, reminders, camera,
+          microphone, screen recording, location, or accessibility control.
+          You can withdraw the Automation permission at
           any time in System Settings, under Privacy &amp; Security, then
           Automation.
         </p>

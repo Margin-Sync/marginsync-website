@@ -169,7 +169,7 @@ export default function HowToPage() {
           </p>
           <p>
             PDFs and other file attachments do not sync yet.{" "}
-            <A href="/limitations">
+            <A href="/roadmap">
               The full list of what Margin doesn&apos;t do, with the reason for
               each
             </A>

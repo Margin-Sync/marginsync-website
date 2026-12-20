@@ -16,10 +16,10 @@ export function LegalPage({
       <Nav />
       <main className="px-6 pb-28 pt-32">
         <article className="mx-auto max-w-2xl">
-          <h1 className="font-serif text-[2.1rem] font-medium leading-tight tracking-[-0.02em] text-paper sm:text-[2.6rem]">
+          <h1 className="display-sm text-[2.1rem] leading-tight text-paper sm:text-[2.6rem]">
             {title}
           </h1>
-          <p className="mt-4 font-mono text-[11px] text-faint">
+          <p className="mt-4 text-[13px] text-faint">
             Last updated {updated}
           </p>
           <div className="mt-12 space-y-8">{children}</div>

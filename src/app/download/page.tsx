@@ -23,7 +23,7 @@ export default async function DownloadPage() {
       <main className="aperture relative overflow-hidden px-6 pb-28 pt-32">
         <div className="relative z-10 mx-auto max-w-xl text-center">
           <Logo size={56} className="mx-auto text-paper" pulse />
-          <h1 className="font-serif text-[2.3rem] font-medium leading-tight tracking-[-0.02em] text-paper sm:text-[3rem]">
+          <h1 className="display-sm text-[2.3rem] leading-tight text-paper sm:text-[3rem]">
             Download the free beta.
           </h1>
           <p className="mx-auto mt-5 max-w-md text-[1.02rem] leading-relaxed text-muted">
@@ -41,7 +41,7 @@ export default async function DownloadPage() {
                 <AppleIcon />
                 Download for Mac
               </DownloadButton>
-              <p className="mt-5 font-mono text-[11px] text-faint">
+              <p className="mt-5 text-[13px] text-faint">
                 {release?.version && `v${release.version}, `}
                 {formatSize(primary.size)}
                 {release?.publishedAt && `, ${formatDate(release.publishedAt)}`}
@@ -58,13 +58,13 @@ export default async function DownloadPage() {
                 <AppleIcon />
                 Get the latest release
               </a>
-              <p className="mt-5 font-mono text-[11px] text-faint">
+              <p className="mt-5 text-[13px] text-faint">
                 Opens the release list on GitHub
               </p>
             </>
           )}
 
-          <p className="mt-3 font-mono text-[11px] text-faint">
+          <p className="mt-3 text-[13px] text-faint">
             {site.requirements}
           </p>
 
@@ -104,7 +104,7 @@ export default async function DownloadPage() {
                   i > 0 ? "border-t border-line" : ""
                 }`}
               >
-                <p className="font-mono text-[11px] text-accent sm:w-10">{s.n}</p>
+                <p className="text-[13px] text-accent sm:w-10">{s.n}</p>
                 <div>
                   <p className="text-[15px] font-medium text-paper">{s.t}</p>
                   <p className="mt-1.5 text-[14px] leading-relaxed text-muted">{s.d}</p>
@@ -125,7 +125,7 @@ export default async function DownloadPage() {
         {/* The Automation prompt, explained where it's about to appear. */}
         <div className="relative z-10 mx-auto mt-24 max-w-5xl">
           <div className="max-w-2xl">
-            <h2 className="font-serif text-[1.7rem] font-medium leading-snug tracking-[-0.015em] text-paper sm:text-[2.1rem]">
+            <h2 className="display-sm text-[1.7rem] leading-tight text-paper sm:text-[2.1rem]">
               macOS will ask for one permission.
             </h2>
           </div>

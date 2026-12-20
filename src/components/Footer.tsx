@@ -33,10 +33,10 @@ export function Footer() {
           <FooterCol
             title="Product"
             items={[
+              { href: "/features", label: "Features" },
               { href: "/download", label: "Download" },
-              { href: "/#how", label: "How it works" },
-              { href: "/limitations", label: "Limitations" },
-              { href: "/#faq", label: "FAQ" },
+              { href: "/roadmap", label: "Roadmap" },
+              { href: "/faq", label: "FAQ" },
             ]}
           />
           {/* The written pages need a permanent link from every page on the
@@ -53,9 +53,10 @@ export function Footer() {
             ]}
           />
           <FooterCol
-            title="Legal"
+            title="Trust"
             items={[
-              { href: "/privacy", label: "Privacy" },
+              { href: "/security", label: "Privacy and security" },
+              { href: "/privacy", label: "Privacy policy" },
               { href: "/terms", label: "Terms" },
             ]}
           />

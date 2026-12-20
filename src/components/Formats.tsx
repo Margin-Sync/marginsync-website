@@ -5,7 +5,7 @@ import Link from "next/link";
  * itself, the way it looks on the Notion page Margin builds.
  *
  * Keep this list inside what transform/markdownToNotion.ts actually emits,
- * and in step with /limitations.
+ * and in step with /roadmap.
  */
 
 const bar = "h-[5px] rounded-full bg-faint/35";
@@ -157,7 +157,7 @@ const notYet = [
   { t: "Notion back to Apple Notes", s: "Not planned" },
 ];
 
-export function Formats() {
+export function Formats({ showNotYet = true }: { showNotYet?: boolean }) {
   return (
     <div>
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
@@ -169,6 +169,7 @@ export function Formats() {
         ))}
       </div>
 
+      {showNotYet && (
       <div className="mt-6 flex flex-col gap-4 rounded-2xl border border-dashed border-line-2 px-6 py-5 lg:flex-row lg:items-center">
         <p className="shrink-0 text-[14px] font-semibold text-paper">Not yet</p>
         <ul className="flex flex-wrap gap-2">
@@ -180,12 +181,13 @@ export function Formats() {
           ))}
         </ul>
         <Link
-          href="/limitations"
+          href="/roadmap"
           className="shrink-0 text-[13.5px] font-medium text-paper underline decoration-line-2 underline-offset-4 hover:decoration-paper lg:ml-auto"
         >
-          Why each one
+          See the roadmap
         </Link>
       </div>
+      )}
     </div>
   );
 }

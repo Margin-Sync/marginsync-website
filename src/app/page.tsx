@@ -1,113 +1,39 @@
 import Link from "next/link";
-import { Nav } from "@/components/Nav";
-import { Footer } from "@/components/Footer";
-import { Faq } from "@/components/Faq";
 import { Shot } from "@/components/Shot";
 import { JsonLd } from "@/components/JsonLd";
 import { Ways } from "@/components/Ways";
-import { Formats } from "@/components/Formats";
 import { CountUp } from "@/components/CountUp";
-import { Logo } from "@/components/Logo";
-import { stats, floorLabel } from "@/lib/stats";
 import { NoteToNotion } from "@/components/NoteToNotion";
 import { ProductTour } from "@/components/ProductTour";
+import { PageShell, Section, Head, AppleIcon, CtaBand } from "@/components/Page";
 import {
   IconActivity,
   IconArrowRight,
   IconClock,
-  IconEyeOff,
   IconFolder,
-  IconMac,
   IconPage,
   IconShield,
 } from "@/components/Icons";
-import { neverStored, outboundHosts } from "@/lib/privacy";
-import { faqPageSchema, softwareApplicationSchema } from "@/lib/schema";
+import { stats, floorLabel } from "@/lib/stats";
+import { softwareApplicationSchema } from "@/lib/schema";
 
 /**
- * The homepage, rebuilt around the redesigned app.
- *
- * The rule for every section: show the thing, not an adjective about it.
- * Real screenshots, a note before and after, a table of what each workaround
- * can and can't do, and the actual list of servers the app talks to. Every
- * number on this page is a fact about the shipping app that someone can check,
- * never a usage statistic we can't prove.
+ * The homepage tells the story and sells; the detail lives on its own pages
+ * (Features, Security, Roadmap, FAQ). Every number here is either a property
+ * of the shipping app or a real count from the sync backend (lib/stats.ts).
  */
 export default function Home() {
   return (
-    <>
+    <PageShell>
       <JsonLd schema={softwareApplicationSchema()} />
-      <JsonLd schema={faqPageSchema()} />
-      <Nav />
-      <main className="pt-16">
-        <Hero />
-        <Numbers />
-        <BeforeAfter />
-        <Tour />
-        <Workarounds />
-        <Fidelity />
-        <Trust />
-        <FaqSection />
-        <FinalCta />
-      </main>
-      <Footer />
-    </>
-  );
-}
-
-/* ── Shared ──────────────────────────────────────────────────────────── */
-
-function Section({
-  id,
-  children,
-  className = "",
-}: {
-  id?: string;
-  children: React.ReactNode;
-  className?: string;
-}) {
-  return (
-    <section id={id} className={`scroll-mt-16 px-6 py-24 sm:py-28 ${className}`}>
-      <div className="mx-auto max-w-6xl">{children}</div>
-    </section>
-  );
-}
-
-function Head({
-  title,
-  body,
-  center = false,
-}: {
-  title: React.ReactNode;
-  body?: React.ReactNode;
-  center?: boolean;
-}) {
-  return (
-    <div className={center ? "mx-auto max-w-2xl text-center" : "max-w-2xl"}>
-      <h2 className="display-sm text-[2rem] text-paper sm:text-[2.6rem]">{title}</h2>
-      {body && (
-        <p className="mt-4 text-[1.02rem] leading-relaxed text-muted sm:text-[1.08rem]">{body}</p>
-      )}
-    </div>
-  );
-}
-
-function TextLink({ href, children }: { href: string; children: React.ReactNode }) {
-  return (
-    <Link
-      href={href}
-      className="inline-flex items-center gap-1 font-medium text-paper underline decoration-line-2 underline-offset-4 transition hover:decoration-paper"
-    >
-      {children}
-    </Link>
-  );
-}
-
-function AppleIcon() {
-  return (
-    <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-      <path d="M17.05 12.53c-.02-2.2 1.8-3.26 1.88-3.31-1.02-1.5-2.62-1.7-3.18-1.72-1.35-.14-2.64.8-3.33.8-.69 0-1.75-.78-2.87-.76-1.48.02-2.84.86-3.6 2.18-1.53 2.66-.39 6.6 1.1 8.76.73 1.06 1.6 2.25 2.74 2.2 1.1-.04 1.51-.71 2.84-.71 1.32 0 1.7.71 2.86.69 1.18-.02 1.93-1.07 2.65-2.14.84-1.23 1.18-2.42 1.2-2.48-.03-.01-2.3-.88-2.32-3.5zM14.88 5.6c.6-.74 1.01-1.76.9-2.78-.87.04-1.93.58-2.56 1.31-.56.65-1.06 1.69-.93 2.69.97.07 1.97-.49 2.59-1.22z" />
-    </svg>
+      <Hero />
+      <Numbers />
+      <BeforeAfter />
+      <Tour />
+      <Workarounds />
+      <Explore />
+      <CtaBand />
+    </PageShell>
   );
 }
 
@@ -304,164 +230,53 @@ function Workarounds() {
   );
 }
 
-/* ── 6. Fidelity ─────────────────────────────────────────────────────── */
+/* ── 6. Explore ───────────────────────────────────────────────────────── */
 
-function Fidelity() {
+function Explore() {
+  const cards = [
+    {
+      href: "/features",
+      icon: <IconPage size={19} />,
+      tone: "bg-tile-green text-accent",
+      t: "Features",
+      d: "Folders, schedule, activity, and the 15 formats that carry over.",
+    },
+    {
+      href: "/security",
+      icon: <IconShield size={19} />,
+      tone: "bg-tile-blue text-blue dark:text-[#8fb0ff]",
+      t: "Privacy and security",
+      d: "Every server it talks to, and everything it never stores.",
+    },
+    {
+      href: "/roadmap",
+      icon: <IconClock size={19} />,
+      tone: "bg-tile-violet text-violet dark:text-[#b4a0ff]",
+      t: "Roadmap",
+      d: "What's shipped, what we're building, and what's next.",
+    },
+  ];
   return (
     <Section className="section-band">
-      <Head
-        title="Everything you wrote, the way you wrote it."
-        body="15 kinds of formatting come across as real Notion blocks you can keep editing."
-      />
-      <div className="mt-12">
-        <Formats />
-      </div>
-    </Section>
-  );
-}
-
-/* ── 7. Trust ────────────────────────────────────────────────────────── */
-
-function Trust() {
-  return (
-    <Section id="privacy" className="section-band">
-      <Head
-        title="Every server the app can talk to. All four of them."
-        body="Your notes travel from your Mac straight to your Notion. Here is everything else, and exactly what each one receives."
-      />
-
-      <div className="card mt-12 overflow-x-auto">
-        <table className="w-full min-w-[40rem] text-left">
-          <thead>
-            <tr className="border-b border-line text-[12.5px] text-faint">
-              <th className="px-6 py-3.5 font-medium">Server</th>
-              <th className="px-4 py-3.5 font-medium">Who</th>
-              <th className="px-4 py-3.5 font-medium">Why</th>
-              <th className="px-6 py-3.5 text-right font-medium">Receives</th>
-            </tr>
-          </thead>
-          <tbody>
-            {outboundHosts.map((h) => {
-              const content = h.carries === "Note content";
-              return (
-                <tr key={h.host} className="border-t border-line align-top first:border-t-0">
-                  <td className="px-6 py-4 font-mono text-[13px] text-paper">{h.host}</td>
-                  <td className="px-4 py-4 text-[14px] text-paper">{h.who}</td>
-                  <td className="max-w-md px-4 py-4 text-[13.5px] leading-relaxed text-muted">
-                    {h.why.split(". ")[0].replace(/\.$/, "")}.
-                  </td>
-                  <td className="px-6 py-4 text-right">
-                    <span
-                      className={`pill ${
-                        content
-                          ? "bg-tile-blue text-blue dark:text-[#8fb0ff]"
-                          : "bg-tile-green text-accent"
-                      }`}
-                    >
-                      {content ? "Your notes" : "No note data"}
-                    </span>
-                  </td>
-                </tr>
-              );
-            })}
-          </tbody>
-        </table>
-      </div>
-
-      <div className="mt-4 grid gap-4 md:grid-cols-3">
-        <div className="card p-6">
-          <span className="tile h-9 w-9 bg-tile-green text-accent">
-            <IconShield size={17} />
-          </span>
-          <p className="mt-4 text-[15px] font-semibold text-paper">Read-only at the source</p>
-          <p className="mt-1.5 text-[13.5px] leading-relaxed text-muted">
-            Margin can&apos;t change or delete a note you wrote. Sync runs one way,
-            Apple Notes to Notion.
-          </p>
-        </div>
-        <div className="card p-6">
-          <span className="tile h-9 w-9 bg-tile-blue text-blue dark:text-[#8fb0ff]">
-            <IconMac size={17} />
-          </span>
-          <p className="mt-4 text-[15px] font-semibold text-paper">
-            Your Notion key stays on your Mac
-          </p>
-          <p className="mt-1.5 text-[13.5px] leading-relaxed text-muted">
-            Stored in the macOS Keychain, never in a file or on a server. Revoke it
-            from Notion whenever you like.
-          </p>
-        </div>
-        <div className="card p-6">
-          <span className="tile h-9 w-9 bg-tile-violet text-violet dark:text-[#b4a0ff]">
-            <IconEyeOff size={17} />
-          </span>
-          <p className="mt-4 text-[15px] font-semibold text-paper">What our server never holds</p>
-          <ul className="mt-2 space-y-1">
-            {neverStored.slice(0, 4).map((n) => (
-              <li key={n} className="flex items-center gap-2 text-[13.5px] text-muted">
-                <span className="h-1 w-1 rounded-full bg-faint" />
-                {n}
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
-
-      <p className="mt-6 text-[13.5px] text-muted">
-        Margin&apos;s server keeps only an id-to-id table so a reinstall doesn&apos;t
-        duplicate your pages.{" "}
-        <TextLink href="/privacy">Every column of it is on the privacy page</TextLink>
-      </p>
-    </Section>
-  );
-}
-
-/* ── 8. FAQ ──────────────────────────────────────────────────────────── */
-
-function FaqSection() {
-  return (
-    <Section id="faq" className="section-band">
-      <div className="mx-auto max-w-2xl">
-        <Head center title="Worth asking before you install." />
-        <div className="mt-12">
-          <Faq />
-        </div>
-      </div>
-    </Section>
-  );
-}
-
-/* ── 9. Close ────────────────────────────────────────────────────────── */
-
-function FinalCta() {
-  return (
-    <section className="px-3 pb-10 sm:px-6">
-      <div className="ink-band relative mx-auto max-w-[84rem] overflow-hidden rounded-[32px] px-6 py-24 text-center sm:py-32">
-        <div className="mx-auto grid h-20 w-20 place-items-center rounded-[24px] bg-white text-ink shadow-[0_0_0_8px_rgba(64,197,88,0.14)]">
-          <Logo size={44} pulse />
-        </div>
-        <h2 className="display mx-auto mt-8 max-w-3xl text-[2.6rem] text-white sm:text-[4.4rem]">
-          Stop copying. Start syncing.
-        </h2>
-        <p className="mx-auto mt-5 max-w-md text-[1.08rem] leading-relaxed text-white/60">
-          Five minutes from download to your first page in Notion.
-        </p>
-        <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
+      <Head title="Go deeper." />
+      <div className="mt-10 grid gap-4 md:grid-cols-3">
+        {cards.map((c) => (
           <Link
-            href="/download"
-            className="inline-flex items-center gap-2.5 rounded-full bg-white px-8 py-4 text-[16px] font-semibold text-ink transition hover:opacity-90"
+            key={c.href}
+            href={c.href}
+            className="card group flex flex-col p-7 transition hover:-translate-y-0.5 hover:border-line-2"
           >
-            <AppleIcon />
-            Download for Mac
+            <span className={`tile h-10 w-10 ${c.tone}`}>{c.icon}</span>
+            <p className="mt-6 flex items-center gap-2 text-[1.25rem] font-semibold text-paper">
+              {c.t}
+              <span className="text-faint transition group-hover:translate-x-1 group-hover:text-paper">
+                <IconArrowRight size={17} />
+              </span>
+            </p>
+            <p className="mt-2 text-[14.5px] leading-relaxed text-muted">{c.d}</p>
           </Link>
-          <Link
-            href="/how-to-sync-apple-notes-to-notion"
-            className="inline-flex items-center rounded-full border border-white/20 px-7 py-4 text-[16px] font-medium text-white transition hover:bg-white/10"
-          >
-            Read the setup guide
-          </Link>
-        </div>
+        ))}
       </div>
-    </section>
+    </Section>
   );
 }

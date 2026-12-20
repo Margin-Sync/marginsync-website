@@ -9,7 +9,7 @@ import { IconImage } from "./Icons";
  * reader can check line by line rather than take on trust.
  *
  * Block types here must stay inside what transform/markdownToNotion.ts
- * actually emits (see the Fidelity list and /limitations).
+ * actually emits (see the Fidelity list and /roadmap).
  */
 
 const checklist = [

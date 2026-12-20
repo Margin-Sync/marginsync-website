@@ -1,0 +1,35 @@
+import type { Metadata } from "next";
+import { PageShell, PageHero, CtaBand } from "@/components/Page";
+import { Faq } from "@/components/Faq";
+import { JsonLd } from "@/components/JsonLd";
+import { faqPageSchema } from "@/lib/schema";
+import { site } from "@/lib/site";
+
+export const metadata: Metadata = {
+  title: "FAQ",
+  description: "Answers to the questions people ask before installing Margin: privacy, editing in Notion, deletes, images, pricing and requirements.",
+};
+
+/** The FAQ schema lives here because this is where the answers are visible. */
+export default function FaqPage() {
+  return (
+    <PageShell>
+      <JsonLd schema={faqPageSchema()} />
+      <PageHero
+        title="Questions, answered."
+        body="What people ask before they install. Don't see yours?"
+      >
+        <a
+          href={`mailto:${site.email}`}
+          className="btn-secondary px-6 py-3 text-[15px]"
+        >
+          Email us
+        </a>
+      </PageHero>
+      <section className="px-6 pb-24">
+        <Faq />
+      </section>
+      <CtaBand />
+    </PageShell>
+  );
+}
