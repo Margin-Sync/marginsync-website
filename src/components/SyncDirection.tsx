@@ -58,7 +58,7 @@ function Scenario() {
   return (
     <div>
       <div className="max-w-2xl">
-        <h3 className="font-serif text-[1.45rem] font-medium leading-snug tracking-[-0.015em] text-paper">
+        <h3 className="display-sm text-[1.45rem] text-paper">
           Editing on both sides, step by step.
         </h3>
         <p className="mt-3 text-[14.5px] leading-relaxed text-muted">
@@ -72,7 +72,7 @@ function Scenario() {
             key={s.when}
             className="grid gap-2 bg-bg p-6 sm:grid-cols-[6rem_1fr] sm:gap-6"
           >
-            <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-faint">
+            <span className="text-[13px] font-medium text-faint">
               {s.when}
             </span>
             <div>

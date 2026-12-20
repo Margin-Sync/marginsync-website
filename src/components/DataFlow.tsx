@@ -34,7 +34,7 @@ function Boundary() {
       items: [
         "The notes you chose to sync",
         "Their folder structure",
-        "Their attachments",
+        "Their images",
         "Nothing else, and nowhere else",
       ],
     },
@@ -55,7 +55,7 @@ function Boundary() {
       {columns.map((c) => (
         <div key={c.place} className="bg-bg p-7">
           <p
-            className={`font-mono text-[11px] uppercase tracking-[0.14em] ${
+            className={`text-[13px] font-medium ${
               c.tone === "accent" ? "text-accent" : "text-faint"
             }`}
           >
@@ -86,7 +86,7 @@ function Schema() {
   return (
     <div>
       <div className="max-w-2xl">
-        <h3 className="font-serif text-[1.45rem] font-medium leading-snug tracking-[-0.015em] text-paper">
+        <h3 className="display-sm text-[1.45rem] text-paper">
           Here is everything on the server. All of it.
         </h3>
         <p className="mt-3 text-[14.5px] leading-relaxed text-muted">
@@ -102,7 +102,7 @@ function Schema() {
         {remoteTables.map((t) => (
           <div key={t.name} className="overflow-hidden rounded-xl border border-line">
             <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 border-b border-line bg-surface px-5 py-3">
-              <span className="font-mono text-[12.5px] text-accent">{t.name}</span>
+              <span className="font-mono text-[12.5px] font-medium text-paper">{t.name}</span>
               <span className="text-[13px] text-faint">{t.purpose}</span>
             </div>
             <div className="divide-y divide-[color:var(--color-line)]">
@@ -123,7 +123,7 @@ function Schema() {
       <div className="mt-6 rounded-xl border border-line bg-surface px-5 py-4">
         <p className="text-[13.5px] leading-relaxed text-muted">
           <span className="text-paper">Note on folder names:</span>{" "}
-          <span className="font-mono text-[12.5px] text-accent">
+          <span className="font-mono text-[12.5px] font-medium text-paper">
             apple_folder_path
           </span>{" "}
           is the key each folder mapping is stored under, so folder names do
@@ -132,7 +132,7 @@ function Schema() {
       </div>
 
       <div className="mt-9">
-        <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-faint">
+        <p className="text-[13px] font-medium text-faint">
           Never stored, in any table
         </p>
         <div className="mt-4 flex flex-wrap gap-2">
@@ -141,7 +141,7 @@ function Schema() {
               key={n}
               className="rounded-full border border-line px-3.5 py-1.5 text-[13px] text-muted"
             >
-              <span className="mr-1.5 text-accent">✕</span>
+              <span className="mr-1.5 text-faint">✕</span>
               {n}
             </span>
           ))}

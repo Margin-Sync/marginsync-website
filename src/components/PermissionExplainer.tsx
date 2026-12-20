@@ -13,37 +13,37 @@ export function PermissionExplainer() {
 
       <div>
         <p className="text-[15px] font-medium text-paper">
-          {permissions.asked.name}, the one Margin needs
+          {permissions.asked.name} (needed)
         </p>
         <p className="mt-3 text-[14.5px] leading-relaxed text-muted">
           {permissions.asked.why}
         </p>
 
         <p className="mt-6 text-[15px] font-medium text-paper">
-          Why the wording is so alarming
+          Why it sounds scary
         </p>
         <p className="mt-3 text-[14.5px] leading-relaxed text-muted">
           {permissions.asked.scary}
         </p>
 
         <p className="mt-6 text-[15px] font-medium text-paper">
-          {permissions.optional.name}, offered but optional
+          {permissions.optional.name} (optional)
         </p>
         <p className="mt-3 text-[14.5px] leading-relaxed text-muted">
           {permissions.optional.why}
         </p>
 
         <div className="mt-8">
-          <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-faint">
+          <p className="text-[15px] font-medium text-paper">
             Never requested
           </p>
           <div className="mt-4 flex flex-wrap gap-2">
             {permissions.notAsked.map((p) => (
               <span
                 key={p}
-                className="rounded-full border border-line px-3.5 py-1.5 text-[13px] text-muted"
+                className="rounded-full border border-line bg-card px-3.5 py-1.5 text-[13px] text-muted"
               >
-                <span className="mr-1.5 text-accent">✕</span>
+                <span className="mr-1.5 text-faint">✕</span>
                 {p}
               </span>
             ))}
@@ -77,7 +77,7 @@ export function PermissionExplainer() {
  */
 function MacDialog() {
   return (
-    <div className="rounded-2xl border border-line bg-surface p-6 sm:p-8">
+    <div className="card bg-surface p-6 sm:p-8">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src="/permission-prompt.png"
@@ -96,7 +96,7 @@ function MacDialog() {
         // drift and let the wedges reappear.
         style={{ borderRadius: "7.84% / 7.24%" }}
       />
-      <p className="mt-5 text-center font-mono text-[11px] text-faint">
+      <p className="mt-5 text-center text-[13px] text-faint">
         You will see this once, on first run
       </p>
     </div>

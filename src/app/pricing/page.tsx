@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { Nav } from "@/components/Nav";
-import { Footer } from "@/components/Footer";
+import { PageShell, PageHero, DownloadButton } from "@/components/Page";
+import { IconCheck } from "@/components/Icons";
 import { site } from "@/lib/site";
 
 /**
@@ -26,81 +25,46 @@ const included = [
   "Unlimited notes and folders",
   `Automatic sync ${site.syncInterval}`,
   "Images inside your notes",
-  "Soft deletes, nothing destroyed",
+  "Deleted notes archived, never destroyed",
   "Issues page for anything that fails",
   "Automatic updates, signed by Apple",
 ];
 
 export default function PricingPage() {
   return (
-    <>
-      <Nav />
-      <main className="aperture relative overflow-hidden px-6 pb-28 pt-32">
-        <div className="relative z-10 mx-auto max-w-2xl text-center">
-          <h1 className="display-sm text-[2.3rem] leading-tight text-paper sm:text-[3rem]">
-            Free while it&apos;s in beta.
-          </h1>
-          {/* No standfirst. The headline and the card both already say "free",
-              and the line that sat here said it a third time while conceding
-              the app had not yet earned a price, an apology on the page that
-              is supposed to close. */}
-
-        </div>
-
-        {/* The card */}
-        <div className="relative z-10 mx-auto mt-14 max-w-md">
-          <div className="overflow-hidden rounded-2xl border border-accent-line bg-card">
-            <div className="border-b border-line px-8 py-8 text-center">
-              <p className="text-[13px] font-medium text-accent">
-                Public beta
-              </p>
-              <p className="mt-4 display text-[3.4rem] leading-none text-paper">
-                {site.price.beta}
-              </p>
-              <p className="mt-3 text-[14px] text-muted">
-                Everything, while Margin is in beta.
-              </p>
-              <Link
-                href="/download"
-                className="mt-7 btn-primary w-full justify-center px-7 py-3.5 text-[15px]"
-              >
-                Download for Mac
-              </Link>
-              <p className="mt-4 text-[13px] text-faint">
-                {site.requirements}
-              </p>
-            </div>
-
-            <ul className="space-y-3 px-8 py-7">
+    <PageShell>
+      <PageHero title="Free during the beta." body="Every feature, no card, no trial limit." />
+      <section className="px-6 pb-28">
+        <div className="mx-auto grid max-w-4xl gap-4 md:grid-cols-[1.1fr_0.9fr]">
+          <div className="card p-8">
+            <p className="text-[15px] font-semibold text-paper">Public beta</p>
+            <p className="display mt-3 text-[4rem] leading-none text-paper">{site.price.beta}</p>
+            <ul className="mt-8 space-y-3">
               {included.map((f) => (
-                <li key={f} className="flex items-start gap-3">
-                  <span className="mt-[3px] text-accent">
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
-                      <path d="M20 6 9 17l-5-5" />
-                    </svg>
+                <li key={f} className="flex items-center gap-3 text-[14.5px] text-paper">
+                  <span className="tile h-6 w-6 rounded-lg bg-tile-green text-accent">
+                    <IconCheck size={14} />
                   </span>
-                  <span className="text-[14px] leading-relaxed text-muted">{f}</span>
+                  {f}
                 </li>
               ))}
             </ul>
+            <div className="mt-8">
+              <DownloadButton />
+            </div>
+            <p className="mt-4 text-[13.5px] text-faint">{site.requirements}</p>
           </div>
-
-          {/* What happens after the beta */}
-          <div className="mt-6 rounded-2xl border border-line p-7">
-            <p className="text-[13px] font-medium text-faint">
-              After the beta
-            </p>
-            <p className="mt-4 text-[14.5px] leading-relaxed text-muted">
-              Margin may become a paid app once it leaves beta. If that happens
-              you will hear it from us first, with the terms in plain language
-              and enough notice to decide. Nothing will start charging quietly,
-              and nothing you have already synced is taken away.
+          <div className="card p-8">
+            <p className="text-[15px] font-semibold text-paper">After the beta</p>
+            <p className="mt-3 text-[14.5px] leading-relaxed text-muted">
+              Margin may become paid once the beta ends. If it does, you&apos;ll hear
+              from us first, with clear terms and time to decide. Nothing starts
+              charging on its own, and pages you&apos;ve already synced stay in your
+              Notion.
             </p>
           </div>
         </div>
-
-      </main>
-      <Footer />
-    </>
+      </section>
+    </PageShell>
   );
 }

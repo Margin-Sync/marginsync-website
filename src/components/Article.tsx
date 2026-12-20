@@ -1,7 +1,5 @@
 import Link from "next/link";
-import { Nav } from "./Nav";
-import { Footer } from "./Footer";
-import { DownloadCta } from "./DownloadCta";
+import { PageShell, CtaBand } from "./Page";
 
 /**
  * Shell and prose styling for the written pages - the guides that exist to
@@ -21,31 +19,18 @@ export function Article({
   children: React.ReactNode;
 }) {
   return (
-    <>
-      <Nav />
-      <main className="px-6 pb-28 pt-32">
-        <article className="mx-auto max-w-3xl">
-          <h1 className="display-sm text-[2.1rem] text-paper sm:text-[2.9rem]">
-            {title}
-          </h1>
-          <p className="mt-6 text-[1.08rem] leading-relaxed text-muted">
-            {standfirst}
-          </p>
-          <div className="mt-14 space-y-12">{children}</div>
-        </article>
-
-        <div className="mx-auto mt-20 max-w-3xl border-t border-line pt-14 text-center">
-          <p className="mx-auto max-w-md text-[1.02rem] leading-relaxed text-muted">
-            Margin is the Mac app that does this for you, on a schedule, from
-            the menu bar. Free for the whole beta.
-          </p>
-          <div className="mt-8">
-            <DownloadCta />
-          </div>
+    <PageShell>
+      <header className="px-6 pb-14 pt-20 sm:pt-28">
+        <div className="mx-auto max-w-3xl">
+          <h1 className="display text-[2.6rem] leading-[1.04] text-paper sm:text-[3.8rem]">{title}</h1>
+          <p className="mt-6 text-[1.12rem] leading-relaxed text-muted sm:text-[1.2rem]">{standfirst}</p>
         </div>
-      </main>
-      <Footer />
-    </>
+      </header>
+      <article className="section-band px-6 pb-24 pt-14">
+        <div className="mx-auto max-w-3xl space-y-14">{children}</div>
+      </article>
+      <CtaBand />
+    </PageShell>
   );
 }
 
@@ -61,10 +46,10 @@ export function Part({
 }) {
   return (
     <section id={id} className={id ? "scroll-mt-24" : undefined}>
-      <h2 className="display-sm text-[1.5rem] text-paper sm:text-[1.85rem]">
+      <h2 className="display-sm text-[1.6rem] text-paper sm:text-[2rem]">
         {heading}
       </h2>
-      <div className="mt-5 space-y-4 text-[15.5px] leading-relaxed text-muted">
+      <div className="mt-5 space-y-4 text-[16px] leading-[1.7] text-muted">
         {children}
       </div>
     </section>
@@ -83,7 +68,7 @@ export function Step({
 }) {
   return (
     <div className="flex gap-5">
-      <span className="mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-full border border-accent-line bg-accent-soft font-mono text-[12px] text-accent">
+      <span className="mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-full bg-btn text-[13px] font-semibold text-btn-text">
         {n}
       </span>
       <div>
@@ -107,7 +92,7 @@ export function A({
   external?: boolean;
 }) {
   const className =
-    "text-accent underline decoration-accent-line underline-offset-4 transition hover:text-paper";
+    "font-medium text-paper underline decoration-line-2 underline-offset-4 hover:decoration-paper";
 
   if (external) {
     return (
@@ -139,17 +124,17 @@ export function Verdict({
     works === "yes" ? "Works" : works === "partly" ? "Partly" : "Doesn't work";
   const tone =
     works === "yes"
-      ? "border-accent-line bg-accent-soft text-accent"
-      : "border-line-2 text-faint";
+      ? "bg-tile-green text-accent"
+      : works === "partly"
+        ? "bg-tile-grey text-muted"
+        : "bg-[rgba(196,49,75,0.09)] text-danger";
 
   return (
     /* Stacked rather than inline, so a short verdict and a long one look like
        the same component. Wrapping put the badge on its own line for two of
        six and beside the text for the rest. */
-    <div className="mt-5 rounded-lg border border-line bg-surface px-5 py-4">
-      <span
-        className={`inline-block rounded-full border px-3 py-1 font-mono text-[10.5px] uppercase tracking-[0.12em] ${tone}`}
-      >
+    <div className="card mt-5 px-5 py-4">
+      <span className={`pill ${tone}`}>
         {label}
       </span>
       <p className="mt-3 text-[14.5px] leading-relaxed text-muted">{children}</p>
