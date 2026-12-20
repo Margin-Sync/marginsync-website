@@ -64,8 +64,8 @@ export function Shot({
   return (
     <div className={`relative ${className}`}>
       {glow && <Glow />}
-      <div className="relative overflow-hidden rounded-[14px] border border-line-2 bg-card shadow-[0_1px_2px_rgba(0,0,0,0.04),0_24px_60px_-30px_rgba(0,0,0,0.28)]">
-        <TitleBar />
+      <div className="relative overflow-hidden rounded-[14px] border border-line-2 bg-card [container-type:inline-size] shadow-[0_1px_2px_rgba(0,0,0,0.04),0_24px_60px_-30px_rgba(0,0,0,0.28)]">
+        <TrafficLights />
         {sources.dark && sources.light ? (
           <>
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -93,25 +93,40 @@ export function Shot({
 }
 
 /**
- * The macOS titlebar, drawn rather than photographed.
+ * The window's traffic lights, drawn onto the capture where macOS puts them.
  *
- * The captures are clean app UI with no window chrome, so the frame lives here:
- * it stays sharp at any size, follows the page theme, and can be restyled
- * without recapturing ten screenshots. Baking it into the PNGs would fix it at
- * one resolution and one appearance.
- *
- * Traffic lights only. No title text, because the captures already carry the
- * app's own header and a second one reads as a mistake.
+ * The app has no separate title bar: its 52 px top row holds the lights and
+ * the sidebar button side by side (electron/main.ts trafficLightPosition
+ * {x: 18, y: 18}, centred 26 px down). Captures come from the renderer, which
+ * leaves that corner empty, so the lights are placed here at the same app
+ * pixels. Every capture is 1360 px wide, so 1 app px = 100/1360 cqw and the
+ * lights scale with the image at any size.
  */
-function TitleBar() {
+const APP_WIDTH = 1360;
+const cq = (px: number) => `${(px / APP_WIDTH) * 100}cqw`;
+
+function TrafficLights() {
+  const lights = [
+    { x: 27, c: "#ff5f57" },
+    { x: 50, c: "#febc2e" },
+    { x: 73, c: "#28c840" },
+  ];
   return (
-    <div
-      aria-hidden
-      className="flex h-9 items-center gap-2 border-b border-line bg-surface px-4"
-    >
-      <span className="h-[11px] w-[11px] rounded-full bg-[#ff5f57]" />
-      <span className="h-[11px] w-[11px] rounded-full bg-[#febc2e]" />
-      <span className="h-[11px] w-[11px] rounded-full bg-[#28c840]" />
+    <div aria-hidden className="pointer-events-none absolute inset-0">
+      {lights.map((l) => (
+        <span
+          key={l.c}
+          className="absolute rounded-full"
+          style={{
+            left: cq(l.x - 7),
+            top: cq(26 - 7),
+            width: cq(14),
+            height: cq(14),
+            background: l.c,
+            boxShadow: "inset 0 0 0 0.5px rgba(0,0,0,0.12)",
+          }}
+        />
+      ))}
     </div>
   );
 }
