@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { PageShell, PageHero, Section, Head, CtaBand, TextLink } from "@/components/Page";
 import { IconCheck, IconEyeOff, IconLock, IconMac, IconServer, IconShield, IconX } from "@/components/Icons";
 import { neverStored, outboundHosts, permissions, remoteTables } from "@/lib/privacy";
+import { reveal } from "@/lib/reveal";
 
 export const metadata: Metadata = {
   title: "Privacy and security",
@@ -56,8 +57,8 @@ export default function SecurityPage() {
 
       <section className="px-6 pb-24">
         <div className="mx-auto grid max-w-6xl gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {promises.map((p) => (
-            <div key={p.t} className="card p-6">
+          {promises.map((p, i) => (
+            <div key={p.t} {...reveal(i)} className="card lift p-6">
               <span className={`tile h-10 w-10 ${p.tone}`}>{p.icon}</span>
               <p className="mt-5 text-[16px] font-semibold text-paper">{p.t}</p>
               <p className="mt-2 text-[14px] leading-relaxed text-muted">{p.d}</p>
@@ -71,7 +72,7 @@ export default function SecurityPage() {
           title="Servers the app connects to."
           body="There are four. Only Notion receives your notes."
         />
-        <div className="card mt-12 overflow-x-auto">
+        <div {...reveal()} className="card mt-12 overflow-x-auto">
           <table className="w-full min-w-[42rem] text-left">
             <thead>
               <tr className="border-b border-line text-[12.5px] text-faint">
@@ -113,8 +114,8 @@ export default function SecurityPage() {
         />
         <div className="mt-12 grid gap-4 lg:grid-cols-[1.5fr_1fr]">
           <div className="grid gap-4 sm:grid-cols-3">
-            {remoteTables.map((t) => (
-              <div key={t.name} className="card p-5">
+            {remoteTables.map((t, i) => (
+              <div key={t.name} {...reveal(i)} className="card p-5">
                 <p className="font-mono text-[13px] font-medium text-paper">{t.name}</p>
                 <p className="mt-1.5 text-[13px] leading-snug text-muted">{t.purpose}</p>
                 <ul className="mt-4 space-y-1.5 border-t border-line pt-4">
@@ -127,7 +128,7 @@ export default function SecurityPage() {
               </div>
             ))}
           </div>
-          <div className="card p-6">
+          <div {...reveal(3)} className="card p-6">
             <span className="tile h-10 w-10 bg-[rgba(196,49,75,0.09)] text-danger">
               <IconEyeOff size={19} />
             </span>

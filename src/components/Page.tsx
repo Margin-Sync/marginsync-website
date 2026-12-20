@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Nav } from "./Nav";
 import { Footer } from "./Footer";
 import { Logo } from "./Logo";
+import { reveal } from "@/lib/reveal";
 
 /**
  * The building blocks every product page shares, so Features, Security,
@@ -31,18 +32,19 @@ export function PageHero({
   return (
     <section className="px-6 pb-16 pt-20 sm:pb-20 sm:pt-28">
       <div className="mx-auto max-w-4xl text-center">
-        <h1 className="display text-[2.9rem] leading-[1.02] text-paper sm:text-[4.6rem]">
+        <h1 className="display animate-rise text-[2.9rem] leading-[1.02] text-paper sm:text-[4.6rem]">
           {title}
         </h1>
         {body && (
           <p
-            className="mx-auto mt-6 max-w-2xl text-[1.1rem] leading-relaxed text-muted sm:text-[1.25rem]"
+            className="animate-rise mx-auto mt-6 max-w-2xl text-[1.1rem] leading-relaxed text-muted sm:text-[1.25rem]"
+            style={{ animationDelay: "80ms" }}
           >
             {body}
           </p>
         )}
         {children && (
-          <div className="mt-9">
+          <div className="animate-rise mt-9" style={{ animationDelay: "140ms" }}>
             {children}
           </div>
         )}
@@ -77,7 +79,7 @@ export function Head({
   center?: boolean;
 }) {
   return (
-    <div className={center ? "mx-auto max-w-2xl text-center" : "max-w-2xl"}>
+    <div {...reveal()} className={center ? "mx-auto max-w-2xl text-center" : "max-w-2xl"}>
       <h2 className="display-sm text-[2rem] text-paper sm:text-[2.6rem]">{title}</h2>
       {body && (
         <p className="mt-4 text-[1.02rem] leading-relaxed text-muted sm:text-[1.08rem]">{body}</p>
@@ -127,9 +129,9 @@ export function CtaBand({
 }) {
   return (
     <section className="px-3 pb-10 pt-6 sm:px-6">
-      <div className="ink-band relative mx-auto max-w-[84rem] overflow-hidden rounded-[32px] px-6 py-24 text-center sm:py-32">
+      <div {...reveal(0, "zoom")} className="ink-band relative mx-auto max-w-[84rem] overflow-hidden rounded-[32px] px-6 py-24 text-center sm:py-32">
         <div className="mx-auto grid h-20 w-20 place-items-center rounded-[24px] bg-white text-ink shadow-[0_0_0_8px_rgba(64,197,88,0.14)]">
-          <Logo size={44} />
+          <Logo size={44} pulse />
         </div>
         <h2 className="display mx-auto mt-8 max-w-3xl text-[2.6rem] text-white sm:text-[4.4rem]">
           {title}

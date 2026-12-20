@@ -5,6 +5,7 @@ import { Logo } from "@/components/Logo";
 import { PermissionExplainer } from "@/components/PermissionExplainer";
 import { site } from "@/lib/site";
 import { getLatestRelease, formatSize, formatDate } from "@/lib/releases";
+import { reveal } from "@/lib/reveal";
 
 export const metadata: Metadata = {
   title: "Download",
@@ -38,7 +39,7 @@ export default async function DownloadPage() {
       <section className="px-6 pb-20 pt-20 sm:pt-28">
         <div className="mx-auto max-w-3xl text-center">
           <div className="mx-auto grid h-24 w-24 place-items-center rounded-[28px] border border-line bg-card text-paper shadow-[0_18px_50px_-24px_rgba(0,0,0,0.35)]">
-            <Logo size={56} />
+            <Logo size={56} pulse />
           </div>
           <h1 className="display mt-8 text-[2.9rem] leading-[1.02] text-paper sm:text-[4.6rem]">
             Download Margin.
@@ -93,8 +94,8 @@ export default async function DownloadPage() {
       <Section className="section-band">
         <Head title="Set up in three steps." body="It takes about five minutes." />
         <div className="mt-12 grid gap-4 md:grid-cols-3">
-          {steps.map((s) => (
-            <div key={s.n} className="card p-7">
+          {steps.map((s, i) => (
+            <div key={s.n} {...reveal(i)} className="card lift p-7">
               <span className="tile h-10 w-10 rounded-full bg-btn text-[15px] font-semibold text-btn-text">
                 {s.n}
               </span>
@@ -113,7 +114,7 @@ export default async function DownloadPage() {
           title="About the permission prompt."
           body="macOS shows this the first time Margin opens. Here's what it means."
         />
-        <div className="mt-12">
+        <div {...reveal()} className="mt-12">
           <PermissionExplainer />
         </div>
         <p className="mt-10 text-[14px] text-muted">

@@ -3,6 +3,7 @@ import { PageShell, PageHero, Section, Head, DownloadButton, CtaBand, TextLink }
 import { Shot } from "@/components/Shot";
 import { Formats } from "@/components/Formats";
 import { IconCheck } from "@/components/Icons";
+import { reveal } from "@/lib/reveal";
 
 export const metadata: Metadata = {
   title: "Features",
@@ -90,7 +91,7 @@ export default function FeaturesPage() {
       {features.map((f, i) => (
         <section key={f.shot} className={`px-6 py-20 sm:py-24 ${i > 0 ? "section-band" : ""}`}>
           <div className="mx-auto max-w-6xl">
-            <div className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-end">
+            <div {...reveal()} className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-end">
               <div>
                 <h2 className="display-sm text-[2rem] text-paper sm:text-[2.8rem]">{f.title}</h2>
                 <p className="mt-4 max-w-xl text-[1.05rem] leading-relaxed text-muted">{f.body}</p>
@@ -106,7 +107,7 @@ export default function FeaturesPage() {
                 ))}
               </ul>
             </div>
-            <div className="mt-12">
+            <div {...reveal(1, "zoom")} className="mt-12">
               <Shot name={f.shot} alt={f.title} />
             </div>
           </div>
@@ -132,8 +133,8 @@ export default function FeaturesPage() {
           body="Three rules that are built into every sync."
         />
         <div className="mt-12 grid gap-4 md:grid-cols-3">
-          {safety.map((s) => (
-            <div key={s.t} className="card p-7">
+          {safety.map((s, i) => (
+            <div key={s.t} {...reveal(i)} className="card lift p-7">
               <p className="text-[17px] font-semibold text-paper">{s.t}</p>
               <p className="mt-2 text-[14.5px] leading-relaxed text-muted">{s.d}</p>
             </div>

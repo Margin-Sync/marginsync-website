@@ -4,6 +4,7 @@ import { Faq } from "@/components/Faq";
 import { JsonLd } from "@/components/JsonLd";
 import { faqPageSchema } from "@/lib/schema";
 import { site } from "@/lib/site";
+import { reveal } from "@/lib/reveal";
 
 export const metadata: Metadata = {
   title: "FAQ",
@@ -26,7 +27,7 @@ export default function FaqPage() {
           Email us
         </a>
       </PageHero>
-      <section className="px-6 pb-24">
+      <section {...reveal()} className="px-6 pb-24">
         <Faq />
       </section>
       <CtaBand />

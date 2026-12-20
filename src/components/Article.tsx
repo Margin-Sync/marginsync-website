@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { PageShell, CtaBand } from "./Page";
+import { reveal } from "@/lib/reveal";
 
 /**
  * Shell and prose styling for the written pages - the guides that exist to
@@ -45,7 +46,7 @@ export function Part({
   children: React.ReactNode;
 }) {
   return (
-    <section id={id} className={id ? "scroll-mt-24" : undefined}>
+    <section id={id} {...reveal()} className={id ? "scroll-mt-24" : undefined}>
       <h2 className="display-sm text-[1.6rem] text-paper sm:text-[2rem]">
         {heading}
       </h2>

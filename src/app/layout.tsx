@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, Newsreader } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
+import { Reveals } from "@/components/Reveals";
 import { site } from "@/lib/site";
 import "./globals.css";
 
@@ -116,6 +117,10 @@ const themeScript = `
       localStorage.setItem(key, t);
     } catch (e) {}
   }
+  // Scroll reveals: hide targets before first paint, and give up after a
+  // moment if the reveal script never loads, so nothing stays hidden.
+  root.classList.add("motion");
+  setTimeout(function(){ if (!window.__reveals) root.classList.remove("motion"); }, 2500);
   try {
     var stored = storedTheme();
     var systemDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
@@ -152,6 +157,7 @@ export default function RootLayout({
       </head>
       <body className="flex min-h-full flex-col">
         {children}
+        <Reveals />
         {/* Cookieless page counts. Chosen over the usual options because this
             site argues that its claims are checkable, and loading a tracker
             that follows people between sites would undercut every privacy

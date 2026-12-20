@@ -25,7 +25,7 @@ export function Faq() {
             >
               <span className="text-[15px] font-medium text-paper">{item.q}</span>
               <span
-                className="mt-1 shrink-0 text-faint"
+                className="mt-1 shrink-0 text-faint transition-transform duration-300"
                 style={{ transform: isOpen ? "rotate(45deg)" : "none" }}
               >
                 <svg
@@ -42,7 +42,7 @@ export function Faq() {
               </span>
             </button>
             <div
-              className="grid"
+              className="grid transition-all duration-300 ease-out"
               style={{
                 gridTemplateRows: isOpen ? "1fr" : "0fr",
                 opacity: isOpen ? 1 : 0,

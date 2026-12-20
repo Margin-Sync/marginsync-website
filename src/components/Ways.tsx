@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { IconArrowRight, IconCheck } from "./Icons";
+import { reveal } from "@/lib/reveal";
 
 /**
  * "You've probably tried the other ways", told with pictures.
@@ -40,8 +41,8 @@ export function Ways() {
   return (
     <div>
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {ways.map((w) => (
-          <div key={w.name} className="card flex flex-col overflow-hidden">
+        {ways.map((w, i) => (
+          <div key={w.name} {...reveal(i)} className="card lift flex flex-col overflow-hidden">
             <div className="grid h-40 place-items-center border-b border-line bg-surface">
               {w.art}
             </div>
@@ -55,7 +56,7 @@ export function Ways() {
       </div>
 
       {/* The answer */}
-      <div className="card mt-4 grid items-center gap-8 overflow-hidden p-7 sm:p-9 lg:grid-cols-[1fr_1.1fr]">
+      <div {...reveal()} className="card mt-4 grid items-center gap-8 overflow-hidden p-7 sm:p-9 lg:grid-cols-[1fr_1.1fr]">
         <div>
           <p className="display-sm text-[1.7rem] text-paper sm:text-[2rem]">
             Margin reads notes straight from the Notes app on your Mac.

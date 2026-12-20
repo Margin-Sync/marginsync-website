@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { PageShell, PageHero, Section, Head, CtaBand } from "@/components/Page";
 import { IconCheck, IconMac, IconArrowRight, IconSync, IconShield } from "@/components/Icons";
 import { site } from "@/lib/site";
+import { reveal } from "@/lib/reveal";
 
 export const metadata: Metadata = {
   title: "Roadmap",
@@ -62,8 +63,8 @@ export default function RoadmapPage() {
 
       <section className="px-6 pb-24">
         <div className="mx-auto grid max-w-6xl gap-4 lg:grid-cols-3">
-          {columns.map((c) => (
-            <div key={c.name} className="card flex flex-col p-6 sm:p-7">
+          {columns.map((c, i) => (
+            <div key={c.name} {...reveal(i)} className="card flex flex-col p-6 sm:p-7">
               <div className="flex items-center justify-between">
                 <span className={`pill ${c.tone} text-[13px]`}>
                   <span className={`h-1.5 w-1.5 rounded-full ${c.dot}`} />
@@ -97,7 +98,7 @@ export default function RoadmapPage() {
           body="We decided against these to keep your notes safe."
         />
         <div className="mt-12 grid gap-4 md:grid-cols-2">
-          <div className="card p-7 sm:p-8">
+          <div {...reveal(0)} className="card lift p-7 sm:p-8">
             <span className="tile h-10 w-10 bg-tile-green text-accent">
               <IconShield size={19} />
             </span>
@@ -108,7 +109,7 @@ export default function RoadmapPage() {
               don&apos;t want that risk.
             </p>
           </div>
-          <div className="card p-7 sm:p-8">
+          <div {...reveal(1)} className="card lift p-7 sm:p-8">
             <span className="tile h-10 w-10 bg-tile-blue text-blue dark:text-[#8fb0ff]">
               <IconMac size={19} />
             </span>
@@ -123,7 +124,7 @@ export default function RoadmapPage() {
       </Section>
 
       <Section className="section-band">
-        <div className="card flex flex-col items-start gap-6 p-8 sm:flex-row sm:items-center sm:p-10">
+        <div {...reveal()} className="card flex flex-col items-start gap-6 p-8 sm:flex-row sm:items-center sm:p-10">
           <span className="tile h-12 w-12 bg-tile-grey text-paper">
             <IconSync size={22} />
           </span>
