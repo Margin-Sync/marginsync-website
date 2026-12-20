@@ -124,8 +124,7 @@ function CopyPasteArt() {
   return (
     <svg {...svgProps}>
       <Page x={22} y={20}>
-        <rect x="22" y="20" width="70" height="16" rx="10" className="fill-[#f6c343]" />
-        <rect x="22" y="28" width="70" height="8" className="fill-[#f6c343]" />
+        <path d="M22.6 30a9.4 9.4 0 0 1 9.4-9.4h50a9.4 9.4 0 0 1 9.4 9.4v6.6H22.6z" className="fill-[#f6c343]" />
         <Line x={32} y={48} w={48} />
         <Line x={32} y={60} w={40} cls="fill-green" />
         <Line x={32} y={72} w={44} />
@@ -153,22 +152,25 @@ function NoPlugArt() {
   return (
     <svg {...svgProps}>
       {/* automation node */}
-      <rect x="16" y="38" width="52" height="52" rx="14" className="fill-card stroke-line-2" strokeWidth="1.2" />
-      <path d="M45 50l-9 16h9l-3 12 10-17h-9l2-11z" className="fill-[#ff6a00]" />
-      {/* cable */}
-      <path d="M68 64h34" className="stroke-faint" strokeWidth="2.2" strokeLinecap="round" />
-      <rect x="100" y="56" width="14" height="16" rx="3" className="fill-surface-2 stroke-line-2" />
-      <path d="M114 60h6M114 68h6" className="stroke-faint" strokeWidth="2" strokeLinecap="round" />
-      {/* gap with X */}
-      <circle cx="138" cy="64" r="10" className="fill-danger" />
-      <path d="M134 60l8 8M142 60l-8 8" stroke="white" strokeWidth="1.9" strokeLinecap="round" />
-      {/* Notes, no socket */}
-      <rect x="156" y="38" width="52" height="52" rx="14" className="fill-card stroke-line-2" strokeWidth="1.2" />
-      <rect x="156" y="38" width="52" height="15" rx="14" className="fill-[#f6c343]" />
-      <rect x="156" y="46" width="52" height="7" className="fill-[#f6c343]" />
-      <Line x={166} y={62} w={32} />
-      <Line x={166} y={72} w={24} />
-      <text x="182" y="106" textAnchor="middle" className="fill-faint" fontSize="9.5" fontWeight="500">no API</text>
+      <rect x="14" y="36" width="56" height="56" rx="14" className="fill-card stroke-line-2" strokeWidth="1.2" />
+      <path d="M45 48l-10 18h9.5l-3 13 11-19h-9.5l2-12z" className="fill-[#ff6a00]" />
+
+      {/* cable and plug, reaching for a socket that isn't there */}
+      <path d="M70 64h24" className="stroke-faint" strokeWidth="2.2" strokeLinecap="round" />
+      <rect x="94" y="56" width="14" height="16" rx="3.5" className="fill-surface-2 stroke-line-2" strokeWidth="1.2" />
+      <path d="M108 60.5h6M108 67.5h6" className="stroke-faint" strokeWidth="2" strokeLinecap="round" />
+      <circle cx="129" cy="64" r="9" className="fill-danger" />
+      <path d="M125.5 60.5l7 7M132.5 60.5l-7 7" stroke="white" strokeWidth="1.8" strokeLinecap="round" />
+
+      {/* Apple Notes page, the same drawing as the copy-and-paste card */}
+      <rect x="146" y="26" width="60" height="76" rx="10" className="fill-card stroke-line-2" strokeWidth="1.2" />
+      <path d="M146.6 36a9.4 9.4 0 0 1 9.4-9.4h40a9.4 9.4 0 0 1 9.4 9.4v6.6h-58.8z" className="fill-[#f6c343]" />
+      <Line x={155} y={54} w={42} />
+      <Line x={155} y={66} w={34} />
+      <Line x={155} y={78} w={38} />
+      <text x="176" y="118" textAnchor="middle" className="fill-faint" fontSize="9.5" fontWeight="500">
+        no Notes API
+      </text>
     </svg>
   );
 }
