@@ -57,13 +57,18 @@ export function ProductTour({ items }: { items: TourItem[] }) {
         <p className="mt-2 text-[15px] leading-relaxed text-muted">{current.body}</p>
       </div>
 
-      <div className="mt-10">
+      {/* All panels share one grid cell, so the frame keeps the tallest
+          screen's height and switching tabs never moves the page. */}
+      <div className="mt-10 grid">
         {items.map((item) => (
           <div
             key={item.id}
             id={`tour-${item.id}`}
             role="tabpanel"
-            hidden={item.id !== current.id}
+            aria-hidden={item.id !== current.id}
+            className={`[grid-area:1/1] transition-opacity duration-300 ${
+              item.id === current.id ? "opacity-100" : "pointer-events-none invisible opacity-0"
+            }`}
           >
             {item.shot}
           </div>

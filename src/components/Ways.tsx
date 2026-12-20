@@ -1,0 +1,225 @@
+import Link from "next/link";
+import { IconArrowRight, IconCheck } from "./Icons";
+
+/**
+ * "You've probably tried the other ways", told with pictures.
+ *
+ * Each card is one workaround people really try, a small drawing of why it
+ * breaks, and the one-line reason. The reasons must agree with /alternatives.
+ * Drawings use theme tokens (fill-card, stroke-line-2...) so they sit right
+ * in light and dark without a second set.
+ */
+const ways = [
+  {
+    name: "Copy and paste",
+    verdict: "Goes stale",
+    why: "Works once. Edit the note tomorrow and the Notion copy is quietly wrong.",
+    art: <CopyPasteArt />,
+  },
+  {
+    name: "Zapier, Make, IFTTT",
+    verdict: "Nothing to connect to",
+    why: "Apple publishes no Apple Notes API, so there's no trigger for them to offer.",
+    art: <NoPlugArt />,
+  },
+  {
+    name: "Apple Shortcuts",
+    verdict: "Only when you tap",
+    why: "Fetches a note when you run it. Can't spot a change or build Notion blocks.",
+    art: <TapArt />,
+  },
+  {
+    name: "Export to files",
+    verdict: "A pile of files",
+    why: "HTML and PDFs, folders flattened, images detached. Out of date on arrival.",
+    art: <FilesArt />,
+  },
+];
+
+export function Ways() {
+  return (
+    <div>
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {ways.map((w) => (
+          <div key={w.name} className="card flex flex-col overflow-hidden">
+            <div className="grid h-40 place-items-center border-b border-line bg-surface">
+              {w.art}
+            </div>
+            <div className="flex flex-1 flex-col p-5">
+              <span className="pill w-fit bg-[rgba(196,49,75,0.09)] text-danger">{w.verdict}</span>
+              <p className="mt-3 text-[15.5px] font-semibold text-paper">{w.name}</p>
+              <p className="mt-1.5 text-[13.5px] leading-relaxed text-muted">{w.why}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {/* The answer */}
+      <div className="card mt-4 grid items-center gap-8 overflow-hidden p-7 sm:p-9 lg:grid-cols-[1fr_1.1fr]">
+        <div>
+          <span className="pill bg-tile-green text-accent">What Margin does instead</span>
+          <p className="display-sm mt-4 text-[1.7rem] text-paper sm:text-[2rem]">
+            Reads your notes on your Mac, where they actually live.
+          </p>
+          <p className="mt-3 max-w-md text-[14.5px] leading-relaxed text-muted">
+            No API needed. Margin asks the Notes app directly, spots what changed,
+            and rebuilds only those pages in Notion. On a schedule, without you.
+          </p>
+          <Link
+            href="/alternatives"
+            className="mt-5 inline-flex items-center gap-1.5 text-[14px] font-medium text-paper underline decoration-line-2 underline-offset-4 hover:decoration-paper"
+          >
+            Every method compared <IconArrowRight size={14} />
+          </Link>
+        </div>
+        <ul className="grid gap-2.5 sm:grid-cols-2">
+          {[
+            "Notices every edit",
+            "Runs on its own",
+            "Real Notion blocks",
+            "Brings your images",
+            "Keeps your folders",
+            "Never writes to Notes",
+          ].map((t) => (
+            <li
+              key={t}
+              className="flex items-center gap-3 rounded-xl border border-line bg-surface px-4 py-3 text-[14px] font-medium text-paper"
+            >
+              <span className="tile h-6 w-6 rounded-lg bg-tile-green text-accent">
+                <IconCheck size={14} />
+              </span>
+              {t}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  );
+}
+
+/* ── Drawings ─────────────────────────────────────────────────────────── */
+
+const svgProps = {
+  width: 220,
+  height: 128,
+  viewBox: "0 0 220 128",
+  fill: "none",
+  "aria-hidden": true,
+} as const;
+
+function Page({ x, y, w = 70, h = 88, children }: { x: number; y: number; w?: number; h?: number; children?: React.ReactNode }) {
+  return (
+    <g>
+      <rect x={x} y={y} width={w} height={h} rx="10" className="fill-card stroke-line-2" strokeWidth="1.2" />
+      {children}
+    </g>
+  );
+}
+
+function Line({ x, y, w, cls = "fill-surface-2" }: { x: number; y: number; w: number; cls?: string }) {
+  return <rect x={x} y={y} width={w} height="5" rx="2.5" className={cls} />;
+}
+
+function CopyPasteArt() {
+  return (
+    <svg {...svgProps}>
+      <Page x={22} y={20}>
+        <rect x="22" y="20" width="70" height="16" rx="10" className="fill-[#f6c343]" />
+        <rect x="22" y="28" width="70" height="8" className="fill-[#f6c343]" />
+        <Line x={32} y={48} w={48} />
+        <Line x={32} y={60} w={40} cls="fill-green" />
+        <Line x={32} y={72} w={44} />
+        <Line x={32} y={84} w={30} />
+      </Page>
+      <Page x={128} y={20}>
+        <text x="138" y="38" className="fill-paper" fontSize="12" fontWeight="800">N</text>
+        <Line x={138} y={48} w={48} />
+        <Line x={138} y={60} w={40} cls="fill-[rgba(196,49,75,0.35)]" />
+        <Line x={138} y={72} w={44} />
+        <Line x={138} y={84} w={30} />
+      </Page>
+      {/* stale marker */}
+      <circle cx="194" cy="62" r="9" className="fill-danger" />
+      <path d="M190.5 58.5l7 7M197.5 58.5l-7 7" stroke="white" strokeWidth="1.8" strokeLinecap="round" />
+      {/* clipboard between */}
+      <rect x="99" y="50" width="22" height="28" rx="5" className="fill-card stroke-line-2" strokeWidth="1.2" />
+      <rect x="104" y="46" width="12" height="7" rx="2.5" className="fill-surface-2" />
+      <path d="M104 64h12M104 70h8" className="stroke-faint" strokeWidth="1.6" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+function NoPlugArt() {
+  return (
+    <svg {...svgProps}>
+      {/* automation node */}
+      <rect x="16" y="38" width="52" height="52" rx="14" className="fill-card stroke-line-2" strokeWidth="1.2" />
+      <path d="M45 50l-9 16h9l-3 12 10-17h-9l2-11z" className="fill-[#ff6a00]" />
+      {/* cable */}
+      <path d="M68 64h34" className="stroke-faint" strokeWidth="2.2" strokeLinecap="round" />
+      <rect x="100" y="56" width="14" height="16" rx="3" className="fill-surface-2 stroke-line-2" />
+      <path d="M114 60h6M114 68h6" className="stroke-faint" strokeWidth="2" strokeLinecap="round" />
+      {/* gap with X */}
+      <circle cx="138" cy="64" r="10" className="fill-danger" />
+      <path d="M134 60l8 8M142 60l-8 8" stroke="white" strokeWidth="1.9" strokeLinecap="round" />
+      {/* Notes, no socket */}
+      <rect x="156" y="38" width="52" height="52" rx="14" className="fill-card stroke-line-2" strokeWidth="1.2" />
+      <rect x="156" y="38" width="52" height="15" rx="14" className="fill-[#f6c343]" />
+      <rect x="156" y="46" width="52" height="7" className="fill-[#f6c343]" />
+      <Line x={166} y={62} w={32} />
+      <Line x={166} y={72} w={24} />
+      <text x="182" y="106" textAnchor="middle" className="fill-faint" fontSize="9.5" fontWeight="500">no API</text>
+    </svg>
+  );
+}
+
+function TapArt() {
+  return (
+    <svg {...svgProps}>
+      {/* ripple */}
+      <circle cx="100" cy="54" r="38" className="stroke-line-2" strokeWidth="1.2" strokeDasharray="3 5" />
+      <circle cx="100" cy="54" r="27" className="fill-card stroke-line-2" strokeWidth="1.2" />
+      {/* play */}
+      <path d="M94 43v22l18-11-18-11z" className="fill-[#5b5bd6]" />
+      {/* pointer hand */}
+      <g transform="translate(110 58) scale(0.85)">
+        <path
+          d="M8 2c1.7 0 3 1.3 3 3v12l3-1.2c1.6-.6 3.3.4 3.6 2l.3 1.2 4.6-1.4c1.9-.6 3.8.8 3.8 2.8V30c0 6.6-5.4 12-12 12h-2c-4.3 0-8.1-2.6-9.7-6.6L.4 27.6c-.7-1.6.2-3.5 1.9-4l3.7-1V5c0-1.7 1.3-3 3-3z"
+          className="fill-card stroke-paper"
+          strokeWidth="1.6"
+          strokeLinejoin="round"
+        />
+      </g>
+      <text x="110" y="120" textAnchor="middle" className="fill-faint" fontSize="9.5" fontWeight="500">runs only when you tap</text>
+    </svg>
+  );
+}
+
+function FilesArt() {
+  const files = [
+    { x: 26, y: 30, r: -14, t: ".html" },
+    { x: 74, y: 22, r: 6, t: ".pdf" },
+    { x: 122, y: 34, r: -4, t: ".html" },
+    { x: 162, y: 24, r: 14, t: ".png" },
+  ];
+  return (
+    <svg {...svgProps}>
+      {files.map((f, i) => (
+        <g key={i} transform={`rotate(${f.r} ${f.x + 18} ${f.y + 24})`}>
+          <path
+            d={`M${f.x} ${f.y + 6}a6 6 0 0 1 6-6h18l12 12v30a6 6 0 0 1-6 6H${f.x + 6}a6 6 0 0 1-6-6z`}
+            className="fill-card stroke-line-2"
+            strokeWidth="1.2"
+          />
+          <path d={`M${f.x + 24} ${f.y}v12h12`} className="stroke-line-2" strokeWidth="1.2" />
+          <text x={f.x + 18} y={f.y + 36} textAnchor="middle" className="fill-faint" fontSize="8.5" fontWeight="600">
+            {f.t}
+          </text>
+        </g>
+      ))}
+      {/* flattened folder */}
+      <path d="M58 96h104a6 6 0 0 1 6 6v6a4 4 0 0 1-4 4H56a4 4 0 0 1-4-4v-6a6 6 0 0 1 6-6z" className="fill-surface-2 stroke-line-2" strokeWidth="1.2" />
+      <path d="M70 104h80" className="stroke-faint" strokeWidth="1.6" strokeLinecap="round" strokeDasharray="2 4" />
+    </svg>
+  );
+}

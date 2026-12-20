@@ -4,7 +4,11 @@ import { Footer } from "@/components/Footer";
 import { Faq } from "@/components/Faq";
 import { Shot } from "@/components/Shot";
 import { JsonLd } from "@/components/JsonLd";
-import { Compare } from "@/components/Compare";
+import { Ways } from "@/components/Ways";
+import { SyncStage } from "@/components/SyncStage";
+import { CountUp } from "@/components/CountUp";
+import { Logo } from "@/components/Logo";
+import { stats, floorLabel } from "@/lib/stats";
 import { NoteToNotion } from "@/components/NoteToNotion";
 import { ProductTour } from "@/components/ProductTour";
 import {
@@ -14,14 +18,10 @@ import {
   IconClock,
   IconEyeOff,
   IconFolder,
-  IconLock,
   IconMac,
   IconPage,
-  IconServer,
   IconShield,
-  IconSync,
 } from "@/components/Icons";
-import { site } from "@/lib/site";
 import { neverStored, outboundHosts } from "@/lib/privacy";
 import { faqPageSchema, softwareApplicationSchema } from "@/lib/schema";
 
@@ -42,7 +42,7 @@ export default function Home() {
       <Nav />
       <main className="pt-16">
         <Hero />
-        <Facts />
+        <Numbers />
         <BeforeAfter />
         <Tour />
         <Workarounds />
@@ -119,112 +119,105 @@ function AppleIcon() {
 
 function Hero() {
   return (
-    <section className="px-6 pb-20 pt-20 sm:pt-24">
+    <section className="overflow-hidden px-6 pb-10 pt-16 sm:pt-24">
       <div className="mx-auto max-w-6xl">
-        <div className="mx-auto max-w-3xl text-center">
+        <div className="mx-auto max-w-4xl text-center">
           <Link
-            href="/apple-notes-api"
-            className="animate-rise inline-flex items-center gap-2 rounded-full border border-line bg-card py-1 pl-1 pr-3 text-[13px] text-muted transition hover:text-paper"
+            href="/download"
+            className="animate-rise inline-flex items-center gap-2 rounded-full border border-line bg-card py-1 pl-1 pr-3 text-[13px] font-medium text-muted transition hover:text-paper"
           >
-            <span className="pill bg-tile-green text-accent">Beta</span>
-            Apple ships no Notes API. So we built the bridge.
+            <span className="pill bg-green text-ink">New</span>
+            The public beta is here, and it&apos;s free
             <IconArrowRight size={14} />
           </Link>
-          <h1 className="display animate-rise mt-7 text-[2.8rem] text-paper sm:text-[4.3rem]">
-            Apple Notes to Notion.
-            <span className="block text-muted">Kept in sync, on its own.</span>
+          <h1 className="display animate-rise mt-8 text-[3.3rem] leading-[0.98] text-paper sm:text-[5.6rem] lg:text-[6.6rem]">
+            Your Apple Notes.
+            <span className="block bg-[linear-gradient(90deg,var(--color-accent),#2fb3a0)] bg-clip-text text-transparent">
+              Now in Notion.
+            </span>
           </h1>
           <p
-            className="animate-rise mx-auto mt-6 max-w-xl text-[1.08rem] leading-relaxed text-muted sm:text-[1.15rem]"
+            className="animate-rise mx-auto mt-7 max-w-2xl text-[1.12rem] leading-relaxed text-muted sm:text-[1.3rem]"
             style={{ animationDelay: "80ms" }}
           >
-            Margin is a Mac app that turns the notes you choose into real Notion
-            pages, then keeps them up to date {site.syncInterval}.
+            Margin turns the notes you choose into real Notion pages, then keeps
+            them current on its own. The bridge Apple never built.
           </p>
           <div
-            className="animate-rise mt-9 flex flex-wrap items-center justify-center gap-3"
+            className="animate-rise mt-10 flex flex-wrap items-center justify-center gap-3"
             style={{ animationDelay: "140ms" }}
           >
-            <Link href="/download" className="btn-primary px-6 py-3 text-[15px]">
+            <Link href="/download" className="btn-primary px-8 py-4 text-[16px]">
               <AppleIcon />
               Download for Mac
             </Link>
-            <a href="#tour" className="btn-secondary px-6 py-3 text-[15px]">
-              See the app
+            <a href="#tour" className="btn-secondary px-7 py-4 text-[16px]">
+              See it work
             </a>
           </div>
           <p
-            className="animate-rise mt-5 text-[13px] text-faint"
+            className="animate-rise mt-6 inline-flex items-center gap-2 text-[14px] text-muted"
             style={{ animationDelay: "180ms" }}
           >
-            Free during the beta · {site.requirements} · Notarized by Apple
+            <span className="relative flex h-2 w-2">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-green opacity-60" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-green" />
+            </span>
+            <span>
+              <span className="font-semibold text-paper">{floorLabel(stats.notes)}</span> notes
+              already synced to Notion
+            </span>
           </p>
         </div>
 
-        <div className="animate-rise mx-auto mt-16 max-w-5xl" style={{ animationDelay: "240ms" }}>
-          <Shot
-            name="hero"
-            alt="Margin's Home screen: 331 notes synced from 10 folders, recent activity and sync health"
-            priority
-          />
-          <p className="mt-4 text-center text-[12.5px] text-faint">
-            The Home screen of the current build. Notes shown are sample data.
-          </p>
+        <div className="animate-rise mt-16 sm:mt-20" style={{ animationDelay: "220ms" }}>
+          <SyncStage />
+        </div>
+
+        <div className="tilt-stage mx-auto mt-20 max-w-5xl sm:mt-24">
+          <div className="tilt-in">
+            <Shot
+              name="hero"
+              alt="Margin's Home screen: 331 notes synced from 10 folders, recent changes and sync health"
+              priority
+            />
+          </div>
         </div>
       </div>
     </section>
   );
 }
 
-/* ── 2. Facts ────────────────────────────────────────────────────────── */
+/* ── 2. Real numbers ─────────────────────────────────────────────────── */
 
-function Facts() {
-  // Each one is a property of the shipping app, checkable against its source
-  // or its Settings. No user counts, no ratings: nothing we can't prove.
-  const facts = [
-    {
-      icon: <IconShield size={17} />,
-      tone: "bg-tile-green text-accent",
-      value: "0",
-      label: "Writes to Apple Notes",
-      sub: "The connection is read-only.",
-    },
-    {
-      icon: <IconLock size={17} />,
-      tone: "bg-tile-blue text-blue dark:text-[#8fb0ff]",
-      value: "1",
-      label: "Permission needed to sync",
-      sub: "Automation for Notes. That's it.",
-    },
-    {
-      icon: <IconServer size={17} />,
-      tone: "bg-tile-violet text-violet dark:text-[#b4a0ff]",
-      value: "1",
-      label: "Place your notes are sent",
-      sub: "Your own Notion workspace.",
-    },
-    {
-      icon: <IconClock size={17} />,
-      tone: "bg-tile-grey text-muted",
-      value: "15 min",
-      label: "Fastest sync interval",
-      sub: "Or 30 min, hourly, up to daily.",
-    },
+function Numbers() {
+  const items = [
+    { n: Math.floor(stats.notes / 100) * 100, label: "notes synced into Notion" },
+    { n: Math.floor(stats.folders / 10) * 10, label: "Apple Notes folders mirrored" },
+    { n: Math.floor(stats.lastDay / 100) * 100, label: "notes synced in the last 24 hours" },
   ];
-
   return (
-    <section className="px-6 pb-8">
-      <div className="mx-auto grid max-w-6xl gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        {facts.map((f) => (
-          <div key={f.label} className="card p-6">
-            <span className={`tile h-9 w-9 ${f.tone}`}>{f.icon}</span>
-            <p className="mt-5 text-[2rem] font-semibold leading-none tracking-tight text-paper">
-              {f.value}
-            </p>
-            <p className="mt-2 text-[14px] font-medium text-paper">{f.label}</p>
-            <p className="mt-1 text-[13px] text-muted">{f.sub}</p>
+    <section className="px-3 py-10 sm:px-6">
+      <div className="ink-band mx-auto max-w-[84rem] overflow-hidden rounded-[32px] px-6 py-20 sm:px-12 sm:py-24">
+        <div className="mx-auto max-w-6xl">
+          <p className="text-[13px] font-medium text-white/50">Real numbers, from real Macs</p>
+          <h2 className="display-sm mt-3 max-w-3xl text-[2.2rem] text-white sm:text-[3.2rem]">
+            People were waiting for this. It shows.
+          </h2>
+          <div className="mt-14 grid gap-10 sm:grid-cols-3 sm:gap-6">
+            {items.map((it) => (
+              <div key={it.label} className="border-t border-white/12 pt-6">
+                <p className="text-[3.2rem] font-semibold leading-none tracking-tight text-white sm:text-[3.4rem] lg:text-[4.4rem]">
+                  <CountUp to={it.n} suffix="+" />
+                </p>
+                <p className="mt-3 text-[15px] text-white/60">{it.label}</p>
+              </div>
+            ))}
           </div>
-        ))}
+          <p className="mt-12 text-[12.5px] text-white/40">
+            Counted from Margin&apos;s own sync records, {stats.asOf}. Rounded down.
+          </p>
+        </div>
       </div>
     </section>
   );
@@ -269,7 +262,7 @@ function Tour() {
       label: "Activity",
       icon: <IconActivity size={15} />,
       title: "Every run leaves a record",
-      body: "What synced, which pages were created or updated, which images were uploaded, and anything that went wrong, filtered how you like.",
+      body: "Every page Margin created, updated or removed in Notion, and exactly when.",
       shot: <Shot name="activity" alt="Margin Activity log" />,
     },
     {
@@ -311,19 +304,13 @@ function Workarounds() {
   return (
     <Section className="section-band">
       <Head
+        center
         label="Why this was hard"
         title="You've probably tried the other ways."
-        body={
-          <>
-            They don&apos;t fail because they&apos;re badly made. They fail because
-            Apple publishes no Apple Notes API, so there&apos;s nothing for an
-            automation to hook into. Margin reads your notes on your Mac, where
-            they actually live. <TextLink href="/alternatives">Each one, in detail</TextLink>
-          </>
-        }
+        body="They don't fail because they're badly made. They fail because Apple never opened Notes up to them."
       />
-      <div className="mt-12">
-        <Compare />
+      <div className="mt-14">
+        <Ways />
       </div>
     </Section>
   );
@@ -513,30 +500,32 @@ function FaqSection() {
 
 function FinalCta() {
   return (
-    <section className="px-6 pb-24">
-      <div className="card mx-auto max-w-6xl px-6 py-16 text-center sm:py-20">
-        <span className="tile h-12 w-12 bg-tile-green text-accent">
-          <IconSync size={22} />
-        </span>
-        <h2 className="display-sm mx-auto mt-6 max-w-xl text-[2rem] text-paper sm:text-[2.6rem]">
-          Set it up once. Your notes keep up.
+    <section className="px-3 pb-10 sm:px-6">
+      <div className="ink-band relative mx-auto max-w-[84rem] overflow-hidden rounded-[32px] px-6 py-24 text-center sm:py-32">
+        <div className="mx-auto grid h-20 w-20 place-items-center rounded-[24px] bg-white text-ink shadow-[0_0_0_8px_rgba(64,197,88,0.14)]">
+          <Logo size={44} pulse />
+        </div>
+        <h2 className="display mx-auto mt-8 max-w-3xl text-[2.6rem] text-white sm:text-[4.4rem]">
+          Stop copying. Start syncing.
         </h2>
-        <p className="mx-auto mt-4 max-w-md text-[1.02rem] leading-relaxed text-muted">
-          About five minutes from download to your first synced page.
+        <p className="mx-auto mt-5 max-w-md text-[1.08rem] leading-relaxed text-white/60">
+          Five minutes from download to your first page in Notion.
         </p>
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-          <Link href="/download" className="btn-primary px-6 py-3 text-[15px]">
+        <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
+          <Link
+            href="/download"
+            className="inline-flex items-center gap-2.5 rounded-full bg-white px-8 py-4 text-[16px] font-semibold text-ink transition hover:opacity-90"
+          >
             <AppleIcon />
             Download for Mac
           </Link>
           <Link
             href="/how-to-sync-apple-notes-to-notion"
-            className="btn-secondary px-6 py-3 text-[15px]"
+            className="inline-flex items-center rounded-full border border-white/20 px-7 py-4 text-[16px] font-medium text-white transition hover:bg-white/10"
           >
             Read the setup guide
           </Link>
         </div>
-        <p className="mt-5 text-[13px] text-faint">Free during the beta · {site.requirements}</p>
       </div>
     </section>
   );
