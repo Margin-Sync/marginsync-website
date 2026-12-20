@@ -26,7 +26,7 @@ export function DownloadCta({
       >
         <Link
           href="/download"
-          className="inline-flex items-center gap-2.5 rounded-full bg-green px-7 py-3.5 text-[15px] font-semibold text-ink shadow-[0_18px_50px_-24px_rgba(99,212,111,0.85)] transition hover:bg-green-hi"
+          className="btn-primary px-7 py-3.5 text-[15px]"
         >
           <AppleIcon />
           Get Margin for Mac

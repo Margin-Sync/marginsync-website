@@ -44,7 +44,7 @@ function getShotSources(name: string):
 export function Shot({
   name,
   alt,
-  glow = true,
+  glow = false,
   className = "",
   priority = false,
 }: {
@@ -64,7 +64,7 @@ export function Shot({
   return (
     <div className={`relative ${className}`}>
       {glow && <Glow />}
-      <div className="relative overflow-hidden rounded-xl border border-line-2 shadow-[0_36px_100px_-42px_rgba(0,0,0,0.82)]">
+      <div className="relative overflow-hidden rounded-[14px] border border-line-2 bg-card shadow-[0_1px_2px_rgba(0,0,0,0.04),0_24px_60px_-30px_rgba(0,0,0,0.28)]">
         <TitleBar />
         {sources.dark && sources.light ? (
           <>
@@ -107,11 +107,11 @@ function TitleBar() {
   return (
     <div
       aria-hidden
-      className="flex h-11 items-center gap-2 border-b border-line-2 bg-surface px-5"
+      className="flex h-9 items-center gap-2 border-b border-line bg-surface px-4"
     >
-      <span className="h-3 w-3 rounded-full bg-[#ff5f57]" />
-      <span className="h-3 w-3 rounded-full bg-[#febc2e]" />
-      <span className="h-3 w-3 rounded-full bg-[#28c840]" />
+      <span className="h-[11px] w-[11px] rounded-full bg-[#ff5f57]" />
+      <span className="h-[11px] w-[11px] rounded-full bg-[#febc2e]" />
+      <span className="h-[11px] w-[11px] rounded-full bg-[#28c840]" />
     </div>
   );
 }

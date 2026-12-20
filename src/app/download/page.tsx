@@ -37,7 +37,7 @@ export default async function DownloadPage() {
               <DownloadButton
                 href={primary.url}
                 version={release?.version}
-                className="mt-9 inline-flex items-center gap-2.5 rounded-full bg-green px-7 py-3.5 text-[15px] font-semibold text-ink shadow-[0_18px_50px_-24px_rgba(99,212,111,0.85)] transition hover:bg-green-hi"
+                className="mt-9 btn-primary px-7 py-3.5 text-[15px]"
               >
                 <AppleIcon />
                 Download for Mac
@@ -54,7 +54,7 @@ export default async function DownloadPage() {
                 href={site.releasesUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-9 inline-flex items-center gap-2.5 rounded-full bg-green px-7 py-3.5 text-[15px] font-semibold text-ink shadow-[0_18px_50px_-24px_rgba(99,212,111,0.85)] transition hover:bg-green-hi"
+                className="mt-9 btn-primary px-7 py-3.5 text-[15px]"
               >
                 <AppleIcon />
                 Get the latest release

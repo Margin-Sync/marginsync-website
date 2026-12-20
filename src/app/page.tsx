@@ -1,31 +1,51 @@
 import Link from "next/link";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
-import { SyncDemo } from "@/components/SyncDemo";
-import { DownloadCta } from "@/components/DownloadCta";
 import { Faq } from "@/components/Faq";
-import { Alternatives } from "@/components/Alternatives";
-import { Shot, shotExists } from "@/components/Shot";
-import { Logo } from "@/components/Logo";
+import { Shot } from "@/components/Shot";
 import { JsonLd } from "@/components/JsonLd";
+import { Compare } from "@/components/Compare";
+import { NoteToNotion } from "@/components/NoteToNotion";
+import { ProductTour } from "@/components/ProductTour";
+import {
+  IconActivity,
+  IconArrowRight,
+  IconCheck,
+  IconClock,
+  IconEyeOff,
+  IconFolder,
+  IconLock,
+  IconMac,
+  IconPage,
+  IconServer,
+  IconShield,
+  IconSync,
+} from "@/components/Icons";
 import { site } from "@/lib/site";
+import { neverStored, outboundHosts } from "@/lib/privacy";
 import { faqPageSchema, softwareApplicationSchema } from "@/lib/schema";
 
+/**
+ * The homepage, rebuilt around the redesigned app.
+ *
+ * The rule for every section: show the thing, not an adjective about it.
+ * Real screenshots, a note before and after, a table of what each workaround
+ * can and can't do, and the actual list of servers the app talks to. Every
+ * number on this page is a fact about the shipping app that someone can check,
+ * never a usage statistic we can't prove.
+ */
 export default function Home() {
   return (
     <>
-      {/* The FAQ schema belongs on this page specifically: it is where the
-          questions are actually visible, which is what Google requires. */}
       <JsonLd schema={softwareApplicationSchema()} />
       <JsonLd schema={faqPageSchema()} />
       <Nav />
       <main className="pt-16">
         <Hero />
-        {/* Paused: roll back the post-CTA flow to the earlier hero -> Tried rhythm. */}
-        {/* <ProofBand /> */}
-        <Tried />
-        <SyncStory />
-        <InTheApp />
+        <Facts />
+        <BeforeAfter />
+        <Tour />
+        <Workarounds />
         <Fidelity />
         <Trust />
         <FaqSection />
@@ -36,522 +56,487 @@ export default function Home() {
   );
 }
 
-function SectionHead({
+/* ── Shared ──────────────────────────────────────────────────────────── */
+
+function Section({
+  id,
+  children,
+  className = "",
+}: {
+  id?: string;
+  children: React.ReactNode;
+  className?: string;
+}) {
+  return (
+    <section id={id} className={`scroll-mt-16 px-6 py-24 sm:py-28 ${className}`}>
+      <div className="mx-auto max-w-6xl">{children}</div>
+    </section>
+  );
+}
+
+function Head({
   label,
   title,
-  standfirst,
+  body,
   center = false,
 }: {
   label: string;
   title: React.ReactNode;
-  standfirst?: string;
+  body?: React.ReactNode;
   center?: boolean;
 }) {
   return (
-    <div className={center ? "mx-auto max-w-2xl text-center" : "max-w-3xl"}>
-      <p className="eyebrow mb-5">{label}</p>
-      <h2 className="display-sm text-[2rem] text-paper sm:text-[2.75rem]">
-        {title}
-      </h2>
-      {standfirst && (
-        <p className="mt-5 text-[1.02rem] leading-relaxed text-muted sm:text-[1.08rem]">
-          {standfirst}
-        </p>
+    <div className={center ? "mx-auto max-w-2xl text-center" : "max-w-2xl"}>
+      <p className="eyebrow">{label}</p>
+      <h2 className="display-sm mt-3 text-[2rem] text-paper sm:text-[2.6rem]">{title}</h2>
+      {body && (
+        <p className="mt-4 text-[1.02rem] leading-relaxed text-muted sm:text-[1.08rem]">{body}</p>
       )}
     </div>
   );
 }
 
+function TextLink({ href, children }: { href: string; children: React.ReactNode }) {
+  return (
+    <Link
+      href={href}
+      className="inline-flex items-center gap-1 font-medium text-paper underline decoration-line-2 underline-offset-4 transition hover:decoration-paper"
+    >
+      {children}
+    </Link>
+  );
+}
+
+function AppleIcon() {
+  return (
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M17.05 12.53c-.02-2.2 1.8-3.26 1.88-3.31-1.02-1.5-2.62-1.7-3.18-1.72-1.35-.14-2.64.8-3.33.8-.69 0-1.75-.78-2.87-.76-1.48.02-2.84.86-3.6 2.18-1.53 2.66-.39 6.6 1.1 8.76.73 1.06 1.6 2.25 2.74 2.2 1.1-.04 1.51-.71 2.84-.71 1.32 0 1.7.71 2.86.69 1.18-.02 1.93-1.07 2.65-2.14.84-1.23 1.18-2.42 1.2-2.48-.03-.01-2.3-.88-2.32-3.5zM14.88 5.6c.6-.74 1.01-1.76.9-2.78-.87.04-1.93.58-2.56 1.31-.56.65-1.06 1.69-.93 2.69.97.07 1.97-.49 2.59-1.22z" />
+    </svg>
+  );
+}
+
+/* ── 1. Hero ─────────────────────────────────────────────────────────── */
+
 function Hero() {
-  const hasHero = shotExists("hero");
-
   return (
-    <section className="relative overflow-hidden px-6 pb-16 pt-20 sm:pb-20 sm:pt-28">
-      <div className="relative z-10 mx-auto max-w-6xl">
-        <div className="mx-auto max-w-4xl text-center">
-          <p className="eyebrow animate-rise mb-6">Mac sync utility</p>
-          <h1 className="display animate-rise text-[2.7rem] text-paper sm:text-[4.4rem]">
-            Your Apple Notes,
-            <span className="block text-accent">rebuilt in Notion.</span>
-          </h1>
-          <p
-            className="animate-rise mx-auto mt-7 max-w-2xl text-[1.08rem] leading-relaxed text-muted sm:text-[1.22rem]"
-            style={{ animationDelay: "80ms" }}
-          >
-            Margin watches the notes you choose, converts them into editable
-            Notion blocks, and keeps them current from your Mac menu bar.
-          </p>
-          <div
-            className="animate-rise mt-9"
-            style={{ animationDelay: "160ms" }}
-          >
-            <DownloadCta only />
-          </div>
-          <div
-            className="animate-rise mx-auto mt-6 flex max-w-3xl flex-wrap justify-center gap-2"
-            style={{ animationDelay: "220ms" }}
-          >
-            {[
-              "No API key",
-              "No Zapier",
-              "Read-only Apple Notes",
-              "Notes never touch our servers",
-            ].map((item) => (
-              <span
-                key={item}
-                className="rounded-full border border-line bg-surface px-3 py-1.5 text-[12.5px] font-medium text-muted"
-              >
-                {item}
-              </span>
-            ))}
-          </div>
-        </div>
-
-        <div
-          className="animate-rise relative mx-auto mt-14 max-w-5xl"
-          style={{ animationDelay: "280ms" }}
-        >
-          <div className="absolute -inset-x-8 top-1/3 -z-10 h-52 bg-accent-soft blur-3xl" />
-          {hasHero ? (
-            <Shot name="hero" alt="Margin syncing Apple Notes to Notion" priority />
-          ) : (
-            <SyncDemo />
-          )}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
-function ProofBand() {
-  const items = [
-    { value: "15 min+", label: "customizable background sync" },
-    { value: "1-way", label: "Apple Notes stays read-only" },
-    { value: "native", label: "Notion blocks, not flat files" },
-    { value: site.price.beta, label: "during the beta" },
-  ];
-
-  return (
-    <section className="border-y border-line px-6">
-      <div className="mx-auto grid max-w-6xl divide-y divide-line md:grid-cols-4 md:divide-x md:divide-y-0">
-        {items.map((item) => (
-          <div key={item.label} className="py-6 md:px-7">
-            <p className="text-[1.45rem] font-semibold text-paper">{item.value}</p>
-            <p className="mt-1 text-[13.5px] text-muted">{item.label}</p>
-          </div>
-        ))}
-      </div>
-    </section>
-  );
-}
-
-function Tried() {
-  return (
-    <section className="section-band px-6 py-24 sm:py-28">
-      <div className="mx-auto max-w-5xl">
-        <SectionHead
-          label="The gap"
-          title={
-            <>
-              Apple Notes was never built
-              <br className="hidden sm:block" /> for automation.
-            </>
-          }
-          standfirst="That is why the usual workarounds feel brittle. Margin is not another Zapier recipe. It is a small Mac app built around the one place your notes can actually be read: your Mac."
-        />
-        <div className="mt-14">
-          <Alternatives />
-        </div>
-        <p className="mt-8 max-w-3xl text-[14.5px] leading-relaxed text-muted">
-          Each of these is examined properly on{" "}
-          <Link
-            href="/alternatives"
-            className="text-accent underline decoration-accent-line underline-offset-4 transition hover:text-paper"
-          >
-            the comparison page
-          </Link>
-          , and the reason none of them can work is{" "}
+    <section className="px-6 pb-20 pt-20 sm:pt-24">
+      <div className="mx-auto max-w-6xl">
+        <div className="mx-auto max-w-3xl text-center">
           <Link
             href="/apple-notes-api"
-            className="text-accent underline decoration-accent-line underline-offset-4 transition hover:text-paper"
+            className="animate-rise inline-flex items-center gap-2 rounded-full border border-line bg-card py-1 pl-1 pr-3 text-[13px] text-muted transition hover:text-paper"
           >
-            that Apple ships no Apple Notes API
+            <span className="pill bg-tile-green text-accent">Beta</span>
+            Apple ships no Notes API. So we built the bridge.
+            <IconArrowRight size={14} />
           </Link>
-          .
-        </p>
-      </div>
-    </section>
-  );
-}
-
-function SyncStory() {
-  return (
-    <section id="transfer" className="section-band scroll-mt-16 px-6 py-24 sm:py-28">
-      <div className="mx-auto max-w-6xl">
-        <SectionHead
-          label="The transfer"
-          title="A clean bridge between two apps that never planned to meet."
-          standfirst="Margin sits between Apple Notes and Notion, preserving the structure you care about while keeping the permissions deliberately narrow."
-          center
-        />
-
-        <div className="mt-14">
-          <SyncDemo forceMotion />
+          <h1 className="display animate-rise mt-7 text-[2.8rem] text-paper sm:text-[4.3rem]">
+            Apple Notes to Notion.
+            <span className="block text-muted">Kept in sync, on its own.</span>
+          </h1>
+          <p
+            className="animate-rise mx-auto mt-6 max-w-xl text-[1.08rem] leading-relaxed text-muted sm:text-[1.15rem]"
+            style={{ animationDelay: "80ms" }}
+          >
+            Margin is a Mac app that turns the notes you choose into real Notion
+            pages, then keeps them up to date {site.syncInterval}.
+          </p>
+          <div
+            className="animate-rise mt-9 flex flex-wrap items-center justify-center gap-3"
+            style={{ animationDelay: "140ms" }}
+          >
+            <Link href="/download" className="btn-primary px-6 py-3 text-[15px]">
+              <AppleIcon />
+              Download for Mac
+            </Link>
+            <a href="#tour" className="btn-secondary px-6 py-3 text-[15px]">
+              See the app
+            </a>
+          </div>
+          <p
+            className="animate-rise mt-5 text-[13px] text-faint"
+            style={{ animationDelay: "180ms" }}
+          >
+            Free during the beta · {site.requirements} · Notarized by Apple
+          </p>
         </div>
 
-        <p className="mx-auto mt-10 max-w-xl text-center text-[14.5px] leading-relaxed text-muted">
-          <Link
-            href="/how-to-sync-apple-notes-to-notion"
-            className="text-accent underline decoration-accent-line underline-offset-4 transition hover:text-paper"
-          >
-            The full setup, step by step
-          </Link>
-          . About five minutes, most of it macOS asking permission.
-        </p>
+        <div className="animate-rise mx-auto mt-16 max-w-5xl" style={{ animationDelay: "240ms" }}>
+          <Shot
+            name="hero"
+            alt="Margin's Home screen: 331 notes synced from 10 folders, recent activity and sync health"
+            priority
+          />
+          <p className="mt-4 text-center text-[12.5px] text-faint">
+            The Home screen of the current build. Notes shown are sample data.
+          </p>
+        </div>
       </div>
     </section>
   );
 }
 
-function InTheApp() {
-  const rows = [
+/* ── 2. Facts ────────────────────────────────────────────────────────── */
+
+function Facts() {
+  // Each one is a property of the shipping app, checkable against its source
+  // or its Settings. No user counts, no ratings: nothing we can't prove.
+  const facts = [
     {
-      shot: "folders",
-      label: "folders" as const,
-      t: "Choose exactly what gets mirrored",
-      d: "Pick whole accounts or individual folders. iCloud, On My Mac and any Gmail or Exchange accounts stay separate, and Margin only exports the folders you chose.",
+      icon: <IconShield size={17} />,
+      tone: "bg-tile-green text-accent",
+      value: "0",
+      label: "Writes to Apple Notes",
+      sub: "The connection is read-only.",
     },
     {
-      shot: "schedule",
-      label: "menubar" as const,
-      t: "Sync on the cadence your work needs",
-      d: `Auto-sync starts at ${site.syncInterval}, and you can stretch the interval whenever you want Margin to be quieter.`,
+      icon: <IconLock size={17} />,
+      tone: "bg-tile-blue text-blue dark:text-[#8fb0ff]",
+      value: "1",
+      label: "Permission needed to sync",
+      sub: "Automation for Notes. That's it.",
     },
     {
-      shot: "activity",
-      label: "issues" as const,
-      t: "Every run leaves a readable trail",
-      d: "The activity log shows what started, what completed, and when the next sync is due, so you never have to wonder whether the mirror is alive.",
+      icon: <IconServer size={17} />,
+      tone: "bg-tile-violet text-violet dark:text-[#b4a0ff]",
+      value: "1",
+      label: "Place your notes are sent",
+      sub: "Your own Notion workspace.",
+    },
+    {
+      icon: <IconClock size={17} />,
+      tone: "bg-tile-grey text-muted",
+      value: "15 min",
+      label: "Fastest sync interval",
+      sub: "Or 30 min, hourly, up to daily.",
     },
   ];
 
   return (
-    <section id="how" className="section-band scroll-mt-16 px-6 py-24 sm:py-28">
-      <div className="mx-auto max-w-6xl">
-        <SectionHead
-          label="Inside the app"
-          title="Built like a Mac utility, not a web automation duct-tape job."
-          standfirst="The app is small because the job is precise: read selected notes, rebuild them faithfully, and tell you plainly when anything needs attention."
-        />
-
-        <div className="mt-16 space-y-16 sm:space-y-24">
-          {rows.map((r, i) => (
-            <div
-              key={r.shot}
-              className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16"
-            >
-              <div className={i % 2 === 1 ? "lg:order-2" : ""}>
-                {shotExists(r.shot) ? (
-                  <Shot name={r.shot} alt={r.t} />
-                ) : (
-                  <FeatureVisual kind={r.label} />
-                )}
-              </div>
-              <div className={i % 2 === 1 ? "lg:order-1" : ""}>
-                <h3 className="display-sm text-[1.5rem] text-paper sm:text-[1.9rem]">
-                  {r.t}
-                </h3>
-                <p className="mt-4 text-[15px] leading-relaxed text-muted">
-                  {r.d}
-                </p>
-              </div>
-            </div>
-          ))}
-        </div>
+    <section className="px-6 pb-8">
+      <div className="mx-auto grid max-w-6xl gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        {facts.map((f) => (
+          <div key={f.label} className="card p-6">
+            <span className={`tile h-9 w-9 ${f.tone}`}>{f.icon}</span>
+            <p className="mt-5 text-[2rem] font-semibold leading-none tracking-tight text-paper">
+              {f.value}
+            </p>
+            <p className="mt-2 text-[14px] font-medium text-paper">{f.label}</p>
+            <p className="mt-1 text-[13px] text-muted">{f.sub}</p>
+          </div>
+        ))}
       </div>
     </section>
   );
 }
 
-function FeatureVisual({ kind }: { kind: "folders" | "menubar" | "issues" }) {
+/* ── 3. One note, before and after ───────────────────────────────────── */
+
+function BeforeAfter() {
   return (
-    <div className="overflow-hidden rounded-lg border border-line-2 bg-card shadow-[0_28px_90px_-40px_rgba(0,0,0,0.78)]">
-      <div className="flex items-center gap-2 border-b border-line bg-surface px-4 py-3">
-        <span className="h-[11px] w-[11px] rounded-full bg-[#ff5f57]" />
-        <span className="h-[11px] w-[11px] rounded-full bg-[#febc2e]" />
-        <span className="h-[11px] w-[11px] rounded-full bg-[#28c840]" />
-        <p className="ml-3 font-mono text-[11px] text-faint">Margin</p>
+    <Section id="how">
+      <Head
+        label="What you get"
+        title="The same note, rebuilt as real Notion blocks."
+        body="Not a pasted blob or an attached file. Headings stay headings, checkboxes stay checkable, tables stay tables, and your images come with them. Each block on the right is labelled with the Notion type it becomes."
+      />
+      <div className="mt-12">
+        <NoteToNotion />
       </div>
-      <div className="min-h-[20rem] p-5 sm:p-6">
-        {kind === "folders" && <FolderPickerMock />}
-        {kind === "menubar" && <MenuBarMock />}
-        {kind === "issues" && <IssuesMock />}
-      </div>
-    </div>
+      <p className="mt-6 text-[13.5px] text-muted">
+        Folders carry over too: each Apple Notes folder becomes a Notion page that
+        holds its notes, under one <span className="text-paper">Apple Notes</span> page
+        Margin makes for you.
+      </p>
+    </Section>
   );
 }
 
-function FolderPickerMock() {
-  const folders = [
-    ["iCloud", "12 folders", true],
-    ["Work", "83 notes", true],
-    ["Ideas", "41 notes", true],
-    ["Archive", "218 notes", false],
-    ["On My Mac", "6 folders", false],
-  ] as const;
+/* ── 4. Inside the app ───────────────────────────────────────────────── */
+
+function Tour() {
+  const items = [
+    {
+      id: "folders",
+      label: "Folders",
+      icon: <IconFolder size={15} />,
+      title: "Pick exactly what goes to Notion",
+      body: "Whole accounts or single folders, with every note's status beside it. Folders you leave unchecked are never read.",
+      shot: <Shot name="folders" alt="Margin Folders screen with per-note sync status" />,
+    },
+    {
+      id: "activity",
+      label: "Activity",
+      icon: <IconActivity size={15} />,
+      title: "Every run leaves a record",
+      body: "What synced, which pages were created or updated, which images were uploaded, and anything that went wrong, filtered how you like.",
+      shot: <Shot name="activity" alt="Margin Activity log" />,
+    },
+    {
+      id: "schedule",
+      label: "Schedule",
+      icon: <IconClock size={15} />,
+      title: "As often as you want, as quiet as you want",
+      body: "Every 15 minutes up to once a day, or off entirely and sync by hand from the menu bar.",
+      shot: <Shot name="schedule" alt="Margin Schedule settings" />,
+    },
+    {
+      id: "notion",
+      label: "Notion",
+      icon: <IconPage size={15} />,
+      title: "You decide how Notion is kept",
+      body: "Choose whether edits update their page and whether deleted notes are archived. Disconnect any time; your pages stay.",
+      shot: <Shot name="notion" alt="Margin Notion settings" />,
+    },
+  ];
 
   return (
-    <div>
-      <div className="flex items-center justify-between gap-4">
-        <div>
-          <p className="text-[1.05rem] font-semibold text-paper">Select folders</p>
-          <p className="mt-1 text-[13px] text-faint">Only checked folders are read.</p>
-        </div>
-        <span className="rounded-full border border-accent-line bg-accent-soft px-3 py-1.5 font-mono text-[11px] text-accent">
-          136 notes
-        </span>
+    <Section id="tour" className="section-band">
+      <Head
+        center
+        label="Inside the app"
+        title="A real Mac app you can see working."
+        body="No black box. Every screen below is the current build."
+      />
+      <div className="mt-12">
+        <ProductTour items={items} />
       </div>
-      <div className="mt-6 space-y-2">
-        {folders.map(([name, meta, active]) => (
-          <div
-            key={name}
-            className="flex items-center gap-3 rounded-md border border-line bg-surface px-3.5 py-3"
-          >
-            <span
-              className={`grid h-5 w-5 place-items-center rounded-md border ${
-                active ? "border-accent bg-green text-ink" : "border-line-2"
-              }`}
-            >
-              {active ? "✓" : ""}
-            </span>
-            <span className="font-medium text-paper">{name}</span>
-            <span className="ml-auto font-mono text-[11px] text-faint">{meta}</span>
-          </div>
-        ))}
-      </div>
-    </div>
+    </Section>
   );
 }
 
-function MenuBarMock() {
+/* ── 5. Why nothing else worked ──────────────────────────────────────── */
+
+function Workarounds() {
   return (
-    <div className="mx-auto max-w-sm rounded-lg border border-line-2 bg-bg p-5 shadow-[0_24px_70px_-34px_rgba(0,0,0,0.9)]">
-      <div className="flex items-center justify-between">
-        <div className="flex items-center gap-3">
-          <Logo size={24} pulse />
-          <div>
-            <p className="text-[15px] font-semibold text-paper">Syncing notes</p>
-            <p className="font-mono text-[11px] text-faint">2 of 4 changed</p>
-          </div>
-        </div>
-        <span className="status-dot bg-green" />
+    <Section className="section-band">
+      <Head
+        label="Why this was hard"
+        title="You've probably tried the other ways."
+        body={
+          <>
+            They don&apos;t fail because they&apos;re badly made. They fail because
+            Apple publishes no Apple Notes API, so there&apos;s nothing for an
+            automation to hook into. Margin reads your notes on your Mac, where
+            they actually live. <TextLink href="/alternatives">Each one, in detail</TextLink>
+          </>
+        }
+      />
+      <div className="mt-12">
+        <Compare />
       </div>
-      <div className="mt-5 h-1.5 overflow-hidden rounded-full bg-surface-2">
-        <span className="block h-full w-[68%] rounded-full bg-green" />
-      </div>
-      <div className="mt-5 space-y-3">
-        {["Mirroring folders", "Rebuilding native blocks", "Uploading roadmap.png"].map(
-          (item, i) => (
-            <div key={item} className="flex items-center gap-3 text-[13px] text-muted">
-              <span
-                className={`h-2 w-2 rounded-full ${
-                  i < 2 ? "bg-green" : "bg-line-2"
-                }`}
-              />
-              {item}
-            </div>
-          ),
-        )}
-      </div>
-      <span className="mt-6 block w-full rounded-full border border-line-2 px-4 py-2.5 text-center text-[13px] font-medium text-paper">
-        Sync now
-      </span>
-    </div>
+    </Section>
   );
 }
 
-function IssuesMock() {
-  const rows = [
-    ["Archived Notion page", "Reconnect page", "Needs action"],
-    ["Large attachment", "Skipped safely", "Explained"],
-    ["Permission lapsed", "Open Settings", "Fix ready"],
-  ] as const;
-
-  return (
-    <div>
-      <div className="flex items-center justify-between gap-4">
-        <div>
-          <p className="text-[1.05rem] font-semibold text-paper">Issues</p>
-          <p className="mt-1 text-[13px] text-faint">Everything that needs attention.</p>
-        </div>
-        <span className="rounded-full border border-line-2 px-3 py-1.5 font-mono text-[11px] text-faint">
-          3 open
-        </span>
-      </div>
-      <div className="mt-6 overflow-hidden rounded-lg border border-line">
-        {rows.map(([name, fix, status], i) => (
-          <div
-            key={name}
-            className={`grid gap-2 bg-surface px-4 py-3 sm:grid-cols-[1fr_8rem_7rem] ${
-              i > 0 ? "border-t border-line" : ""
-            }`}
-          >
-            <p className="text-[13.5px] font-medium text-paper">{name}</p>
-            <p className="text-[13px] text-muted">{fix}</p>
-            <p className="font-mono text-[11px] text-accent">{status}</p>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
+/* ── 6. Fidelity ─────────────────────────────────────────────────────── */
 
 function Fidelity() {
   const survives = [
     "Headings",
     "Bulleted lists",
     "Numbered lists",
-    "Checkboxes",
+    "Checklists",
     "Tables",
     "Code blocks",
     "Quotes",
     "Dividers",
     "Bold",
-    "Italics",
+    "Italic",
     "Strikethrough",
     "Underline",
     "Inline code",
     "Links",
-    "Images in notes",
+    "Images",
+  ];
+
+  const notYet = [
+    { t: "PDFs and other file attachments", s: "Being built" },
+    { t: "Intel Macs", s: "On the list" },
+    { t: "Syncing while your Mac sleeps", s: "Not possible" },
+    { t: "Notion back to Apple Notes", s: "Not planned" },
   ];
 
   return (
-    <section className="section-band px-6 py-24 sm:py-28">
-      <div className="mx-auto max-w-5xl">
-        <SectionHead
-          label="Fidelity"
-          title="The whole note. Not a flattened export."
-          standfirst="Margin rebuilds your notes as the native Notion primitives they should have been: editable, searchable, and ready to work with."
-        />
-
-        <div className="mt-12 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
-          {survives.map((s) => (
-            <span
-              key={s}
-              className="rounded-lg border border-line bg-surface px-4 py-3 text-[13.5px] font-medium text-muted"
-            >
-              <span className="mr-2 text-accent">✓</span>
-              {s}
-            </span>
-          ))}
-        </div>
-
-        <p className="mt-10 text-[14.5px] leading-relaxed text-muted">
-          There are things Margin does not do yet, including PDFs and other file
-          attachments.{" "}
-          <Link
-            href="/limitations"
-            className="text-accent underline decoration-accent-line underline-offset-4 transition hover:text-paper"
-          >
-            We list all of them, with reasons
-          </Link>
-          .
-        </p>
-      </div>
-    </section>
-  );
-}
-
-function Trust() {
-  const points = [
-    {
-      t: "Your notes go to your Notion. Nowhere else.",
-      d: "Notes are read on your Mac and sent straight to the workspace you authorized. They never reach our servers, and nothing in the app is capable of sending them there.",
-    },
-    {
-      t: "Apple Notes is never written to.",
-      d: "The connection to Notes is read-only. Margin reads, and that is the entire extent of what it can do. No bug and no update can alter a note you wrote.",
-    },
-    {
-      t: "One permission to sync, no tracking by default.",
-      d: "Automation access to Notes is all Margin needs. It asks for nothing else it can work without: no contacts, no location, no accessibility control. Error reports stay off until you switch them on, and they never include your notes.",
-    },
-    {
-      t: "Your Notion connection stays in Keychain.",
-      d: "Stored by macOS, on your machine, never in a file and never on a server. Revoke it from Notion whenever you like.",
-    },
-  ];
-
-  return (
-    <section id="privacy" className="section-band scroll-mt-16 px-6 py-24 sm:py-28">
-      <div className="mx-auto max-w-6xl">
-        <div className="grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:items-start">
-          <SectionHead
-            label="Trust"
-            title="A sync tool should earn the permission it asks for."
-            standfirst="The product is designed around a hard boundary: your Mac reads Apple Notes, your Notion receives the pages, and Margin's server never handles note content."
-          />
-
-          <div className="grid gap-px overflow-hidden rounded-lg border border-line bg-line sm:grid-cols-2">
-            {points.map((p) => (
-              <div key={p.t} className="bg-bg p-7">
-                <p className="text-[15px] font-semibold text-paper">{p.t}</p>
-                <p className="mt-2.5 text-[14px] leading-relaxed text-muted">
-                  {p.d}
-                </p>
-              </div>
+    <Section className="section-band">
+      <Head
+        label="What carries over"
+        title={`${survives.length} kinds of formatting, kept intact.`}
+        body="And the short list of what isn't supported, so there are no surprises after you install."
+      />
+      <div className="mt-12 grid gap-4 lg:grid-cols-[1.4fr_1fr]">
+        <div className="card p-6 sm:p-7">
+          <p className="text-[13px] font-medium text-faint">Supported today</p>
+          <div className="mt-4 grid gap-x-6 gap-y-3 sm:grid-cols-3">
+            {survives.map((s) => (
+              <span key={s} className="flex items-center gap-2.5 text-[14px] text-paper">
+                <span className="tile h-5 w-5 rounded-md bg-tile-green text-accent">
+                  <IconCheck size={12} />
+                </span>
+                {s}
+              </span>
             ))}
           </div>
         </div>
-
-        <p className="mt-8 max-w-3xl text-[14.5px] leading-relaxed text-muted">
-          Margin keeps a small table linking each note to the Notion page it
-          created, so reinstalling never duplicates your library.{" "}
-          <Link
-            href="/privacy"
-            className="text-accent underline decoration-accent-line underline-offset-4 transition hover:text-paper"
-          >
-            Every field of it is documented
-          </Link>
-          , along with every server the app can contact.
-        </p>
+        <div className="card p-6 sm:p-7">
+          <p className="text-[13px] font-medium text-faint">Not yet, or not ever</p>
+          <ul className="mt-4 divide-y divide-line">
+            {notYet.map((n) => (
+              <li key={n.t} className="flex items-center justify-between gap-4 py-2.5 first:pt-0">
+                <span className="text-[14px] text-paper">{n.t}</span>
+                <span className="pill bg-tile-grey text-muted">{n.s}</span>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-4 text-[13px] text-muted">
+            <TextLink href="/limitations">The reason for each</TextLink>
+          </p>
+        </div>
       </div>
-    </section>
+    </Section>
   );
 }
+
+/* ── 7. Trust ────────────────────────────────────────────────────────── */
+
+function Trust() {
+  return (
+    <Section id="privacy" className="section-band">
+      <Head
+        label="Privacy"
+        title="Every server the app can talk to. All four of them."
+        body="Your notes travel from your Mac straight to your Notion. Here is everything else, and exactly what each one receives."
+      />
+
+      <div className="card mt-12 overflow-x-auto">
+        <table className="w-full min-w-[40rem] text-left">
+          <thead>
+            <tr className="border-b border-line text-[12.5px] text-faint">
+              <th className="px-6 py-3.5 font-medium">Server</th>
+              <th className="px-4 py-3.5 font-medium">Who</th>
+              <th className="px-4 py-3.5 font-medium">Why</th>
+              <th className="px-6 py-3.5 text-right font-medium">Receives</th>
+            </tr>
+          </thead>
+          <tbody>
+            {outboundHosts.map((h) => {
+              const content = h.carries === "Note content";
+              return (
+                <tr key={h.host} className="border-t border-line align-top first:border-t-0">
+                  <td className="px-6 py-4 font-mono text-[13px] text-paper">{h.host}</td>
+                  <td className="px-4 py-4 text-[14px] text-paper">{h.who}</td>
+                  <td className="max-w-md px-4 py-4 text-[13.5px] leading-relaxed text-muted">
+                    {h.why.split(". ")[0].replace(/\.$/, "")}.
+                  </td>
+                  <td className="px-6 py-4 text-right">
+                    <span
+                      className={`pill ${
+                        content
+                          ? "bg-tile-blue text-blue dark:text-[#8fb0ff]"
+                          : "bg-tile-green text-accent"
+                      }`}
+                    >
+                      {content ? "Your notes" : "No note data"}
+                    </span>
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+
+      <div className="mt-4 grid gap-4 md:grid-cols-3">
+        <div className="card p-6">
+          <span className="tile h-9 w-9 bg-tile-green text-accent">
+            <IconShield size={17} />
+          </span>
+          <p className="mt-4 text-[15px] font-semibold text-paper">Read-only at the source</p>
+          <p className="mt-1.5 text-[13.5px] leading-relaxed text-muted">
+            Margin can&apos;t change or delete a note you wrote. Sync runs one way,
+            Apple Notes to Notion.
+          </p>
+        </div>
+        <div className="card p-6">
+          <span className="tile h-9 w-9 bg-tile-blue text-blue dark:text-[#8fb0ff]">
+            <IconMac size={17} />
+          </span>
+          <p className="mt-4 text-[15px] font-semibold text-paper">
+            Your Notion key stays on your Mac
+          </p>
+          <p className="mt-1.5 text-[13.5px] leading-relaxed text-muted">
+            Stored in the macOS Keychain, never in a file or on a server. Revoke it
+            from Notion whenever you like.
+          </p>
+        </div>
+        <div className="card p-6">
+          <span className="tile h-9 w-9 bg-tile-violet text-violet dark:text-[#b4a0ff]">
+            <IconEyeOff size={17} />
+          </span>
+          <p className="mt-4 text-[15px] font-semibold text-paper">What our server never holds</p>
+          <ul className="mt-2 space-y-1">
+            {neverStored.slice(0, 4).map((n) => (
+              <li key={n} className="flex items-center gap-2 text-[13.5px] text-muted">
+                <span className="h-1 w-1 rounded-full bg-faint" />
+                {n}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <p className="mt-6 text-[13.5px] text-muted">
+        Margin&apos;s server keeps only an id-to-id table so a reinstall doesn&apos;t
+        duplicate your pages.{" "}
+        <TextLink href="/privacy">Every column of it is on the privacy page</TextLink>
+      </p>
+    </Section>
+  );
+}
+
+/* ── 8. FAQ ──────────────────────────────────────────────────────────── */
 
 function FaqSection() {
   return (
-    <section id="faq" className="section-band scroll-mt-16 px-6 py-24 sm:py-28">
+    <Section id="faq" className="section-band">
       <div className="mx-auto max-w-2xl">
-        <div className="mb-12 text-center">
-          <p className="eyebrow mb-5">Questions</p>
-          <h2 className="display-sm text-[1.9rem] text-paper sm:text-[2.4rem]">
-            The things worth asking first.
-          </h2>
+        <Head center label="Questions" title="Worth asking before you install." />
+        <div className="mt-12">
+          <Faq />
         </div>
-        <Faq />
       </div>
-    </section>
+    </Section>
   );
 }
 
+/* ── 9. Close ────────────────────────────────────────────────────────── */
+
 function FinalCta() {
   return (
-    <section className="section-band relative overflow-hidden px-6 py-28 sm:py-32">
-      <div className="absolute inset-x-0 top-0 h-48 bg-accent-soft blur-3xl" />
-      <div className="relative z-10 mx-auto max-w-2xl text-center">
-        <h2 className="display text-[2.2rem] text-paper sm:text-[3.1rem]">
-          Put your notes where your work happens.
+    <section className="px-6 pb-24">
+      <div className="card mx-auto max-w-6xl px-6 py-16 text-center sm:py-20">
+        <span className="tile h-12 w-12 bg-tile-green text-accent">
+          <IconSync size={22} />
+        </span>
+        <h2 className="display-sm mx-auto mt-6 max-w-xl text-[2rem] text-paper sm:text-[2.6rem]">
+          Set it up once. Your notes keep up.
         </h2>
-        <p className="mx-auto mt-6 max-w-md text-[1.05rem] leading-relaxed text-muted">
-          Install it once, connect Notion, and let Margin keep the mirror fresh.
-          The beta is free to use.
+        <p className="mx-auto mt-4 max-w-md text-[1.02rem] leading-relaxed text-muted">
+          About five minutes from download to your first synced page.
         </p>
-        <div className="mt-9">
-          <DownloadCta />
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+          <Link href="/download" className="btn-primary px-6 py-3 text-[15px]">
+            <AppleIcon />
+            Download for Mac
+          </Link>
+          <Link
+            href="/how-to-sync-apple-notes-to-notion"
+            className="btn-secondary px-6 py-3 text-[15px]"
+          >
+            Read the setup guide
+          </Link>
         </div>
+        <p className="mt-5 text-[13px] text-faint">Free during the beta · {site.requirements}</p>
       </div>
     </section>
   );

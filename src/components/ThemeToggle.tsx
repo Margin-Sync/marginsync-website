@@ -8,7 +8,7 @@ export function ThemeToggle({ className = "" }: { className?: string }) {
   return (
     <button
       type="button"
-      data-theme-toggle
+      data-theme-toggle suppressHydrationWarning
       aria-label="Switch to light theme"
       className={`grid h-8 w-8 place-items-center rounded-full text-faint transition hover:bg-surface hover:text-paper ${className}`}
     >

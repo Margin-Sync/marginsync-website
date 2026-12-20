@@ -33,7 +33,7 @@ export function Nav() {
           <ThemeToggle />
           <Link
             href="/download"
-            className="rounded-full bg-green px-4 py-2 text-[13.5px] font-semibold text-ink transition hover:bg-green-hi"
+            className="btn-primary px-4 py-2 text-[13.5px]"
           >
             Download
           </Link>

@@ -78,14 +78,14 @@ export const viewport: Viewport = {
   /** Must track the real grounds in globals.css, or mobile browser chrome
       shows a colour the page never uses. */
   themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#0b0e0d" },
-    { media: "(prefers-color-scheme: light)", color: "#f7f9f7" },
+    { media: "(prefers-color-scheme: dark)", color: "#0a0a0b" },
+    { media: "(prefers-color-scheme: light)", color: "#fafafa" },
   ],
 };
 
 /**
- * Applies the stored theme before first paint. Dark is the brand default, so a
- * missing preference stays dark and there is no flash on the common path.
+ * Applies the theme before first paint: a stored choice wins, otherwise the
+ * page follows the Mac's own appearance, the same way the app does.
  */
 const themeScript = `
 (function(){
@@ -95,6 +95,7 @@ const themeScript = `
     var light = t === "light";
     root.dataset.theme = light ? "light" : "dark";
     root.classList.toggle("light", light);
+    root.classList.toggle("dark", !light);
     var buttons = document.querySelectorAll("[data-theme-toggle]");
     for (var i = 0; i < buttons.length; i++) {
       buttons[i].setAttribute(
@@ -116,7 +117,9 @@ const themeScript = `
     } catch (e) {}
   }
   try {
-    applyTheme(storedTheme() === "light" ? "light" : "dark");
+    var stored = storedTheme();
+    var systemDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+    applyTheme(stored === "light" || stored === "dark" ? stored : (systemDark ? "dark" : "light"));
   } catch (e) {}
   document.addEventListener("DOMContentLoaded", function(){
     applyTheme(root.dataset.theme === "light" ? "light" : "dark");

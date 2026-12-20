@@ -63,7 +63,7 @@ export default function PricingPage() {
               </p>
               <Link
                 href="/download"
-                className="mt-7 inline-flex w-full items-center justify-center rounded-full bg-green px-7 py-3.5 text-[15px] font-semibold text-ink shadow-[0_18px_50px_-24px_rgba(99,212,111,0.85)] transition hover:bg-green-hi"
+                className="mt-7 btn-primary w-full justify-center px-7 py-3.5 text-[15px]"
               >
                 Download for Mac
               </Link>

@@ -11,7 +11,7 @@ export function Footer() {
           <p className="mt-4 text-sm leading-relaxed text-muted">
             Apple Notes, synced to Notion. Quietly, from your menu bar.
           </p>
-          <p className="mt-4 font-mono text-[11px] text-faint">
+          <p className="mt-4 text-[12.5px] text-faint">
             Made for macOS. Notarized by Apple.
           </p>
           <div className="mt-5 flex flex-wrap gap-x-4 gap-y-2">
@@ -70,7 +70,7 @@ export function Footer() {
       </div>
 
       <div className="mx-auto mt-12 max-w-6xl border-t border-line pt-6">
-        <p className="font-mono text-[11px] text-faint">
+        <p className="text-[12.5px] text-faint">
           © {new Date().getFullYear()} Margin. Built by {site.author.name}.
         </p>
       </div>
@@ -87,7 +87,7 @@ function FooterCol({
 }) {
   return (
     <div>
-      <p className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-faint">
+      <p className="text-[13px] font-medium text-paper">
         {title}
       </p>
       <ul className="mt-4 space-y-2.5">
