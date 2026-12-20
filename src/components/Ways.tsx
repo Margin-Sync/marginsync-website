@@ -57,8 +57,7 @@ export function Ways() {
       {/* The answer */}
       <div className="card mt-4 grid items-center gap-8 overflow-hidden p-7 sm:p-9 lg:grid-cols-[1fr_1.1fr]">
         <div>
-          <span className="pill bg-tile-green text-accent">What Margin does instead</span>
-          <p className="display-sm mt-4 text-[1.7rem] text-paper sm:text-[2rem]">
+          <p className="display-sm text-[1.7rem] text-paper sm:text-[2rem]">
             Reads your notes on your Mac, where they actually live.
           </p>
           <p className="mt-3 max-w-md text-[14.5px] leading-relaxed text-muted">

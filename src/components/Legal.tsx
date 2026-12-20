@@ -16,7 +16,6 @@ export function LegalPage({
       <Nav />
       <main className="px-6 pb-28 pt-32">
         <article className="mx-auto max-w-2xl">
-          <p className="eyebrow mb-5">Legal</p>
           <h1 className="font-serif text-[2.1rem] font-medium leading-tight tracking-[-0.02em] text-paper sm:text-[2.6rem]">
             {title}
           </h1>

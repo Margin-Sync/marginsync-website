@@ -34,7 +34,7 @@ export function NoteToNotion() {
             <NotesGlyph />
           </span>
           <span className="text-[13px] font-medium text-paper">Apple Notes</span>
-          <span className="ml-auto text-[12px] text-faint">iCloud · Projects</span>
+          <span className="ml-auto text-[12px] text-faint">iCloud &gt; Projects</span>
         </figcaption>
         <div className="px-7 pb-8 pt-6 text-[14px] leading-relaxed text-paper">
           <p className="text-center text-[11.5px] text-faint">December 18, 2026 at 2:14 PM</p>

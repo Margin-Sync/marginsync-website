@@ -12,12 +12,10 @@ import { DownloadCta } from "./DownloadCta";
  * the shell so no guide can accidentally ship without a way out of it.
  */
 export function Article({
-  eyebrow,
   title,
   standfirst,
   children,
 }: {
-  eyebrow: string;
   title: string;
   standfirst: string;
   children: React.ReactNode;
@@ -27,7 +25,6 @@ export function Article({
       <Nav />
       <main className="px-6 pb-28 pt-32">
         <article className="mx-auto max-w-3xl">
-          <p className="eyebrow mb-6">{eyebrow}</p>
           <h1 className="display-sm text-[2.1rem] text-paper sm:text-[2.9rem]">
             {title}
           </h1>

@@ -150,14 +150,6 @@ html[data-theme="dark"] .theme-toggle-icon-moon {
   line-height: 1.14;
 }
 
-/* Section label: plain sans, like the app's sidebar group labels. */
-.eyebrow {
-  font-family: var(--font-sans);
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--color-faint);
-}
-
 /* A card, the way the app draws one. */
 .card {
   background: var(--color-card);

@@ -44,7 +44,6 @@ export default function AppleNotesApiPage() {
       />
 
       <Article
-        eyebrow="The technical answer"
         title={TITLE}
         standfirst="Short answer: no. There is no public API for Apple Notes, no REST endpoint, no webhook, and no way for a cloud service to read your notes. That single fact explains almost every frustration people have automating them, so it is worth understanding exactly what Apple does and doesn't ship."
       >

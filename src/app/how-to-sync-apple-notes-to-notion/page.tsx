@@ -44,7 +44,6 @@ export default function HowToPage() {
       />
 
       <Article
-        eyebrow="Guide"
         title={TITLE}
         standfirst="There are four ways to do this and they are not equivalent. Which one is right depends almost entirely on whether you are moving your notes once or keeping them current forever."
       >

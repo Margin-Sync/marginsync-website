@@ -5,6 +5,7 @@ import { Faq } from "@/components/Faq";
 import { Shot } from "@/components/Shot";
 import { JsonLd } from "@/components/JsonLd";
 import { Ways } from "@/components/Ways";
+import { Formats } from "@/components/Formats";
 import { CountUp } from "@/components/CountUp";
 import { Logo } from "@/components/Logo";
 import { stats, floorLabel } from "@/lib/stats";
@@ -13,7 +14,6 @@ import { ProductTour } from "@/components/ProductTour";
 import {
   IconActivity,
   IconArrowRight,
-  IconCheck,
   IconClock,
   IconEyeOff,
   IconFolder,
@@ -74,20 +74,17 @@ function Section({
 }
 
 function Head({
-  label,
   title,
   body,
   center = false,
 }: {
-  label: string;
   title: React.ReactNode;
   body?: React.ReactNode;
   center?: boolean;
 }) {
   return (
     <div className={center ? "mx-auto max-w-2xl text-center" : "max-w-2xl"}>
-      <p className="eyebrow">{label}</p>
-      <h2 className="display-sm mt-3 text-[2rem] text-paper sm:text-[2.6rem]">{title}</h2>
+      <h2 className="display-sm text-[2rem] text-paper sm:text-[2.6rem]">{title}</h2>
       {body && (
         <p className="mt-4 text-[1.02rem] leading-relaxed text-muted sm:text-[1.08rem]">{body}</p>
       )}
@@ -195,8 +192,7 @@ function Numbers() {
     <section className="px-3 py-10 sm:px-6">
       <div className="ink-band mx-auto max-w-[84rem] overflow-hidden rounded-[32px] px-6 py-20 sm:px-12 sm:py-24">
         <div className="mx-auto max-w-6xl">
-          <p className="text-[13px] font-medium text-white/50">Real numbers, from real Macs</p>
-          <h2 className="display-sm mt-3 max-w-3xl text-[2.2rem] text-white sm:text-[3.2rem]">
+          <h2 className="display-sm max-w-3xl text-[2.2rem] text-white sm:text-[3.2rem]">
             People were waiting for this. It shows.
           </h2>
           <div className="mt-14 grid gap-10 sm:grid-cols-3 sm:gap-6">
@@ -224,7 +220,6 @@ function BeforeAfter() {
   return (
     <Section id="how">
       <Head
-        label="What you get"
         title="The same note, rebuilt as real Notion blocks."
         body="Not a pasted blob or an attached file. Headings stay headings, checkboxes stay checkable, tables stay tables, and your images come with them. Each block on the right is labelled with the Notion type it becomes."
       />
@@ -282,7 +277,6 @@ function Tour() {
     <Section id="tour" className="section-band">
       <Head
         center
-        label="Inside the app"
         title="A real Mac app you can see working."
         body="No black box. Every screen below is the current build."
       />
@@ -300,7 +294,6 @@ function Workarounds() {
     <Section className="section-band">
       <Head
         center
-        label="Why this was hard"
         title="You've probably tried the other ways."
         body="They don't fail because they're badly made. They fail because Apple never opened Notes up to them."
       />
@@ -314,66 +307,14 @@ function Workarounds() {
 /* ── 6. Fidelity ─────────────────────────────────────────────────────── */
 
 function Fidelity() {
-  const survives = [
-    "Headings",
-    "Bulleted lists",
-    "Numbered lists",
-    "Checklists",
-    "Tables",
-    "Code blocks",
-    "Quotes",
-    "Dividers",
-    "Bold",
-    "Italic",
-    "Strikethrough",
-    "Underline",
-    "Inline code",
-    "Links",
-    "Images",
-  ];
-
-  const notYet = [
-    { t: "PDFs and other file attachments", s: "Being built" },
-    { t: "Intel Macs", s: "On the list" },
-    { t: "Syncing while your Mac sleeps", s: "Not possible" },
-    { t: "Notion back to Apple Notes", s: "Not planned" },
-  ];
-
   return (
     <Section className="section-band">
       <Head
-        label="What carries over"
-        title={`${survives.length} kinds of formatting, kept intact.`}
-        body="And the short list of what isn't supported, so there are no surprises after you install."
+        title="Everything you wrote, the way you wrote it."
+        body="15 kinds of formatting come across as real Notion blocks you can keep editing."
       />
-      <div className="mt-12 grid gap-4 lg:grid-cols-[1.4fr_1fr]">
-        <div className="card p-6 sm:p-7">
-          <p className="text-[13px] font-medium text-faint">Supported today</p>
-          <div className="mt-4 grid gap-x-6 gap-y-3 sm:grid-cols-3">
-            {survives.map((s) => (
-              <span key={s} className="flex items-center gap-2.5 text-[14px] text-paper">
-                <span className="tile h-5 w-5 rounded-md bg-tile-green text-accent">
-                  <IconCheck size={12} />
-                </span>
-                {s}
-              </span>
-            ))}
-          </div>
-        </div>
-        <div className="card p-6 sm:p-7">
-          <p className="text-[13px] font-medium text-faint">Not yet, or not ever</p>
-          <ul className="mt-4 divide-y divide-line">
-            {notYet.map((n) => (
-              <li key={n.t} className="flex items-center justify-between gap-4 py-2.5 first:pt-0">
-                <span className="text-[14px] text-paper">{n.t}</span>
-                <span className="pill bg-tile-grey text-muted">{n.s}</span>
-              </li>
-            ))}
-          </ul>
-          <p className="mt-4 text-[13px] text-muted">
-            <TextLink href="/limitations">The reason for each</TextLink>
-          </p>
-        </div>
+      <div className="mt-12">
+        <Formats />
       </div>
     </Section>
   );
@@ -385,7 +326,6 @@ function Trust() {
   return (
     <Section id="privacy" className="section-band">
       <Head
-        label="Privacy"
         title="Every server the app can talk to. All four of them."
         body="Your notes travel from your Mac straight to your Notion. Here is everything else, and exactly what each one receives."
       />
@@ -482,7 +422,7 @@ function FaqSection() {
   return (
     <Section id="faq" className="section-band">
       <div className="mx-auto max-w-2xl">
-        <Head center label="Questions" title="Worth asking before you install." />
+        <Head center title="Worth asking before you install." />
         <div className="mt-12">
           <Faq />
         </div>

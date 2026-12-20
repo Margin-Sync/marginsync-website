@@ -23,7 +23,6 @@ export default async function DownloadPage() {
       <main className="aperture relative overflow-hidden px-6 pb-28 pt-32">
         <div className="relative z-10 mx-auto max-w-xl text-center">
           <Logo size={56} className="mx-auto text-paper" pulse />
-          <p className="eyebrow mt-8 mb-5">Margin for macOS</p>
           <h1 className="font-serif text-[2.3rem] font-medium leading-tight tracking-[-0.02em] text-paper sm:text-[3rem]">
             Download the free beta.
           </h1>
@@ -126,7 +125,6 @@ export default async function DownloadPage() {
         {/* The Automation prompt, explained where it's about to appear. */}
         <div className="relative z-10 mx-auto mt-24 max-w-5xl">
           <div className="max-w-2xl">
-            <p className="eyebrow mb-5">On first run</p>
             <h2 className="font-serif text-[1.7rem] font-medium leading-snug tracking-[-0.015em] text-paper sm:text-[2.1rem]">
               macOS will ask for one permission.
             </h2>

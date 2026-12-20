@@ -24,7 +24,6 @@ export default function LimitationsPage() {
       <main className="px-6 pb-28 pt-32">
         <div className="mx-auto max-w-5xl">
           <div className="max-w-3xl">
-            <p className="eyebrow mb-6">What it doesn&apos;t do yet</p>
             <h1 className="display-sm text-[2.1rem] text-paper sm:text-[3rem]">
               The parts we&apos;d rather you heard from us.
             </h1>

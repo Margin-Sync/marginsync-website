@@ -45,7 +45,6 @@ export default function AlternativesPage() {
       />
 
       <Article
-        eyebrow="Compared"
         title={TITLE}
         standfirst="Six approaches, assessed on one question: does it still work in six months, without you thinking about it? Two of them are genuinely the right choice for some people, and this page says which."
       >

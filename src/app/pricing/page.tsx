@@ -37,7 +37,6 @@ export default function PricingPage() {
       <Nav />
       <main className="aperture relative overflow-hidden px-6 pb-28 pt-32">
         <div className="relative z-10 mx-auto max-w-2xl text-center">
-          <p className="eyebrow mb-5">Pricing</p>
           <h1 className="font-serif text-[2.3rem] font-medium leading-tight tracking-[-0.02em] text-paper sm:text-[3rem]">
             Free while it&apos;s in beta.
           </h1>
