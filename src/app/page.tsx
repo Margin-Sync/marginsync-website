@@ -6,6 +6,7 @@ import { Ways } from "@/components/Ways";
 import { CountUp } from "@/components/CountUp";
 import { Formats } from "@/components/Formats";
 import { ProductTour } from "@/components/ProductTour";
+import { LiveApp } from "@/components/LiveApp";
 import { PageShell, Section, Head, AppleIcon, CtaBand } from "@/components/Page";
 import {
   IconActivity,
@@ -199,13 +200,23 @@ function Tour() {
 
   return (
     <Section id="tour" className="section-band">
-      <Head
-        center
-        title="See the app."
-        body="Screenshots from the current version."
-      />
-      <div className="mt-12">
-        <ProductTour items={items} />
+      {/* Desktop: the real app, clickable. */}
+      <div className="hidden lg:block">
+        <Head
+          center
+          title="Try the app."
+          body="This is the real Margin interface with sample data. Open a folder, tick a checkbox, or search with ⌘K."
+        />
+        <div {...reveal(0, "zoom")} className="mt-12">
+          <LiveApp />
+        </div>
+      </div>
+      {/* Phones and tablets: the app isn't laid out for small screens, so screenshots. */}
+      <div className="lg:hidden">
+        <Head center title="See the app." body="Screenshots from the current version." />
+        <div className="mt-12">
+          <ProductTour items={items} />
+        </div>
       </div>
     </Section>
   );

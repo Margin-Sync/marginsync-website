@@ -111,3 +111,18 @@ do. After it verifies, submit `/sitemap.xml` once.
 - [ ] Confirm the macOS version floor, currently stated as 11 or later
 - [ ] Set up a real inbox for `hello@marginsync.app`
 - [ ] Click through the five footer social links and confirm they resolve
+
+## The interactive demo (`public/demo`)
+
+The clickable app in the "See the app" section is the Margin app's own UI,
+built in demo mode with sample data. Rebuild it from the app repo after a UI
+change:
+
+```bash
+cd apps/sync   # in the apple-notes-to-notion repo, on the latest main
+VITE_DEMO=1 npx vite build --target es2022 --outDir <this repo>/public/demo --emptyOutDir
+```
+
+Demo mode replaces the app's link to the Mac with fixed answers, and
+`next.config.ts` blocks the demo from making any network request.
+Current build: app commit a94b82c.

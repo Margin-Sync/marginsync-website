@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Margin</title>
+    <script>
+      // Apply theme immediately before CSS loads — prevents FOUC.
+      (function() {
+        try {
+          var saved = localStorage.getItem('ui-theme');
+          var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var isDark = saved ? saved === 'dark' : prefersDark;
+          var html = document.documentElement;
+          html.setAttribute('data-theme', isDark ? 'dark' : 'light');
+          if (isDark) html.classList.add('dark');
+        } catch(e) {}
+      })();
+    </script>
+    <style>
+      /* FOUC-prevention: inline token defaults until CSS loads */
+      :root { --bg-page: #000000; --text-primary: #ECEAF1; }
+      [data-theme="light"] { --bg-page: #F6F5F3; --text-primary: #14131A; }
+      html, body { background: var(--bg-page); color: var(--text-primary); }
+    </style>
+    <script type="module" crossorigin src="./assets/index-D6T_xdye.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CZEkuaX7.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
+
+
+
+
