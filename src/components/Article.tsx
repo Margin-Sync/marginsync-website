@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { PageShell, CtaBand } from "./Page";
 import { reveal } from "@/lib/reveal";
-import { site } from "@/lib/site";
+import { Logo } from "./Logo";
 
 /**
  * Shell and prose styling for the written pages - the guides that exist to
@@ -37,11 +37,11 @@ export function Article({
           <h1 className="display text-[2.6rem] leading-[1.04] text-paper sm:text-[3.8rem]">{title}</h1>
           <p className="mt-6 text-[1.12rem] leading-relaxed text-muted sm:text-[1.2rem]">{standfirst}</p>
           <div className="mt-8 flex items-center gap-3 text-[14px] text-muted">
-            <span className="grid h-9 w-9 place-items-center rounded-full bg-btn text-[13px] font-semibold text-btn-text">
-              {site.author.name.split(" ").map((w) => w[0]).join("")}
+            <span className="grid h-9 w-9 place-items-center rounded-full border border-line bg-card text-paper">
+              <Logo size={20} />
             </span>
             <span className="flex flex-wrap items-center gap-x-2">
-              <span className="whitespace-nowrap font-medium text-paper">{site.author.name}</span>
+              <span className="whitespace-nowrap font-medium text-paper">From Margin</span>
               <span className="text-faint">·</span>
               <span className="whitespace-nowrap">Updated {updated}</span>
               <span className="text-faint">·</span>

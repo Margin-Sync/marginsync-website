@@ -7,6 +7,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "", priority: 1 },
     { path: "/download", priority: 0.9 },
     { path: "/features", priority: 0.9 },
+    { path: "/guides", priority: 0.8 },
     { path: "/security", priority: 0.7 },
     { path: "/faq", priority: 0.7 },
     /* The written pages. Someone searching the problem rather than the product

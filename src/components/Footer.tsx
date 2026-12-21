@@ -44,6 +44,7 @@ export function Footer() {
           <FooterCol
             title="Guides"
             items={[
+              { href: "/guides", label: "All guides" },
               {
                 href: "/how-to-sync-apple-notes-to-notion",
                 label: "Sync setup guide",

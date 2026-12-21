@@ -9,7 +9,7 @@ const PUBLISHED = "2026-08-03";
 
 const TITLE = "Every way to get Apple Notes into Notion, compared";
 const DESCRIPTION =
-  "Zapier, Apple Shortcuts, exporting to a folder, the Notion Web Clipper, open-source scripts and copy-paste: what each one actually does with your Apple Notes, and the point at which it stops working.";
+  "Copy and paste, Zapier, Shortcuts, export, the Web Clipper and open-source scripts: what each one does with your Apple Notes, and where it stops working.";
 
 export const metadata: Metadata = {
   ...pageMeta({ title: TITLE, description: DESCRIPTION, path: PATH, shareTitle: TITLE }),

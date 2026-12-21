@@ -8,6 +8,7 @@ import { ThemeToggle } from "./ThemeToggle";
 
 const links = [
   { href: "/features", label: "Features" },
+  { href: "/guides", label: "Guides" },
   { href: "/security", label: "Security" },
   { href: "/roadmap", label: "Roadmap" },
   { href: "/faq", label: "FAQ" },
@@ -66,18 +67,12 @@ export function Nav() {
               key={l.href}
               href={l.href}
               onClick={() => setOpen(false)}
-              className="block border-b border-line py-4 text-[1.15rem] font-medium text-paper"
+              className="block border-b border-line py-4 last:border-b-0 text-[1.15rem] font-medium text-paper"
             >
               {l.label}
             </Link>
           ))}
-          <Link
-            href="/how-to-sync-apple-notes-to-notion"
-            onClick={() => setOpen(false)}
-            className="block py-4 text-[1.15rem] font-medium text-paper"
-          >
-            Setup guide
-          </Link>
+
         </div>
       )}
     </header>
