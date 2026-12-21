@@ -4,7 +4,7 @@
  *
  *   sync     - loose note sheets, one thread, a tidy grid of blocks
  *   api      - a closed door with a keyhole, a plug lying in front of it
- *   compare  - winding paths that dead-end, and one that reaches the sun
+ *   compare  - a ring of keys that don't fit, and the gold one that opens the lock
  *
  * Fixed colours (not theme tokens): it's art, and it should look the same in
  * light and dark mode. Drawn on a 1600x720 canvas and cropped to fit.
@@ -158,47 +158,57 @@ function Api() {
   );
 }
 
-/* ── Compare: many ways out, one that arrives ──────────────────────────── */
-function Compare() {
-  const dead = [
-    { d: "M180 640 C 220 520, 120 470, 200 380", end: [200, 380], a: -40 },
-    { d: "M180 640 C 330 600, 360 520, 470 520", end: [470, 520], a: 90 },
-    { d: "M180 640 C 260 560, 420 420, 560 360", end: [560, 360], a: 60 },
-    { d: "M180 640 C 300 640, 560 660, 720 600", end: [720, 600], a: 110 },
-  ];
+/* ── Compare: a ring of keys that don't fit, one that opens the lock ─────── */
+
+/** A key with its bow at the origin, shaft pointing along +x. */
+function Key({ fill }: { fill: string }) {
   return (
     <g>
-      <circle className="art-drift" cx="1350" cy="170" r="78" fill={SUN} stroke={INK} strokeWidth="4" />
-      {dead.map((p) => (
-        <g key={p.d}>
-          <path d={p.d} fill="none" stroke={INK} strokeWidth="5" strokeLinecap="round" />
-          <path
-            d="M-22 0 H22"
-            transform={`translate(${p.end[0]} ${p.end[1]}) rotate(${p.a})`}
-            stroke={INK}
-            strokeWidth="7"
-            strokeLinecap="round"
-          />
-        </g>
-      ))}
-      {/* the one that makes it */}
-      <path
-        className="art-dash"
-        d="M180 640 C 420 600, 560 260, 820 330 S 1100 520, 1270 230"
-        fill="none"
-        stroke={INK}
-        strokeWidth="6"
-        strokeLinecap="round"
-        strokeDasharray="1 18"
-      />
-      <circle cx="180" cy="640" r="16" fill={CREAM} stroke={INK} strokeWidth="5" />
-      {/* hills */}
-      <path d="M760 720 C 900 600, 1040 600, 1180 720 Z" fill={CREAM} stroke={INK} strokeWidth="4" />
-      <path d="M1080 720 C 1240 560, 1420 560, 1600 700 V720 Z" fill="#a9bedb" stroke={INK} strokeWidth="4" />
+      <path d="M30 -10 H214 a6 6 0 0 1 6 6 V4 H30 Z" fill={fill} stroke={INK} strokeWidth="5" strokeLinejoin="round" />
+      <path d="M170 4 V30 H186 V4 M196 4 V22 H210 V4" fill={fill} stroke={INK} strokeWidth="5" strokeLinejoin="round" />
+      <circle r="42" fill={fill} stroke={INK} strokeWidth="5" />
+      <circle r="14" fill={BG.compare} stroke={INK} strokeWidth="4" />
+    </g>
+  );
+}
+
+function Compare() {
+  return (
+    <g>
+      {/* the ring, with the keys that didn't fit */}
+      <g className="art-float">
+        <circle cx="470" cy="170" r="78" fill="none" stroke={INK} strokeWidth="10" />
+        {[62, 86, 110, 134].map((a, i) => (
+          <g key={a} transform={`translate(470 262) rotate(${a})`}>
+            <g transform="translate(40 0)">
+              <Key fill={i === 1 ? "#a9bedb" : CREAM} />
+            </g>
+          </g>
+        ))}
+      </g>
+
+      {/* the one that works, already in the lock */}
+      <g transform="translate(860 470)">
+        <Key fill={SUN} />
+      </g>
+      <g>
+        {/* open shackle */}
+        <path d="M1110 380 V300 a70 70 0 0 1 140 0 V330" fill="none" stroke={INK} strokeWidth="14" strokeLinecap="round" />
+        <rect x="1060" y="380" width="240" height="200" rx="28" fill={CREAM} stroke={INK} strokeWidth="5" />
+        <circle cx="1180" cy="455" r="16" fill={INK} />
+        <path d="M1172 462 L1164 520 H1196 L1188 462 Z" fill={INK} />
+      </g>
+
+      {/* it clicked */}
+      <g stroke={INK} strokeWidth="5" strokeLinecap="round">
+        <path d="M1290 250 l30 -26" />
+        <path d="M1305 300 h40" />
+        <path d="M1260 215 l12 -38" />
+      </g>
       {[
-        [980, 150],
-        [640, 160],
-        [1500, 360],
+        [760, 160],
+        [1460, 560],
+        [260, 600],
       ].map(([x, y]) => (
         <path key={`${x}`} d={`M${x - 12} ${y}h24M${x} ${y - 12}v24`} stroke={INK} strokeWidth="4" strokeLinecap="round" />
       ))}
