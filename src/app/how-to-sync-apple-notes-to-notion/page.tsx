@@ -84,7 +84,8 @@ export default function HowToPage() {
           <div className="mt-8 space-y-7">
             <Step n={1} heading="Install the app">
               <p>
-                <A href="/download">Download Margin</A> and drag it into your
+                <A href="/download">Download Margin</A>{" "}
+                and drag it into your
                 Applications folder. It&apos;s notarized by Apple, so it opens
                 without a warning, and it updates itself after that.
               </p>
