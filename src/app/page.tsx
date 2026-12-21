@@ -16,7 +16,7 @@ import {
   IconPage,
   IconShield,
 } from "@/components/Icons";
-import { stats, floorLabel } from "@/lib/stats";
+import { getStats, floorLabel, floorNice, type Stats } from "@/lib/stats";
 import { softwareApplicationSchema } from "@/lib/schema";
 import { reveal } from "@/lib/reveal";
 
@@ -25,12 +25,16 @@ import { reveal } from "@/lib/reveal";
  * (Features, Security, Roadmap, FAQ). Every number here is either a property
  * of the shipping app or a real count from the sync backend (lib/stats.ts).
  */
-export default function Home() {
+/** The usage numbers refresh from the sync backend at most once an hour. */
+export const revalidate = 3600;
+
+export default async function Home() {
+  const stats = await getStats();
   return (
     <PageShell>
       <JsonLd schema={softwareApplicationSchema()} />
-      <Hero />
-      <Numbers />
+      <Hero stats={stats} />
+      <Numbers stats={stats} />
       <Tour />
       <Formatting />
       <Workarounds />
@@ -42,7 +46,7 @@ export default function Home() {
 
 /* ── 1. Hero ─────────────────────────────────────────────────────────── */
 
-function Hero() {
+function Hero({ stats }: { stats: Stats }) {
   return (
     <section className="overflow-hidden px-6 pb-10 pt-6">
       <div className="mx-auto max-w-6xl">
@@ -119,11 +123,11 @@ function Hero() {
 
 /* ── 2. Real numbers ─────────────────────────────────────────────────── */
 
-function Numbers() {
+function Numbers({ stats }: { stats: Stats }) {
   const items = [
-    { n: Math.floor(stats.notes / 100) * 100, label: "notes in Notion" },
-    { n: Math.floor(stats.folders / 10) * 10, label: "folders synced" },
-    { n: Math.floor(stats.lastDay / 100) * 100, label: "notes synced in the last 24 hours" },
+    { n: floorNice(stats.notes), label: "notes in Notion" },
+    { n: floorNice(stats.folders), label: "folders synced" },
+    { n: floorNice(stats.lastDay), label: "notes synced in the last 24 hours" },
   ];
   return (
     <section className="px-3 py-10 sm:px-6">
