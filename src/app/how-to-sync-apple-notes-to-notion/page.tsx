@@ -187,9 +187,8 @@ export default function HowToPage() {
           </p>
           <p>
             <strong className="text-paper">Deleting a note.</strong> Nothing
-            happens in Notion by default. Turn deletion on and the page moves to
-            a Deleted folder rather than being destroyed, so a mistake is always
-            recoverable.
+            happens in Notion by default. Turn deletion on and the page is
+            archived in Notion, so you can still restore it.
           </p>
           <p>
             <strong className="text-paper">Reinstalling.</strong> Margin keeps a

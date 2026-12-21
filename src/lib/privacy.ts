@@ -142,7 +142,7 @@ export const syncRules = [
   },
   {
     t: "Deleting is off by default",
-    d: "Removing a note in Apple Notes does not remove it from Notion unless you turn that on. When you do, the page is moved to a Deleted folder rather than destroyed.",
+    d: "Removing a note in Apple Notes does not remove it from Notion unless you turn that on. When you do, the page is archived in Notion, where you can still restore it.",
   },
   {
     t: "A run that looks wrong stops itself",

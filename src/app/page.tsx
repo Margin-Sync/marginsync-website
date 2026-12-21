@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Shot } from "@/components/Shot";
+import { HeroFlow } from "@/components/HeroFlow";
 import { JsonLd } from "@/components/JsonLd";
 import { Ways } from "@/components/Ways";
 import { CountUp } from "@/components/CountUp";
@@ -42,9 +43,12 @@ export default function Home() {
 
 function Hero() {
   return (
-    <section className="overflow-hidden px-6 pb-10 pt-16 sm:pt-24">
+    <section className="overflow-hidden px-6 pb-10 pt-6">
       <div className="mx-auto max-w-6xl">
-        <div className="mx-auto max-w-4xl text-center">
+        <div className="relative pb-28 pt-28">
+        <HeroFlow position="top" />
+        <HeroFlow position="bottom" />
+        <div className="relative mx-auto max-w-4xl text-center">
           <Link
             href="/download"
             className="animate-rise inline-flex items-center gap-2 rounded-full border border-line bg-card py-1 pl-1 pr-3 text-[13px] font-medium text-muted transition hover:text-paper"
@@ -53,10 +57,20 @@ function Hero() {
             Free during the public beta
             <IconArrowRight size={14} />
           </Link>
-          <h1 className="display animate-rise mt-8 text-[3.3rem] leading-[0.98] text-paper sm:text-[5.6rem] lg:text-[6.6rem]">
-            Your Apple Notes.
-            <span className="block bg-[linear-gradient(90deg,var(--color-accent),#2fb3a0)] bg-clip-text text-transparent">
-              Now in Notion.
+          <h1 className="display mt-8 text-[3.3rem] leading-[0.98] text-paper sm:text-[5.6rem] lg:text-[6.6rem]">
+            {["Your", "Apple", "Notes."].map((w, i) => (
+              <span key={w} className="word-rise" style={{ animationDelay: `${i * 110}ms` }}>
+                {w}
+                {i < 2 ? "\u00a0" : ""}
+              </span>
+            ))}
+            <span className="block">
+              {["Now", "in", "Notion."].map((w, i) => (
+                <span key={w} className="word-rise shimmer" style={{ animationDelay: `${330 + i * 110}ms, 0ms` }}>
+                  {w}
+                  {i < 2 ? "\u00a0" : ""}
+                </span>
+              ))}
             </span>
           </h1>
           <p
@@ -91,6 +105,7 @@ function Hero() {
               already synced to Notion
             </span>
           </p>
+        </div>
         </div>
 
         <div className="mx-auto mt-16 max-w-5xl sm:mt-20">
@@ -132,9 +147,6 @@ function Numbers() {
               </div>
             ))}
           </div>
-          <p className="mt-12 text-[12.5px] text-white/40">
-            From Margin&apos;s sync records, {stats.asOf}. Rounded down.
-          </p>
         </div>
       </div>
     </section>
