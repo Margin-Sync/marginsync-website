@@ -2,6 +2,7 @@ import Link from "next/link";
 import { PageShell, CtaBand } from "./Page";
 import { reveal } from "@/lib/reveal";
 import { Logo } from "./Logo";
+import { ArticleArt, type ArtKind } from "./ArticleArt";
 
 /**
  * Shell and prose styling for the written pages - the guides that exist to
@@ -11,20 +12,18 @@ import { Logo } from "./Logo";
  * meant to be read end to end rather than consulted. The closing CTA is part of
  * the shell so no guide can accidentally ship without a way out of it.
  */
-type BannerShot = "hero" | "folders" | "activity" | "schedule" | "notion";
-
 export function Article({
   title,
   standfirst,
-  shot,
+  art,
   readMinutes,
   updated,
   children,
 }: {
   title: string;
   standfirst: string;
-  /** The app screen shown in the cover banner. */
-  shot: BannerShot;
+  /** The cover illustration. */
+  art: ArtKind;
   readMinutes: number;
   /** Shown in the byline, e.g. "December 2026". */
   updated: string;
@@ -52,7 +51,7 @@ export function Article({
       </header>
 
       <div className="px-3 pb-6 sm:px-6">
-        <ArticleBanner shot={shot} />
+        <ArticleBanner art={art} />
       </div>
 
       <article className="px-6 pb-24 pt-12">
@@ -63,41 +62,14 @@ export function Article({
   );
 }
 
-/**
- * The cover image, Substack-style: the brand's dark band with a real app
- * window rising out of the bottom, picked to match the article. Always the
- * dark capture, so it reads the same in light and dark mode.
- */
-function ArticleBanner({ shot }: { shot: BannerShot }) {
+/** The cover: an illustration in its own colour, edge to edge. */
+function ArticleBanner({ art }: { art: ArtKind }) {
   return (
     <div
       {...reveal(0, "zoom")}
-      className="ink-band relative mx-auto aspect-[16/9] max-w-5xl overflow-hidden rounded-[22px] sm:aspect-[2.2/1] sm:rounded-[28px]"
+      className="relative mx-auto aspect-[16/9] max-w-5xl overflow-hidden rounded-[22px] sm:aspect-[2.2/1] sm:rounded-[28px]"
     >
-      <div className="absolute left-1/2 top-[14%] w-[86%] -translate-x-1/2 sm:top-[16%] sm:w-[74%]">
-        <div className="banner-window relative overflow-hidden rounded-[12px] border border-white/10 shadow-[0_40px_90px_-30px_rgba(0,0,0,0.9)] [container-type:inline-size]">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={`/shots/${shot}-dark.png`} alt="" className="block h-auto w-full" />
-          {[
-            { x: 27, c: "#ff5f57" },
-            { x: 50, c: "#febc2e" },
-            { x: 73, c: "#28c840" },
-          ].map((l) => (
-            <span
-              key={l.c}
-              aria-hidden
-              className="absolute rounded-full"
-              style={{
-                left: `${((l.x - 7) / 1360) * 100}cqw`,
-                top: `${(19 / 1360) * 100}cqw`,
-                width: `${(14 / 1360) * 100}cqw`,
-                height: `${(14 / 1360) * 100}cqw`,
-                background: l.c,
-              }}
-            />
-          ))}
-        </div>
-      </div>
+      <ArticleArt kind={art} id={`banner-${art}`} />
     </div>
   );
 }

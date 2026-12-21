@@ -44,7 +44,7 @@ export default function AlternativesPage() {
 
       <Article
         title={TITLE}
-        shot="activity"
+        art="compare"
         readMinutes={3}
         updated="December 2026"
         standfirst="Here are six ways people try to get Apple Notes into Notion, judged on one thing: will it still be working in six months without you thinking about it? Two of them are the right choice for some people, and we'll say which."

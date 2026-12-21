@@ -43,7 +43,7 @@ export default function AppleNotesApiPage() {
 
       <Article
         title={TITLE}
-        shot="notion"
+        art="api"
         readMinutes={3}
         updated="December 2026"
         standfirst="No. Apple doesn't offer a public API for Notes: no web endpoint, no webhooks, nothing a cloud service can use to read your notes. That one fact explains most of the trouble people run into when they try to automate them."

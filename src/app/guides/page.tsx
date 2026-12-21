@@ -5,6 +5,7 @@ import { PageShell, PageHero, CtaBand } from "@/components/Page";
 import { IconArrowRight } from "@/components/Icons";
 import { articles, type ArticleEntry } from "@/lib/articles";
 import { reveal } from "@/lib/reveal";
+import { ArticleArt } from "@/components/ArticleArt";
 
 export const metadata: Metadata = {
   ...pageMeta({
@@ -47,7 +48,7 @@ function ArticleCard({ a, featured = false, index = 0 }: { a: ArticleEntry; feat
         featured ? "lg:grid-cols-[1.25fr_1fr]" : ""
       }`}
     >
-      <Cover shot={a.shot} featured={featured} />
+      <Cover art={a.art} featured={featured} />
       <div className={`flex flex-col p-6 sm:p-8 ${featured ? "lg:justify-center lg:p-10" : ""}`}>
         <span className="pill w-fit bg-tile-green text-accent">{a.kind}</span>
         <h2
@@ -70,15 +71,12 @@ function ArticleCard({ a, featured = false, index = 0 }: { a: ArticleEntry; feat
   );
 }
 
-/** A smaller version of the article's cover banner. */
-function Cover({ shot, featured }: { shot: ArticleEntry["shot"]; featured: boolean }) {
+/** The article's cover art, cropped to the card. */
+function Cover({ art, featured }: { art: ArticleEntry["art"]; featured: boolean }) {
   return (
-    <div className={`ink-band relative overflow-hidden ${featured ? "aspect-[16/9] lg:aspect-auto lg:min-h-[340px]" : "aspect-[16/9]"}`}>
-      <div className="absolute left-1/2 top-[16%] w-[84%] -translate-x-1/2 transition-transform duration-500 group-hover:-translate-y-1">
-        <div className="banner-window overflow-hidden rounded-[10px] border border-white/10 shadow-[0_30px_70px_-25px_rgba(0,0,0,0.9)]">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={`/shots/${shot}-dark.png`} alt="" loading="lazy" className="block h-auto w-full" />
-        </div>
+    <div className={`relative overflow-hidden ${featured ? "aspect-[16/9] lg:aspect-auto lg:min-h-[340px]" : "aspect-[16/9]"}`}>
+      <div className="absolute inset-0 transition-transform duration-700 group-hover:scale-[1.03]">
+        <ArticleArt kind={art} id={`card-${art}`} />
       </div>
     </div>
   );

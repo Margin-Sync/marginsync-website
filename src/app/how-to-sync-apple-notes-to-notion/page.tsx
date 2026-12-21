@@ -43,7 +43,7 @@ export default function HowToPage() {
 
       <Article
         title={TITLE}
-        shot="folders"
+        art="sync"
         readMinutes={3}
         updated="December 2026"
         standfirst="There are a few ways to do this, and the right one depends on a simple question: are you moving your notes once, or do you want Notion to stay up to date?"

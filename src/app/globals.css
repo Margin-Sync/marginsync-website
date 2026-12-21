@@ -679,8 +679,28 @@ html:not(.motion) .fa {
   }
 }
 
-/* Article cover: the app window leans back slightly, like a product shot. */
-.banner-window {
-  transform: perspective(1800px) rotateX(10deg);
-  transform-origin: 50% 0%;
+
+/* Article art: slow, small movements so the covers feel alive. */
+.art-float {
+  animation: art-float 7s ease-in-out infinite;
+}
+@keyframes art-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+.art-drift {
+  animation: art-drift 11s ease-in-out infinite;
+}
+@keyframes art-drift {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(-14px, 8px); }
+}
+.art-dash {
+  animation: art-dash 2.4s linear infinite;
+}
+@keyframes art-dash {
+  to { stroke-dashoffset: -38; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .art-float, .art-drift, .art-dash { animation: none; }
 }
