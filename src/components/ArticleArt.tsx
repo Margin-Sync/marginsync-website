@@ -21,11 +21,26 @@ const BG: Record<ArtKind, string> = {
   compare: "#c4d4ea",
 };
 
-export function ArticleArt({ kind, id, className = "" }: { kind: ArtKind; id: string; className?: string }) {
+export function ArticleArt({
+  kind,
+  id,
+  className = "",
+  width,
+  height,
+}: {
+  kind: ArtKind;
+  id: string;
+  className?: string;
+  /** Set for image renderers that need a fixed size (link-preview cards). */
+  width?: number;
+  height?: number;
+}) {
   const grain = `grain-${id}`;
   return (
     <svg
       viewBox="0 0 1600 720"
+      width={width}
+      height={height}
       preserveAspectRatio="xMidYMid slice"
       className={`block h-full w-full ${className}`}
       aria-hidden
@@ -50,8 +65,10 @@ function Sheet({ x, y, r, header = false }: { x: number; y: number; r: number; h
   return (
     <g transform={`rotate(${r} ${x + 110} ${y + 140})`}>
       <rect x={x} y={y} width="220" height="280" rx="18" fill={CREAM} stroke={INK} strokeWidth="4" />
-      {header && <path d={`M${x + 2} ${y + 54} V${y + 18} a16 16 0 0 1 16 -16 h184 a16 16 0 0 1 16 16 V${y + 54} Z`} fill={SUN} />}
-      {header && <path d={`M${x} ${y + 54} H${x + 220}`} stroke={INK} strokeWidth="4" />}
+      {header ? (
+        <path d={`M${x + 2} ${y + 54} V${y + 18} a16 16 0 0 1 16 -16 h184 a16 16 0 0 1 16 16 V${y + 54} Z`} fill={SUN} />
+      ) : null}
+      {header ? <path d={`M${x} ${y + 54} H${x + 220}`} stroke={INK} strokeWidth="4" /> : null}
       {[96, 136, 176, 216].map((dy, i) => (
         <path key={dy} d={`M${x + 32} ${y + dy} H${x + 32 + [150, 120, 140, 90][i]}`} stroke={INK} strokeWidth="5" strokeLinecap="round" />
       ))}

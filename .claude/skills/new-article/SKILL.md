@@ -99,10 +99,14 @@ Also add it to the footer's Guides column in `src/components/Footer.tsx`.
 
 ## 5. Link-preview card and sitemap
 
-- Create `src/app/<slug>/opengraph-image.tsx` like the existing ones
-  (two short headline lines that fit at the card's font size, a short
-  subtitle that doesn't leave one word alone on its last line, and a
-  matching app screen).
+- The preview card is the article's cover art with a small "Margin · Guides"
+  tag, no title (every app prints the title under the card). Add
+  `[slug, art]` to `CARDS` in `scripts/render-og-art.tsx`, run
+  `npm run og:art` (needs Chrome and macOS `sips`), and commit the
+  `src/app/<slug>/opengraph-image.jpg` it writes. Re-run whenever the art
+  changes. Keep each card under ~300 KB so chat apps show it.
+- Write the card's alt text (the article title) to
+  `src/app/<slug>/opengraph-image.alt.txt`, with no trailing newline.
 - Add the path to `src/app/sitemap.ts`.
 
 ## 6. Check, then stop
