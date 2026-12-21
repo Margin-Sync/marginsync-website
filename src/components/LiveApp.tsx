@@ -13,9 +13,9 @@ import { useEffect, useRef, useState, useSyncExternalStore } from "react";
  *
  * So nobody scrolls past it thinking it's a picture, it plays itself once it's
  * on screen: a cursor moves through the app and really clicks (the demo is
- * same-origin, so the page can reach into it). The moment a visitor moves the
- * mouse inside the window, clicks or presses a key, the tour stops for good
- * and the app is theirs.
+ * same-origin, so the page can reach into it). It keeps playing while people
+ * watch or hover; a click or key hands the app over, and 15 idle seconds later
+ * the tour resumes. While it plays mid-screen, the page around it dims.
  *
  * The app is laid out for a 1360px window, so it renders at that size and is
  * scaled down to fit. Desktop only, in the hero: phones get the screenshot.
@@ -85,7 +85,10 @@ export function LiveApp() {
     show: false,
   });
   const [visible, setVisible] = useState(false);
+  // In the middle of the screen: worth dimming the rest of the page for.
+  const [centred, setCentred] = useState(false);
   const [hintGone, setHintGone] = useState(false);
+  const [taps, setTaps] = useState(0);
 
   // Fit the 1360px app to the available width.
   useEffect(() => {
@@ -100,39 +103,58 @@ export function LiveApp() {
   useEffect(() => {
     const el = frame.current;
     if (!el) return;
-    const io = new IntersectionObserver(([e]) => setVisible(e.isIntersecting), { threshold: 0.35 });
+    const io = new IntersectionObserver(
+      ([e]) => {
+        setVisible(e.intersectionRatio >= 0.35);
+        setCentred(e.intersectionRatio >= 0.7);
+      },
+      { threshold: [0, 0.35, 0.7, 1] },
+    );
     io.observe(el);
     return () => io.disconnect();
   }, []);
 
-  // Hand over when a visitor really reaches into the window: a click, a key,
-  // or a deliberate mouse movement. Not on the window merely scrolling under a
-  // resting pointer, which fires move events with no movement in them.
+  // Hand over on a click or a key in the window. Hovering and watching don't
+  // count: the tour keeps playing until someone actually uses the app.
   useEffect(() => {
     if (mode !== "tour" || !loaded) return;
     const doc = iframe.current?.contentDocument;
     if (!doc) return;
-    let travelled = 0;
-    const takeOver = () => setMode("yours");
-    const onMove = (e: PointerEvent) => {
-      travelled += Math.abs(e.movementX) + Math.abs(e.movementY);
-      if (travelled > 24) takeOver();
+    const takeOver = () => {
+      setMode("yours");
+      setHintGone(false);
     };
-    doc.addEventListener("pointermove", onMove);
     doc.addEventListener("pointerdown", takeOver);
     doc.addEventListener("keydown", takeOver);
     return () => {
-      doc.removeEventListener("pointermove", onMove);
       doc.removeEventListener("pointerdown", takeOver);
       doc.removeEventListener("keydown", takeOver);
     };
   }, [mode, loaded]);
 
-  // The "your turn" note fades a few seconds after the handover.
+  // After a handover: the note fades, and if the visitor leaves the app alone
+  // for a while the tour picks up again.
   useEffect(() => {
     if (mode !== "yours") return;
-    const t = setTimeout(() => setHintGone(true), 3500);
-    return () => clearTimeout(t);
+    const doc = iframe.current?.contentDocument;
+    const fade = setTimeout(() => setHintGone(true), 3500);
+    let idle = setTimeout(() => setMode("tour"), 15000);
+    const busy = () => {
+      clearTimeout(idle);
+      idle = setTimeout(() => setMode("tour"), 15000);
+    };
+    doc?.addEventListener("pointermove", busy);
+    doc?.addEventListener("pointerdown", busy);
+    doc?.addEventListener("keydown", busy);
+    doc?.addEventListener("wheel", busy);
+    return () => {
+      clearTimeout(fade);
+      clearTimeout(idle);
+      doc?.removeEventListener("pointermove", busy);
+      doc?.removeEventListener("pointerdown", busy);
+      doc?.removeEventListener("keydown", busy);
+      doc?.removeEventListener("wheel", busy);
+    };
   }, [mode]);
 
   // Play the tour.
@@ -154,6 +176,7 @@ export function LiveApp() {
           await sleep(750);
           if (cancelled) break;
           setCursor((c) => ({ ...c, tap: true }));
+          setTaps((t) => t + 1);
           await sleep(140);
           if (cancelled) break;
           const clickable = (step.click?.(doc) ?? target) as HTMLElement;
@@ -170,11 +193,40 @@ export function LiveApp() {
   }, [mode, loaded, visible]);
 
   const touring = mode === "tour" && loaded;
+  const spotlight = touring && centred;
 
   return (
+    <div className={`relative ${spotlight ? "z-30" : "z-0"}`}>
+      {/* The prompt, on the window's top edge where nobody can miss it. */}
+      {loaded && !hintGone && (
+        <div className="pointer-events-none absolute left-1/2 top-0 z-40 -translate-x-1/2 -translate-y-1/2">
+          <span className="inline-flex items-center gap-3 whitespace-nowrap rounded-full bg-[#14131a] px-5 py-3 text-[15px] font-semibold text-white shadow-[0_14px_40px_-12px_rgba(0,0,0,0.55)] ring-1 ring-white/10">
+            {mode === "tour" ? (
+              <>
+                <span className="relative flex h-2.5 w-2.5">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#40c558] opacity-70" />
+                  <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#40c558]" />
+                </span>
+                Live demo
+                <span className="h-4 w-px bg-white/20" />
+                <span className="demo-tap inline-flex">
+                  <HandIcon />
+                </span>
+                <span className="font-medium text-white/80">Click anywhere to try it</span>
+              </>
+            ) : (
+              <>
+                <HandIcon />
+                You&apos;re in control. It&apos;s the real app.
+              </>
+            )}
+          </span>
+        </div>
+      )}
     <div
       ref={frame}
-      className="relative overflow-hidden rounded-[14px] border border-line-2 bg-card shadow-[0_1px_2px_rgba(0,0,0,0.04),0_24px_60px_-30px_rgba(0,0,0,0.28)]"
+      className="demo-frame relative overflow-hidden rounded-[14px] border border-line-2 bg-card"
+      data-spotlight={spotlight ? "on" : "off"}
       style={{ height: APP_H * scale }}
     >
       <div
@@ -221,11 +273,7 @@ export function LiveApp() {
               opacity: cursor.show ? 1 : 0,
             }}
           >
-            <span
-              className={`absolute -left-4 -top-4 h-10 w-10 rounded-full bg-[#40c558]/30 transition-transform duration-150 ${
-                cursor.tap ? "scale-100" : "scale-0"
-              }`}
-            />
+            {taps > 0 && <span key={taps} className="demo-tap-ring absolute -left-6 -top-6 h-14 w-14 rounded-full border-[3px] border-[#40c558]" />}
             <svg
               width="30"
               height="30"
@@ -238,27 +286,7 @@ export function LiveApp() {
         )}
       </div>
 
-      {/* What's happening, and how to take over. Drawn at page scale, not app scale. */}
-      {loaded && !hintGone && (
-        <div className="pointer-events-none absolute inset-x-0 bottom-5 z-20 flex justify-center">
-          <span className="inline-flex items-center gap-2.5 rounded-full bg-[#14131a]/90 px-4 py-2 text-[13.5px] font-medium text-white shadow-[0_10px_30px_-10px_rgba(0,0,0,0.5)] backdrop-blur">
-            {mode === "tour" ? (
-              <>
-                <span className="relative flex h-2 w-2">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#40c558] opacity-70" />
-                  <span className="relative inline-flex h-2 w-2 rounded-full bg-[#40c558]" />
-                </span>
-                Playing a demo. Move your mouse here to try it yourself.
-              </>
-            ) : (
-              <>
-                <HandIcon />
-                Your turn. Click anything.
-              </>
-            )}
-          </span>
-        </div>
-      )}
+    </div>
     </div>
   );
 }

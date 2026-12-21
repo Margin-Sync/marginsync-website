@@ -485,6 +485,43 @@ html:not(.motion) .wa {
   .wa-ripple { opacity: 0; }
 }
 
+/* ── Live demo window ──────────────────────────────────────────────────── */
+.demo-frame {
+  box-shadow:
+    0 0 0 200vmax rgba(10, 10, 12, 0),
+    0 0 0 1px rgba(64, 197, 88, 0),
+    0 24px 60px -30px rgba(0, 0, 0, 0.28);
+  transition: box-shadow 0.8s var(--ease-out-brand);
+}
+/* Spotlight: the page around the window dims and the window glows. */
+.demo-frame[data-spotlight="on"] {
+  box-shadow:
+    0 0 0 200vmax rgba(10, 10, 12, 0.5),
+    0 0 0 2px rgba(64, 197, 88, 0.55),
+    0 0 70px 8px rgba(64, 197, 88, 0.28);
+}
+@keyframes demo-tap {
+  0%, 60%, 100% { transform: translateY(0) scale(1); }
+  70% { transform: translateY(2px) scale(0.85); }
+  80% { transform: translateY(0) scale(1); }
+}
+.demo-tap {
+  animation: demo-tap 1.6s ease-in-out infinite;
+}
+@keyframes demo-tap-ring {
+  from { transform: scale(0.3); opacity: 0.9; }
+  to { transform: scale(1.4); opacity: 0; }
+}
+.demo-tap-ring {
+  animation: demo-tap-ring 0.6s ease-out forwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  .demo-tap { animation: none; }
+  .demo-frame[data-spotlight="on"] {
+    box-shadow: 0 0 0 2px rgba(64, 197, 88, 0.55);
+  }
+}
+
 /* Lift on hover for cards that link somewhere. */
 .lift {
   transition:

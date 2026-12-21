@@ -99,7 +99,7 @@ function Hero() {
         </div>
         </div>
 
-        <div id="app" className="mx-auto mt-16 max-w-5xl scroll-mt-24 sm:mt-20">
+        <div id="app" className="relative z-20 mx-auto mt-16 max-w-5xl scroll-mt-24 sm:mt-20">
           {/* Desktop: the real app, clickable. Phones: a screenshot. */}
           <div {...reveal(0, "tilt")} className="hidden lg:block">
             <LiveApp />
