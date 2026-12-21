@@ -678,3 +678,9 @@ html:not(.motion) .fa {
     transition: none;
   }
 }
+
+/* Article cover: the app window leans back slightly, like a product shot. */
+.banner-window {
+  transform: perspective(1800px) rotateX(10deg);
+  transform-origin: 50% 0%;
+}
