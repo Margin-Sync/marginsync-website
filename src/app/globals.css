@@ -701,6 +701,14 @@ html:not(.motion) .fa {
 @keyframes art-dash {
   to { stroke-dashoffset: -38; }
 }
+.art-sway {
+  transform-box: view-box;
+  animation: art-sway 4.5s ease-in-out infinite;
+}
+@keyframes art-sway {
+  0%, 100% { transform: rotate(-4deg); }
+  50% { transform: rotate(4deg); }
+}
 @media (prefers-reduced-motion: reduce) {
-  .art-float, .art-drift, .art-dash { animation: none; }
+  .art-float, .art-drift, .art-dash, .art-sway { animation: none; }
 }

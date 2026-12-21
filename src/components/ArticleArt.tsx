@@ -4,7 +4,7 @@
  *
  *   sync     - loose note sheets, one thread, a tidy grid of blocks
  *   api      - a closed door with a keyhole, a plug lying in front of it
- *   compare  - a ring of keys that don't fit, and the gold one that opens the lock
+ *   compare  - keys hanging from an open lock: the gold one is in it, the rest just hang
  *
  * Fixed colours (not theme tokens): it's art, and it should look the same in
  * light and dark mode. Drawn on a 1600x720 canvas and cropped to fit.
@@ -175,53 +175,55 @@ function Key({ fill, teeth = true }: { fill: string; teeth?: boolean }) {
 }
 
 function Compare() {
-  // The ring. Each key's hole sits on its lower arc, so the ring runs
-  // through every hole, and the keys fan out downwards from there.
-  const cx = 470;
-  const cy = 210;
-  const r = 104;
-  const angles = [44, 76, 108, 140];
+  // Lock in the middle. The gold key is in the keyhole: we see its head, the
+  // shaft is inside. A ring hangs from that head with the keys that didn't
+  // fit dangling from it, the way keys hang from a front door.
+  const head = { x: 800, y: 330 };            // centre of the gold key's head
+  const hole = { x: 800, y: 340 };            // its hole: the ring passes through here
+  const ring = { x: 800, y: 402, r: 62 };     // ring centre and radius (top touches `hole`)
+  const angles = [64, 82, 100, 118];          // where the other keys hang on the ring
   return (
     <g>
-      <g className="art-float">
+      <circle className="art-drift" cx="1270" cy="160" r="54" fill={SUN} stroke={INK} strokeWidth="4" />
+
+      {/* the lock, popped open */}
+      <path d="M738 172 V112 a62 62 0 0 1 124 0 V134" fill="none" stroke={INK} strokeWidth="14" strokeLinecap="round" />
+      <rect x="676" y="170" width="248" height="196" rx="30" fill={CREAM} stroke={INK} strokeWidth="5" />
+      <circle cx="800" cy="248" r="15" fill={INK} />
+
+      {/* the gold key's neck and head, coming out of the keyhole */}
+      <rect x="790" y="250" width="20" height="44" rx="4" fill={SUN} stroke={INK} strokeWidth="5" />
+      <circle cx={head.x} cy={head.y} r="38" fill={SUN} stroke={INK} strokeWidth="5" />
+      <circle cx={hole.x} cy={hole.y} r="11" fill={CREAM} stroke={INK} strokeWidth="4" />
+
+      {/* the ring and the keys that didn't fit, swaying a little */}
+      <g className="art-sway" style={{ transformOrigin: `${hole.x}px ${hole.y}px` }}>
         {angles.map((a, i) => {
           const rad = (a * Math.PI) / 180;
-          const x = cx + r * Math.cos(rad);
-          const y = cy + r * Math.sin(rad);
+          const x = ring.x + ring.r * Math.cos(rad);
+          const y = ring.y + ring.r * Math.sin(rad);
           return (
             <g key={a} transform={`translate(${x} ${y}) rotate(${a})`}>
               <Key fill={i === 2 ? "#a9bedb" : CREAM} />
             </g>
           );
         })}
-        {/* drawn last, so it passes over each key's hole */}
-        <circle cx={cx} cy={cy} r={r} fill="none" stroke={INK} strokeWidth="9" />
-      </g>
-
-      {/* the lock, popped open */}
-      <path d="M1110 380 V300 a70 70 0 0 1 140 0 V330" fill="none" stroke={INK} strokeWidth="14" strokeLinecap="round" />
-      <rect x="1060" y="380" width="240" height="200" rx="28" fill={CREAM} stroke={INK} strokeWidth="5" />
-      <circle cx="1180" cy="455" r="16" fill={INK} />
-      <path d="M1172 462 L1164 520 H1196 L1188 462 Z" fill={INK} />
-      {/* the one that works: in the keyhole, turned */}
-      <g transform="translate(1180 470) rotate(-90)">
-        <g transform="translate(-196 0)">
-          <Key fill={SUN} teeth={false} />
-        </g>
+        <circle cx={ring.x} cy={ring.y} r={ring.r} fill="none" stroke={INK} strokeWidth="8" />
       </g>
 
       {/* it clicked */}
       <g stroke={INK} strokeWidth="5" strokeLinecap="round">
-        <path d="M1290 250 l30 -26" />
-        <path d="M1305 300 h40" />
-        <path d="M1260 215 l12 -38" />
+        <path d="M884 92 l26 -22" />
+        <path d="M896 132 h36" />
+        <path d="M858 66 l10 -32" />
       </g>
       {[
-        [760, 160],
-        [1460, 560],
-        [260, 600],
+        [400, 190],
+        [1180, 560],
+        [330, 560],
+        [1420, 330],
       ].map(([x, y]) => (
-        <path key={`${x}`} d={`M${x - 12} ${y}h24M${x} ${y - 12}v24`} stroke={INK} strokeWidth="4" strokeLinecap="round" />
+        <path key={`${x}-${y}`} d={`M${x - 12} ${y}h24M${x} ${y - 12}v24`} stroke={INK} strokeWidth="4" strokeLinecap="round" />
       ))}
     </g>
   );
