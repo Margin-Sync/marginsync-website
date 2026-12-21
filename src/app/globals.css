@@ -238,11 +238,46 @@ html[data-theme="dark"] .theme-toggle-icon-moon {
 
 /* The ink stage: the same deep band in both themes, like a keynote slide. */
 .ink-band {
-  background:
-    radial-gradient(60rem 30rem at 15% -10%, rgba(64, 197, 88, 0.18), transparent 60%),
-    radial-gradient(50rem 30rem at 100% 120%, rgba(47, 179, 160, 0.14), transparent 60%),
-    #0b0b0d;
+  position: relative;
+  isolation: isolate;
+  background: #0b0b0d;
   border: 1px solid rgba(255, 255, 255, 0.06);
+}
+/* A slowly moving gradient: three soft glows drifting behind the content. */
+.ink-band::before,
+.ink-band::after {
+  content: "";
+  position: absolute;
+  inset: -30%;
+  z-index: -1;
+  pointer-events: none;
+  filter: blur(40px);
+}
+.ink-band::before {
+  background:
+    radial-gradient(38% 45% at 25% 30%, rgba(64, 197, 88, 0.32), transparent 70%),
+    radial-gradient(34% 40% at 80% 75%, rgba(47, 179, 160, 0.26), transparent 70%);
+  animation: ink-drift-a 18s ease-in-out infinite alternate;
+}
+.ink-band::after {
+  background: radial-gradient(30% 36% at 60% 20%, rgba(96, 140, 240, 0.16), transparent 70%);
+  animation: ink-drift-b 23s ease-in-out infinite alternate;
+}
+@keyframes ink-drift-a {
+  0% { transform: translate(0, 0) rotate(0deg); }
+  50% { transform: translate(8%, 6%) rotate(8deg); }
+  100% { transform: translate(-6%, 10%) rotate(-6deg); }
+}
+@keyframes ink-drift-b {
+  0% { transform: translate(0, 0); }
+  50% { transform: translate(-12%, 14%); }
+  100% { transform: translate(10%, -4%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ink-band::before,
+  .ink-band::after {
+    animation: none;
+  }
 }
 
 /* ══════════════════════════════════════════════════════════════════════════
