@@ -160,43 +160,54 @@ function Api() {
 
 /* ── Compare: a ring of keys that don't fit, one that opens the lock ─────── */
 
-/** A key with its bow at the origin, shaft pointing along +x. */
-function Key({ fill }: { fill: string }) {
+/** A key with its bow's hole at the origin, shaft pointing along +x. */
+function Key({ fill, teeth = true }: { fill: string; teeth?: boolean }) {
   return (
     <g>
-      <path d="M30 -10 H214 a6 6 0 0 1 6 6 V4 H30 Z" fill={fill} stroke={INK} strokeWidth="5" strokeLinejoin="round" />
-      <path d="M170 4 V30 H186 V4 M196 4 V22 H210 V4" fill={fill} stroke={INK} strokeWidth="5" strokeLinejoin="round" />
-      <circle r="42" fill={fill} stroke={INK} strokeWidth="5" />
-      <circle r="14" fill={BG.compare} stroke={INK} strokeWidth="4" />
+      <path d="M34 -10 H214 a6 6 0 0 1 6 6 V4 H34 Z" fill={fill} stroke={INK} strokeWidth="5" strokeLinejoin="round" />
+      {teeth && (
+        <path d="M168 4 V30 H184 V4 M194 4 V22 H208 V4" fill={fill} stroke={INK} strokeWidth="5" strokeLinejoin="round" />
+      )}
+      <circle cx="18" r="40" fill={fill} stroke={INK} strokeWidth="5" />
+      <circle cx="0" r="12" fill={BG.compare} stroke={INK} strokeWidth="4" />
     </g>
   );
 }
 
 function Compare() {
+  // The ring. Each key's hole sits on its lower arc, so the ring runs
+  // through every hole, and the keys fan out downwards from there.
+  const cx = 470;
+  const cy = 210;
+  const r = 104;
+  const angles = [44, 76, 108, 140];
   return (
     <g>
-      {/* the ring, with the keys that didn't fit */}
       <g className="art-float">
-        <circle cx="470" cy="170" r="78" fill="none" stroke={INK} strokeWidth="10" />
-        {[62, 86, 110, 134].map((a, i) => (
-          <g key={a} transform={`translate(470 262) rotate(${a})`}>
-            <g transform="translate(40 0)">
-              <Key fill={i === 1 ? "#a9bedb" : CREAM} />
+        {angles.map((a, i) => {
+          const rad = (a * Math.PI) / 180;
+          const x = cx + r * Math.cos(rad);
+          const y = cy + r * Math.sin(rad);
+          return (
+            <g key={a} transform={`translate(${x} ${y}) rotate(${a})`}>
+              <Key fill={i === 2 ? "#a9bedb" : CREAM} />
             </g>
-          </g>
-        ))}
+          );
+        })}
+        {/* drawn last, so it passes over each key's hole */}
+        <circle cx={cx} cy={cy} r={r} fill="none" stroke={INK} strokeWidth="9" />
       </g>
 
-      {/* the one that works, already in the lock */}
-      <g transform="translate(860 470)">
-        <Key fill={SUN} />
-      </g>
-      <g>
-        {/* open shackle */}
-        <path d="M1110 380 V300 a70 70 0 0 1 140 0 V330" fill="none" stroke={INK} strokeWidth="14" strokeLinecap="round" />
-        <rect x="1060" y="380" width="240" height="200" rx="28" fill={CREAM} stroke={INK} strokeWidth="5" />
-        <circle cx="1180" cy="455" r="16" fill={INK} />
-        <path d="M1172 462 L1164 520 H1196 L1188 462 Z" fill={INK} />
+      {/* the lock, popped open */}
+      <path d="M1110 380 V300 a70 70 0 0 1 140 0 V330" fill="none" stroke={INK} strokeWidth="14" strokeLinecap="round" />
+      <rect x="1060" y="380" width="240" height="200" rx="28" fill={CREAM} stroke={INK} strokeWidth="5" />
+      <circle cx="1180" cy="455" r="16" fill={INK} />
+      <path d="M1172 462 L1164 520 H1196 L1188 462 Z" fill={INK} />
+      {/* the one that works: in the keyhole, turned */}
+      <g transform="translate(1180 470) rotate(-90)">
+        <g transform="translate(-196 0)">
+          <Key fill={SUN} teeth={false} />
+        </g>
       </g>
 
       {/* it clicked */}
