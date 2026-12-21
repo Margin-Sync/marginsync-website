@@ -72,7 +72,7 @@ function Glyph({ kind, note = false }: { kind: Kind; note?: boolean }) {
       return note ? (
         <span className="h-3.5 w-3.5 rounded-full border-[1.5px]" style={{ borderColor: ink }} />
       ) : (
-        <span className="grid h-3.5 w-3.5 place-items-center rounded-[3px] bg-faint">
+        <span className="grid h-3.5 w-3.5 place-items-center rounded-[3px] bg-[#2383e2]">
           <svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round">
             <path d="M5 12.5l4.2 4.2L19 7" />
           </svg>
