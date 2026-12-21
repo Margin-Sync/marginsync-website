@@ -35,7 +35,7 @@ const columns = [
     items: [
       {
         t: "PDFs and file attachments",
-        d: "Also audio, sketches and scanned documents. Apple stores these separately from the note, so they need extra work.",
+        d: "Also audio, sketches and scans. Apple keeps these outside the note itself, so they need their own way into Notion.",
       },
     ],
   },
@@ -47,7 +47,7 @@ export default function RoadmapPage() {
     <PageShell>
       <PageHero
         title="Roadmap."
-        body="What's done and what we're working on. We update it when things ship."
+        body="What Margin does today and what we're working on now. We keep this page up to date as things ship."
       />
 
       <section className="px-6 pb-24">
@@ -83,8 +83,8 @@ export default function RoadmapPage() {
 
       <Section className="section-band">
         <Head
-          title="What Margin won't do."
-          body="We decided against these to keep your notes safe."
+          title="Two things Margin won't do."
+          body="Both would put your notes at risk, so we're leaving them out."
         />
         <div className="mt-12 grid gap-4 md:grid-cols-2">
           <div {...reveal(0)} className="card lift p-7 sm:p-8">
@@ -93,9 +93,10 @@ export default function RoadmapPage() {
             </span>
             <p className="mt-5 text-[1.3rem] font-semibold text-paper">One direction only</p>
             <p className="mt-2 text-[14.5px] leading-relaxed text-muted">
-              Margin copies Apple Notes into Notion and never writes back. With
-              two-way sync, a conflict between edits can overwrite a note, and we
-              don&apos;t want that risk.
+              Margin only copies from Apple Notes to Notion. It never writes back.
+              Two-way sync has to guess which edit wins when both sides change,
+              and a wrong guess can wipe out a note. We&apos;d rather not take
+              that chance with yours.
             </p>
           </div>
           <div {...reveal(1)} className="card lift p-7 sm:p-8">
@@ -104,9 +105,9 @@ export default function RoadmapPage() {
             </span>
             <p className="mt-5 text-[1.3rem] font-semibold text-paper">Sync while your Mac is asleep</p>
             <p className="mt-2 text-[14.5px] leading-relaxed text-muted">
-              Your notes are read on your Mac, not on a server, so Margin only syncs
-              while your Mac is awake. When it wakes, it catches up. Notes written on
-              your iPhone sync once they reach your Mac.
+              Margin reads your notes on your Mac, not from a server, so it only
+              syncs while your Mac is on. Open the lid and it catches up. Notes
+              you write on your iPhone sync once iCloud brings them to your Mac.
             </p>
           </div>
         </div>
@@ -120,7 +121,7 @@ export default function RoadmapPage() {
           <div className="flex-1">
             <p className="text-[1.4rem] font-semibold text-paper">Missing something?</p>
             <p className="mt-1.5 text-[15px] text-muted">
-              Tell us what you need. Requests from users decide what we build next.
+              Tell us what you&apos;d like Margin to do next.
             </p>
           </div>
           <a href={`mailto:${site.email}?subject=Margin%20feature%20request`} className="btn-primary px-6 py-3 text-[15px]">

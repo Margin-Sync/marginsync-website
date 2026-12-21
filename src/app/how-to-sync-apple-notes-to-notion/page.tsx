@@ -10,7 +10,7 @@ const PUBLISHED = "2026-08-03";
 
 const TITLE = "How to sync Apple Notes to Notion";
 const DESCRIPTION =
-  "Every way to get Apple Notes into Notion, what each one costs you, and a step-by-step setup for continuous sync that keeps your folders, formatting and images intact.";
+  "The ways to get Apple Notes into Notion, which one fits what you're doing, and how to set up a sync that keeps your folders, formatting and images.";
 
 export const metadata: Metadata = {
   ...pageMeta({ title: TITLE, description: DESCRIPTION, path: PATH, shareTitle: TITLE }),
@@ -43,156 +43,136 @@ export default function HowToPage() {
 
       <Article
         title={TITLE}
-        standfirst="There are four ways to do this and they are not equivalent. Which one is right depends almost entirely on whether you are moving your notes once or keeping them current forever."
+        standfirst="There are a few ways to do this, and the right one depends on a simple question: are you moving your notes once, or do you want Notion to stay up to date?"
       >
-        <Part heading="First, decide which job you actually have" id="which-job">
+        <Part heading="Start with what you're trying to do" id="which-job">
           <p>
-            <strong className="text-paper">Moving a few notes, once.</strong>{" "}
-            Copy and paste. Genuinely. For under about twenty notes it is faster
-            than setting anything up, and Notion handles pasted rich text well.
-            Nothing below will beat it on effort.
+            <strong className="text-paper">Moving a handful of notes.</strong>{" "}
+            Just copy and paste. If it&apos;s twenty notes or fewer, that&apos;s quicker
+            than setting anything up, and Notion keeps most of the formatting.
           </p>
           <p>
-            <strong className="text-paper">Moving everything, once.</strong>{" "}
-            Export your notes and import the files. You will lose your folder
-            structure and your images will detach from the text, but it is free
-            and it is finished in an afternoon.
+            <strong className="text-paper">Moving everything, one time.</strong>{" "}
+            Export your notes and import the files into Notion. It&apos;s free and
+            you&apos;ll be done in an afternoon. You will lose your folders, though,
+            and images end up as separate files.
           </p>
           <p>
-            <strong className="text-paper">
-              Keeping both current, indefinitely.
-            </strong>{" "}
-            This is the hard one, and it is the only case that needs software.
-            Nothing built into macOS can watch your notes for changes, so
-            something has to run on your Mac and do it.{" "}
-            <A href="/apple-notes-api">
-              The reason why comes down to Apple shipping no Notes API
-            </A>
-            , which also explains why Zapier and IFTTT can&apos;t help.
+            <strong className="text-paper">Keeping Notion up to date.</strong>{" "}
+            This is the hard one, and the only case where you need an app.
+            Nothing built into macOS watches your notes for changes, so something
+            has to run on your Mac and do it. Zapier and IFTTT can&apos;t help
+            either,{" "}
+            <A href="/apple-notes-api">because Apple doesn&apos;t offer an API for Notes</A>.
           </p>
           <p>
-            The rest of this page is the third case.{" "}
-            <A href="/alternatives">
-              Each of the other methods is examined in detail here
-            </A>
-            , including where exactly it breaks.
+            The rest of this guide covers that last case. If you want the details
+            on the other options,{" "}
+            <A href="/alternatives">there&apos;s a full comparison here</A>.
           </p>
         </Part>
 
-        <Part heading="Setting up continuous sync" id="setup">
+        <Part heading="Setting up the sync" id="setup">
           <p>
-            This is the setup for Margin, the Mac app this site is about. It
-            takes about five minutes, most of which is macOS asking you for
-            permission. {site.requirements}.
+            These steps are for Margin, the Mac app this site is about. It takes
+            about five minutes, and most of that is macOS asking for permission.
+            You&apos;ll need {site.requirements}.
           </p>
           <div className="mt-8 space-y-7">
             <Step n={1} heading="Install the app">
               <p>
-                <A href="/download">Download the beta</A> and drag Margin to
-                your Applications folder. Every release is notarized by Apple,
-                so it opens without a Gatekeeper warning and updates itself in
-                place from then on.
+                <A href="/download">Download Margin</A> and drag it into your
+                Applications folder. It&apos;s notarized by Apple, so it opens
+                without a warning, and it updates itself after that.
               </p>
             </Step>
 
             <Step n={2} heading="Let it read your notes">
               <p>
-                On first launch macOS asks whether Margin may control Notes.
-                This is the standard Automation prompt, worded by Apple, and it
-                is the only permission the app needs to sync. The connection is
-                read-only: Margin reads, and that is the entire extent of what
-                it can do to your Apple Notes.
+                The first time it opens, macOS asks whether Margin can control
+                Notes. That&apos;s the standard prompt for one app talking to
+                another, and Apple writes the wording. It&apos;s the only
+                permission Margin needs. Margin can read your notes, but it
+                can&apos;t change or delete them.
               </p>
               <p>
-                Margin also offers Full Disk Access, which is optional. It does
-                one thing: it lets the app notice a new or renamed folder
-                straight away rather than at the next scan. Sync works without
-                it.
+                Margin will also offer Full Disk Access. You can skip it. All it
+                does is let Margin spot a new or renamed folder right away instead
+                of on the next check.
               </p>
             </Step>
 
             <Step n={3} heading="Create your Margin account">
               <p>
-                Sign in with Google, or with a link sent to your email address.
-                This is what your licence and settings attach to. Your notes are
-                not part of it. They never reach Margin&apos;s servers, which{" "}
-                <A href="/privacy">the privacy page documents field by field</A>.
+                Sign in with Google or with a link sent to your email. Your
+                account holds your settings, not your notes. Notes never go to
+                our servers, and{" "}
+                <A href="/security">the security page lists exactly what does</A>.
               </p>
             </Step>
 
-            <Step n={4} heading="Connect Notion and hand over one page">
+            <Step n={4} heading="Connect Notion and pick one page">
               <p>
-                Margin opens Notion&apos;s own authorisation screen, so there is
-                no API key to generate or paste. Notion will ask which pages the
-                app may access: pick or create a single empty page. Margin
-                builds your whole folder structure underneath it, and everything
-                else in your workspace stays invisible to the app. It cannot
-                read a page you didn&apos;t give it.
+                Margin opens Notion&apos;s own sign-in screen, so there&apos;s no
+                API key to copy. Notion will ask which pages Margin can use. Pick
+                or create one empty page. Margin puts all your folders and notes
+                under it and can&apos;t see anything else in your workspace.
               </p>
               <p>
-                The resulting connection is stored in your Mac&apos;s Keychain,
-                and you can revoke it from Notion whenever you like.
+                The connection is stored in your Mac&apos;s Keychain, and you can
+                revoke it from Notion whenever you want.
               </p>
             </Step>
 
-            <Step n={5} heading="Choose what gets mirrored">
+            <Step n={5} heading="Pick your folders">
               <p>
-                Open Folders and tick what you want. Accounts stay separate
-                (iCloud, On My Mac, and any Gmail or Exchange accounts), and
-                Margin only ever exports the folders you checked. Everything
-                else is left unread.
+                Open Folders and tick the ones you want in Notion. Each account
+                (iCloud, On My Mac, Google and so on) is listed on its own. Margin
+                only reads the folders you tick.
               </p>
             </Step>
 
-            <Step n={6} heading="Set the cadence and let it run">
+            <Step n={6} heading="Choose how often it syncs">
               <p>
-                Auto-sync starts at {site.syncInterval}, and you can stretch the
-                interval whenever you want the app to be quieter. From here on
-                it lives in your menu bar: the first run creates the pages, and
-                every run after that touches only the notes that actually
-                changed.
+                It syncs {site.syncInterval}. The first sync creates your pages.
+                After that, only notes you&apos;ve changed get updated.
               </p>
             </Step>
           </div>
         </Part>
 
-        <Part heading="What arrives in Notion" id="what-arrives">
+        <Part heading="What shows up in Notion" id="what-arrives">
           <p>
-            Notes are rebuilt as native Notion blocks rather than pasted as one
-            lump of text, which means headings stay headings and checkboxes stay
-            checkboxes: editable and searchable on the other side. Headings,
-            bulleted and numbered lists, checkboxes, tables, code blocks,
-            quotes, dividers, bold, italics, strikethrough, underline, inline
-            code, links and images inside notes all carry across.
+            Your notes come through as normal Notion blocks, not one big pasted
+            chunk. Headings, bulleted and numbered lists, checklists, tables,
+            code blocks, quotes, dividers, bold, italic, strikethrough,
+            underline, inline code, links and images all carry over, and you
+            can keep editing them in Notion.
           </p>
           <p>
-            PDFs and other file attachments do not sync yet.{" "}
-            <A href="/roadmap">
-              The full list of what Margin doesn&apos;t do, with the reason for
-              each
-            </A>
-            , is kept deliberately public.
+            PDFs and other attachments don&apos;t sync yet.{" "}
+            <A href="/roadmap">The roadmap shows what&apos;s coming</A>.
           </p>
         </Part>
 
-        <Part heading="Living with it afterwards" id="afterwards">
+        <Part heading="After it's set up" id="afterwards">
           <p>
-            <strong className="text-paper">Editing in Notion.</strong> Apple
-            Notes wins. Margin only rewrites a page when the note behind it has
-            changed, so your Notion edits survive until you next edit that note.
-            If you would rather nothing was ever rewritten, switch off Sync
-            updates and Margin will create pages without touching them again.
+            <strong className="text-paper">If you edit a page in Notion.</strong>{" "}
+            Apple Notes wins. Margin only updates a page when you change the note
+            it came from, so your Notion edits stay until then. If you&apos;d
+            rather keep them for good, turn off Sync updates and Margin will only
+            create new pages.
           </p>
           <p>
-            <strong className="text-paper">Deleting a note.</strong> Nothing
-            happens in Notion by default. Turn deletion on and the page is
-            archived in Notion, so you can still restore it.
+            <strong className="text-paper">If you delete a note.</strong> By
+            default nothing happens in Notion. If you turn on Remove deleted
+            notes, the page is archived in Notion, so you can still get it back.
           </p>
           <p>
-            <strong className="text-paper">Reinstalling.</strong> Margin keeps a
-            small local table linking each note to the page it created, so
-            setting the app up again mirrors onto the existing pages instead of
-            duplicating your library.
+            <strong className="text-paper">If you reinstall.</strong> Our server
+            keeps a small table linking each note to its Notion page (just IDs,
+            no content). So when you set Margin up again, it finds your existing
+            pages instead of making copies.
           </p>
         </Part>
       </Article>

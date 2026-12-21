@@ -9,7 +9,7 @@ const PUBLISHED = "2026-08-03";
 
 const TITLE = "Is there an Apple Notes API?";
 const DESCRIPTION =
-  "No, Apple publishes no Apple Notes API, which is why Zapier and IFTTT have no Apple Notes trigger. Here is what Apple ships instead, what each route can actually do, and what it means for automating your notes.";
+  "No. Apple doesn't offer an API for Notes, which is why Zapier and IFTTT have no Apple Notes trigger. Here's what does exist, what each option can do, and what that means if you want to automate your notes.";
 
 export const metadata: Metadata = {
   ...pageMeta({ title: TITLE, description: DESCRIPTION, path: PATH, shareTitle: TITLE }),
@@ -43,128 +43,112 @@ export default function AppleNotesApiPage() {
 
       <Article
         title={TITLE}
-        standfirst="Short answer: no. There is no public API for Apple Notes, no REST endpoint, no webhook, and no way for a cloud service to read your notes. That single fact explains almost every frustration people have automating them, so it is worth understanding exactly what Apple does and doesn't ship."
+        standfirst="No. Apple doesn't offer a public API for Notes: no web endpoint, no webhooks, nothing a cloud service can use to read your notes. That one fact explains most of the trouble people run into when they try to automate them."
       >
-        <Part heading="What Apple actually provides" id="what-exists">
+        <Part heading="What Apple does offer" id="what-exists">
           <p>
-            Apple Notes has no developer API in the sense the word is normally
-            used. There is no documented framework in the SDK for reading a
-            user&apos;s notes, no public iCloud endpoint that serves them, and
-            nothing that can notify an external service when a note changes.
-            Notes is one of the few first-party Apple apps with no equivalent of
-            EventKit or Contacts&apos; address book access.
+            There&apos;s no developer API for Notes in the usual sense. Apple&apos;s
+            SDK has nothing for reading someone&apos;s notes, iCloud doesn&apos;t
+            serve them to other apps, and nothing can tell an outside service
+            that a note changed. Calendar and Contacts have proper frameworks.
+            Notes doesn&apos;t.
           </p>
           <p>
-            What exists instead are three routes, all of them local to a Mac,
-            and each with a hard limit that matters.
+            What you do have are three ways in. All of them only work on a Mac,
+            and each comes with a catch.
           </p>
         </Part>
 
-        <Part heading="1. AppleScript and the Automation permission" id="applescript">
+        <Part heading="1. AppleScript" id="applescript">
           <p>
-            The Notes app ships a scripting dictionary. A script running on your
-            Mac can ask Notes for its accounts, its folders, and the body of a
-            note, and macOS gates that behind the Automation permission prompt
-            you have probably seen: <em>&ldquo;X wants access to control
-            Notes.&rdquo;</em>
+            The Notes app can be scripted. A script running on your Mac can ask
+            Notes for its accounts, folders and note contents. macOS asks for
+            your permission first, with the prompt you may have seen:{" "}
+            <em>&ldquo;X wants access to control Notes.&rdquo;</em>
           </p>
           <p>
-            This is the only supported, documented way to read note content, and
-            it is what Margin uses. Its limits are real: it only works on macOS,
-            it only works while the Mac is awake, and it is not fast, so
-            anything reading a large library has to be careful to ask for what
-            changed rather than for everything.
+            This is the only supported way to read what&apos;s inside your notes,
+            and it&apos;s what Margin uses. The catch: it only works on a Mac, only
+            while the Mac is awake, and it&apos;s slow. Anything reading a big
+            library has to ask only for what changed, not everything each time.
           </p>
           <Verdict works="partly">
-            Reads real note content, but only from a program running on a Mac.
-            No server anywhere can use it.
+            Reads your real notes, but only from an app running on a Mac. No
+            server can use it.
           </Verdict>
         </Part>
 
-        <Part heading="2. Shortcuts actions" id="shortcuts">
+        <Part heading="2. Shortcuts" id="shortcuts">
           <p>
-            Shortcuts ships Notes actions on both macOS and iOS, and they are
-            genuinely useful for one-shot jobs: grab a note, append to a note,
-            create one from a share sheet.
+            Shortcuts has Notes actions on Mac, iPhone and iPad. They&apos;re handy
+            for one-off jobs: grab a note, add to a note, or save something from
+            the share sheet.
           </p>
           <p>
-            What Shortcuts cannot do is watch. There is no &ldquo;when a note
-            changes&rdquo; trigger on either platform, so a shortcut runs when
-            something runs it. It also has no concept of the structure inside a
-            note: you get text, not headings and checklists and tables that
-            could be rebuilt as blocks somewhere else. Everything past the plain
-            text is yours to reconstruct.
+            What Shortcuts can&apos;t do is watch. There&apos;s no &ldquo;when a note
+            changes&rdquo; trigger, so a shortcut only runs when you run it. It
+            also hands you plain text, not the headings, checklists and tables
+            inside the note, so you&apos;d have to rebuild those yourself.
           </p>
           <Verdict works="partly">
-            Fine for capture and one-off moves. Cannot notice a change, and
-            flattens formatting on the way out.
+            Good for quick captures and one-time moves. It can&apos;t notice
+            changes, and you lose the formatting.
           </Verdict>
         </Part>
 
-        <Part heading="3. The local database" id="database">
+        <Part heading="3. Reading the database directly" id="database">
           <p>
-            Apple Notes stores its data in a SQLite database inside a protected
-            group container in your Library folder. It is readable in principle,
-            and several open-source tools take this route, but it is not an API:
-            it is an internal file format with no compatibility promise. The
-            note bodies inside it are not plain text but a compressed,
-            undocumented blob, and the schema is free to change in any macOS
-            release without warning or migration path.
+            Notes keeps everything in a database file in a protected part of
+            your Library folder. Some open-source tools read it directly, but
+            it&apos;s not an API. It&apos;s Apple&apos;s internal format, the note
+            contents are stored in a compressed format Apple doesn&apos;t
+            document, and any macOS update can change it without warning.
           </p>
           <p>
-            macOS also puts it behind Full Disk Access, which is a far broader
-            permission than reading notes: granting it hands an app your entire
-            disk. That is a lot of trust to ask for a feature that a documented
-            API would cover.
+            Getting to it also needs Full Disk Access, which gives an app your
+            whole disk, not just your notes. That&apos;s a lot to hand over for
+            something a real API would do.
           </p>
           <Verdict works="partly">
-            Powerful and completely unsupported. Can break on any macOS update,
-            and requires the broadest permission macOS has.
+            Powerful but unsupported. It can break with any macOS update, and it
+            needs the broadest permission macOS has.
           </Verdict>
         </Part>
 
-        <Part heading="Why Zapier, Make and IFTTT have no Apple Notes trigger" id="why-not-zapier">
+        <Part heading="Why Zapier, Make and IFTTT can't do it" id="why-not-zapier">
           <p>
-            This is the question behind the question, and the answer follows
-            directly from the above. Cloud automation platforms connect services
-            to each other over the internet. To build an Apple Notes trigger,
-            Zapier would need somewhere to send an authenticated request and
-            something to tell it a note had changed. Neither exists. There is no
-            Notes web API to call, and iCloud exposes nothing for third parties
-            to subscribe to.
+            These services connect apps over the internet. For an Apple Notes
+            trigger, Zapier would need somewhere to ask for your notes and
+            something to tell it when one changed. Neither exists: there&apos;s no
+            Notes web API, and iCloud doesn&apos;t let other services listen for
+            changes.
           </p>
           <p>
-            So the absence isn&apos;t an oversight or a gap in their roadmap.
-            None of them can build this integration, and no amount of waiting
-            will change that while Apple ships no API. Any tool claiming to sync
-            Apple Notes from the cloud is either syncing something else, or
-            asking you to run something on a Mac and not saying so.
+            So it&apos;s not that they haven&apos;t gotten around to it. They
+            can&apos;t build it while Apple offers no API. If a tool says it syncs
+            Apple Notes from the cloud, it&apos;s either syncing something else or
+            quietly running something on a Mac.
           </p>
         </Part>
 
-        <Part heading="What this means in practice" id="what-it-means">
+        <Part heading="What this means for you" id="what-it-means">
           <p>
-            Every working approach to getting Apple Notes out has the same shape:
-            something has to run on a Mac, with your permission, reading notes
-            locally. That is the whole design space. The only real questions are
-            whether it runs continuously or only when you launch it, whether it
-            understands the structure inside a note or just the text, and where
-            your notes go afterwards.
+            Every approach that works looks the same: something runs on your Mac,
+            with your permission, and reads your notes there. The differences are
+            whether it runs on its own or only when you start it, whether it
+            keeps your formatting, and where your notes end up.
           </p>
           <p>
-            Margin is one answer to that: a small Mac app that uses the
-            Automation permission above, rebuilds each note as native Notion
-            blocks, and keeps the mirror current in the background.{" "}
-            <A href="/alternatives">
-              The other approaches, and where each one stops working
-            </A>
-            , are worth reading first, along with{" "}
-            <A href="/roadmap">what Margin doesn&apos;t do yet</A>.
+            Margin is a Mac app built that way. It uses the AppleScript route
+            above, turns each note into Notion blocks, and keeps Notion up to
+            date in the background. You can{" "}
+            <A href="/alternatives">compare it with the other options</A> and{" "}
+            <A href="/roadmap">see what it doesn&apos;t do yet</A>.
           </p>
           <p>
-            If you already know you want the sync, the{" "}
-            <A href="/how-to-sync-apple-notes-to-notion">step-by-step guide</A>{" "}
-            takes about five minutes.
+            Ready to set it up? The{" "}
+            <A href="/how-to-sync-apple-notes-to-notion">setup guide</A> takes
+            about five minutes.
           </p>
         </Part>
       </Article>

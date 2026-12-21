@@ -44,147 +44,134 @@ export default function AlternativesPage() {
 
       <Article
         title={TITLE}
-        standfirst="Six approaches, assessed on one question: does it still work in six months, without you thinking about it? Two of them are genuinely the right choice for some people, and this page says which."
+        standfirst="Here are six ways people try to get Apple Notes into Notion, judged on one thing: will it still be working in six months without you thinking about it? Two of them are the right choice for some people, and we'll say which."
       >
         <Part heading="Copy and paste" id="copy-paste">
           <p>
-            Underrated. Notion accepts rich text from Apple Notes reasonably
-            well, so headings and lists usually survive the journey, and there
-            is nothing to install, authorise or trust.
+            Don&apos;t underestimate it. Notion handles text pasted from Apple
+            Notes pretty well, so headings and lists usually come through, and
+            there&apos;s nothing to install or sign in to.
           </p>
           <p>
-            It fails on scale and on time. Twenty notes is an afternoon; four
-            hundred is not a plan. And the copy is frozen at the moment you made
-            it, so the first time you edit the original, the Notion version is
-            quietly wrong, and stays wrong, invisibly, forever.
+            The problems are volume and time. Twenty notes takes an afternoon.
+            Four hundred isn&apos;t realistic. And the copy never changes, so as
+            soon as you edit the original, the Notion version is out of date and
+            nothing tells you.
           </p>
           <Verdict works="yes">
-            The correct answer for a one-time move of a handful of notes. Stop
-            reading if that is your situation.
+            The right choice if you&apos;re moving a handful of notes once. If
+            that&apos;s you, you can stop reading here.
           </Verdict>
         </Part>
 
         <Part heading="Zapier, Make and IFTTT" id="zapier">
           <p>
-            The first thing most people try, and the one that produces the most
-            confusion, because the platforms give no reason for the absence.
-            None of them list Apple Notes as a trigger.
+            Most people try these first, and they&apos;re the most confusing,
+            because none of them explain why Apple Notes is missing. It&apos;s
+            just not on the list of triggers.
           </p>
           <p>
-            They are not being lazy or deprioritising it. A cloud automation
-            platform needs an API to call and an event to subscribe to, and
-            Apple publishes neither for Notes. There is no endpoint that serves
-            your notes and nothing that announces a note has changed.{" "}
-            <A href="/apple-notes-api">
-              The technical detail is worth reading once
-            </A>
-            , because it also rules out every future tool of this shape.
+            That&apos;s not them being lazy. A service like Zapier needs an API it
+            can call and a way to hear about changes, and Apple offers neither
+            for Notes.{" "}
+            <A href="/apple-notes-api">Here&apos;s the longer explanation</A>. It
+            also rules out any future tool that works the same way.
           </p>
           <Verdict works="no">
-            Not a gap in their catalogue. Structurally impossible while Apple
-            ships no Notes API, so waiting for it is waiting for nothing.
+            Not something they&apos;ll add later. It can&apos;t be built while
+            Apple has no Notes API.
           </Verdict>
         </Part>
 
         <Part heading="Apple Shortcuts" id="shortcuts">
           <p>
-            Shortcuts can reach your notes, and for capture (firing a note into
-            Notion the moment you write it) it is a reasonable tool that costs
-            nothing.
+            Shortcuts can get at your notes, and it&apos;s free. For capture, like
+            sending a note to Notion right after you write it, it works fine.
           </p>
           <p>
-            For sync it comes apart on two points. It cannot watch: there is no
-            &ldquo;when a note changes&rdquo; trigger, so a shortcut runs when
-            you run it, and a mirror that only updates when you remember to
-            update it is not a mirror. And it hands you the text without the
-            structure, so headings, checklists and tables arrive as flat lines,
-            and images are yours to move by hand.
+            For keeping things in sync, it falls short in two ways. It can&apos;t
+            watch for changes, so it only runs when you run it. And it gives you
+            plain text, so headings, checklists and tables come out flat, and
+            images have to be moved by hand.
           </p>
           <Verdict works="partly">
-            Good for capture, wrong for sync. Nothing you build on it will
-            notice a note you edited yesterday.
+            Good for capture, not for sync. It won&apos;t notice a note you
+            edited yesterday.
           </Verdict>
         </Part>
 
-        <Part heading="Export to a folder, then import" id="export">
+        <Part heading="Export, then import" id="export">
           <p>
-            Apple Notes exports to PDF, and various tools will produce HTML.
-            Notion imports HTML and Markdown. So this works, in the narrow sense
-            that files come out and pages go in, and for a full archive in one
-            sitting it is a legitimate route.
+            Apple Notes can export to PDF, and other tools can produce HTML.
+            Notion imports HTML and Markdown. So you can get files out and pages
+            in, and for archiving everything at once that&apos;s a fair option.
           </p>
           <p>
-            The cost is structural: folder hierarchies flatten, formatting
-            degrades on the way through the file format, and images detach from
-            the notes that contained them. And like copy and paste it is a
-            snapshot, dead on arrival, out of date the moment you edit anything.
+            What you lose: your folders get flattened, some formatting gets lost
+            along the way, and images end up as separate files. Like copy and
+            paste, it&apos;s a one-time snapshot that&apos;s out of date the moment
+            you edit anything.
           </p>
           <Verdict works="partly">
-            Acceptable for a one-time archive if you can live without your
-            folder structure. Never a sync.
+            Fine for a one-time archive if you don&apos;t need your folders. It
+            won&apos;t keep anything in sync.
           </Verdict>
         </Part>
 
         <Part heading="The Notion Web Clipper" id="web-clipper">
           <p>
-            It comes up in every thread on this subject, so it is worth being
-            clear: the Web Clipper saves web pages. Apple Notes is not a web
-            page, and there is no URL to point it at.
+            It comes up in every forum thread, so to be clear: the Web Clipper
+            saves web pages. Apple Notes isn&apos;t a web page, so there&apos;s
+            nothing for it to clip.
           </p>
-          <Verdict works="no">Wrong tool for this job entirely.</Verdict>
+          <Verdict works="no">Not the right tool for this.</Verdict>
         </Part>
 
         <Part heading="Open-source scripts" id="scripts">
           <p>
-            Several exist, and if you are comfortable in a terminal they can do
-            real work. The best known is{" "}
+            There are a few, and if you&apos;re comfortable with the terminal they
+            can do the job. One well-known example is{" "}
             <A href="https://github.com/jheddings/notes2notion" external>
               notes2notion
             </A>
-            , which imports Apple Notes into Notion via Python. They are free,
-            inspectable, and you keep full control of what runs.
+            . They&apos;re free, you can read the code, and you control exactly
+            what runs.
           </p>
           <p>
-            The trade-offs are the usual ones. You supply your own Notion
-            integration token, you run it yourself whenever you want it to
-            happen, and you own it when a macOS update changes something
-            underneath. Most take the local-database route, which means Full
-            Disk Access and no compatibility promise from Apple.
+            The usual trade-offs apply. You set up your own Notion integration
+            token, you run the script yourself each time, and when a macOS update
+            breaks something, fixing it is on you. Scripts that read Notes&apos;
+            database file directly also need Full Disk Access.
           </p>
           <Verdict works="partly">
             A real option for developers who want a one-time import and
-            don&apos;t mind maintaining it. Still not continuous.
+            don&apos;t mind maintaining it. It won&apos;t keep running on its own.
           </Verdict>
         </Part>
 
         <Part heading="Margin" id="margin">
           <p>
-            Which leaves the case none of the above covers: keeping the two in
-            step, indefinitely, without thinking about it. Margin is a Mac app
-            that watches the folders you choose, works out what actually
-            changed, rebuilds each note as native Notion blocks, carries the
-            images across, and runs on a schedule from the menu bar.
+            That leaves the one thing none of the above do: keeping Notion up to
+            date without you thinking about it. Margin is a Mac app that watches
+            the folders you pick, figures out what changed, turns each note into
+            Notion blocks with its images, and runs on a schedule in the
+            background.
           </p>
           <p>
-            It is one way, Apple Notes to Notion, and read-only at the source:
-            nothing it does can alter a note you wrote. Your notes go from your
-            Mac to your Notion without passing through anyone&apos;s server in
-            between.
+            It only goes one way, Apple Notes to Notion, and it can&apos;t change
+            your notes. Your notes go straight from your Mac to your Notion, not
+            through our servers.
           </p>
           <p>
-            It is not the answer to every version of this question. If you are
-            moving twenty notes once, the first method on this page is better
-            and free.{" "}
-            <A href="/roadmap">
-              What Margin doesn&apos;t do yet is listed in public
-            </A>
-            , and the{" "}
+            It isn&apos;t for everyone. If you&apos;re moving twenty notes once,
+            copy and paste is better, and free. You can{" "}
+            <A href="/roadmap">see what Margin doesn&apos;t do yet</A>, and the{" "}
             <A href="/how-to-sync-apple-notes-to-notion">setup guide</A> shows
-            exactly what installing it involves before you download anything.
+            every step before you download anything.
           </p>
           <Verdict works="yes">
-            Continuous, structure-preserving, and unattended. Free for the whole
-            beta.
+            Keeps Notion up to date on its own, with your formatting. Free during
+            the beta.
           </Verdict>
         </Part>
       </Article>
