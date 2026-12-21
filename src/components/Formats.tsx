@@ -209,7 +209,7 @@ export function Formats({ showNotYet = true }: { showNotYet?: boolean }) {
         <p className="shrink-0 text-[14px] font-semibold text-paper">Not yet</p>
         <ul className="flex flex-wrap gap-2">
           {notYet.map((n) => (
-            <li key={n.t} className="pill border border-line bg-card py-1.5 text-muted">
+            <li key={n.t} className="pill max-w-full flex-wrap whitespace-normal border border-line bg-card py-1.5 text-muted">
               <span className="text-paper">{n.t}</span>
               <span className="text-faint">· {n.s}</span>
             </li>

@@ -79,6 +79,10 @@ html[data-theme="dark"] {
 html {
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
+  /* Nothing may widen the page sideways. Phone browsers zoom a page out of
+     its initial scale when something pokes past the edge; clip (unlike
+     hidden) also stops iOS Safari from widening the layout viewport. */
+  overflow-x: clip;
 }
 
 body {
@@ -87,7 +91,7 @@ body {
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 /* Theme-paired screenshots: light is shown by default, dark swaps in. */

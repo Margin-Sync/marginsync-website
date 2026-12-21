@@ -15,9 +15,9 @@
  */
 export const stats = {
   asOf: "December 2026",
-  notes: 8361,
+  notes: 8363,
   folders: 249,
-  lastDay: 845,
+  lastDay: 847,
 } as const;
 
 /** 8361 -> "8,300+", 249 -> "240+", 845 -> "800+". */
