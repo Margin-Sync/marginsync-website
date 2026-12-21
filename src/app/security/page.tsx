@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/meta";
 import { PageShell, PageHero, Section, Head, CtaBand, TextLink } from "@/components/Page";
 import { IconCheck, IconEyeOff, IconLock, IconMac, IconServer, IconShield, IconX } from "@/components/Icons";
 import { neverStored, outboundHosts, permissions, remoteTables } from "@/lib/privacy";
 import { reveal } from "@/lib/reveal";
 
 export const metadata: Metadata = {
-  title: "Privacy and security",
-  description:
-    "Margin reads your notes on your Mac and writes them to your Notion. Every server it can contact, everything it stores, and every permission it asks for.",
+  ...pageMeta({ title: "Privacy and security", description: "Margin reads your notes on your Mac and writes them to your Notion. Every server it can contact, everything it stores, and every permission it asks for.", path: "/security" }),
 };
 
 /**

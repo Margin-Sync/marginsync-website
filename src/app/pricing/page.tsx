@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/meta";
 import { PageShell, PageHero, DownloadButton } from "@/components/Page";
 import { IconCheck } from "@/components/Icons";
 import { site } from "@/lib/site";
@@ -15,9 +16,7 @@ import { site } from "@/lib/site";
  * and drop the robots block below.
  */
 export const metadata: Metadata = {
-  title: "Pricing",
-  description:
-    "Margin is free while it is in beta. No subscription, no card, no trial clock.",
+  ...pageMeta({ title: "Pricing", description: "Margin is free while it is in beta. No subscription, no card, no trial clock.", path: "/pricing" }),
   robots: { index: false, follow: false },
 };
 

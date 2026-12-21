@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/meta";
 import { Article, Part, Step, A } from "@/components/Article";
 import { JsonLd } from "@/components/JsonLd";
 import { articleSchema, breadcrumbSchema } from "@/lib/schema";
@@ -12,10 +13,7 @@ const DESCRIPTION =
   "Every way to get Apple Notes into Notion, what each one costs you, and a step-by-step setup for continuous sync that keeps your folders, formatting and images intact.";
 
 export const metadata: Metadata = {
-  title: TITLE,
-  description: DESCRIPTION,
-  alternates: { canonical: PATH },
-  openGraph: { title: TITLE, description: DESCRIPTION, url: PATH },
+  ...pageMeta({ title: TITLE, description: DESCRIPTION, path: PATH, shareTitle: TITLE }),
 };
 
 /**

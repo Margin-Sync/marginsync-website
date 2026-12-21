@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/meta";
 import { LegalPage, Section } from "@/components/Legal";
 import { DataFlow } from "@/components/DataFlow";
 import { SyncDirection } from "@/components/SyncDirection";
@@ -6,9 +7,7 @@ import { outboundHosts, permissions } from "@/lib/privacy";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Privacy",
-  description:
-    "Exactly what Margin reads, sends and stores, documented field by field, including every server the app can contact.",
+  ...pageMeta({ title: "Privacy", description: "What Margin reads, sends and stores, field by field, and every server the app connects to.", path: "/privacy" }),
 };
 
 /**

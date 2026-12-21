@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/meta";
 import { PageShell, PageHero, CtaBand } from "@/components/Page";
 import { Faq } from "@/components/Faq";
 import { JsonLd } from "@/components/JsonLd";
@@ -7,8 +8,7 @@ import { site } from "@/lib/site";
 import { reveal } from "@/lib/reveal";
 
 export const metadata: Metadata = {
-  title: "FAQ",
-  description: "Answers to the questions people ask before installing Margin: privacy, editing in Notion, deletes, images, pricing and requirements.",
+  ...pageMeta({ title: "FAQ", description: "Answers to the questions people ask before installing Margin: privacy, editing in Notion, deletes, images, pricing and requirements.", path: "/faq" }),
 };
 
 /** The FAQ schema lives here because this is where the answers are visible. */

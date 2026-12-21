@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/meta";
 import { PageShell, Section, Head, TextLink, AppleIcon } from "@/components/Page";
 import { DownloadButton } from "@/components/DownloadButton";
 import { Logo } from "@/components/Logo";
@@ -8,8 +9,7 @@ import { getLatestRelease, formatSize, formatDate } from "@/lib/releases";
 import { reveal } from "@/lib/reveal";
 
 export const metadata: Metadata = {
-  title: "Download",
-  description: `Download the free beta of Margin for macOS. ${site.requirements}.`,
+  ...pageMeta({ title: "Download", description: `Download the free beta of Margin for macOS. ${site.requirements}.`, path: "/download" }),
 };
 
 export default async function DownloadPage() {

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/meta";
 import { PageShell, PageHero, Section, Head, DownloadButton, CtaBand, TextLink } from "@/components/Page";
 import { Shot } from "@/components/Shot";
 import { Formats } from "@/components/Formats";
@@ -6,9 +7,7 @@ import { IconCheck } from "@/components/Icons";
 import { reveal } from "@/lib/reveal";
 
 export const metadata: Metadata = {
-  title: "Features",
-  description:
-    "Choose folders, set a schedule, and Margin keeps Notion in step with Apple Notes: real Notion blocks, images included, with a record of every change.",
+  ...pageMeta({ title: "Features", description: "Pick folders, set a schedule, and see every change. Notes arrive in Notion as normal blocks, images included.", path: "/features" }),
 };
 
 /**

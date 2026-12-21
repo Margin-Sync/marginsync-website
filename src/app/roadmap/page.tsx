@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/meta";
 import { PageShell, PageHero, Section, Head, CtaBand } from "@/components/Page";
 import { IconCheck, IconMac, IconArrowRight, IconSync, IconShield } from "@/components/Icons";
 import { site } from "@/lib/site";
 import { reveal } from "@/lib/reveal";
 
 export const metadata: Metadata = {
-  title: "Roadmap",
-  description:
-    "What Margin does today, what's being built, what's next, and the two things it won't do on purpose.",
+  ...pageMeta({ title: "Roadmap", description: "What Margin does today, what's being built, what's next, and the two things it won't do on purpose.", path: "/roadmap" }),
 };
 
 /**

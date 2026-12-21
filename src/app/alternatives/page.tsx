@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/meta";
 import { Article, Part, A, Verdict } from "@/components/Article";
 import { JsonLd } from "@/components/JsonLd";
 import { articleSchema, breadcrumbSchema } from "@/lib/schema";
@@ -11,10 +12,7 @@ const DESCRIPTION =
   "Zapier, Apple Shortcuts, exporting to a folder, the Notion Web Clipper, open-source scripts and copy-paste: what each one actually does with your Apple Notes, and the point at which it stops working.";
 
 export const metadata: Metadata = {
-  title: TITLE,
-  description: DESCRIPTION,
-  alternates: { canonical: PATH },
-  openGraph: { title: TITLE, description: DESCRIPTION, url: PATH },
+  ...pageMeta({ title: TITLE, description: DESCRIPTION, path: PATH, shareTitle: TITLE }),
 };
 
 /**

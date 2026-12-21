@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/meta";
 import { Article, Part, A, Verdict } from "@/components/Article";
 import { JsonLd } from "@/components/JsonLd";
 import { articleSchema, breadcrumbSchema } from "@/lib/schema";
@@ -11,10 +12,7 @@ const DESCRIPTION =
   "No, Apple publishes no Apple Notes API, which is why Zapier and IFTTT have no Apple Notes trigger. Here is what Apple ships instead, what each route can actually do, and what it means for automating your notes.";
 
 export const metadata: Metadata = {
-  title: TITLE,
-  description: DESCRIPTION,
-  alternates: { canonical: PATH },
-  openGraph: { title: TITLE, description: DESCRIPTION, url: PATH },
+  ...pageMeta({ title: TITLE, description: DESCRIPTION, path: PATH, shareTitle: TITLE }),
 };
 
 /**

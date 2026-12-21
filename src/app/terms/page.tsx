@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/meta";
 import { LegalPage, Section } from "@/components/Legal";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Terms",
-  description: "The terms covering your use of Margin.",
+  ...pageMeta({ title: "Terms", description: "The terms for using Margin.", path: "/terms" }),
 };
 
 export default function TermsPage() {
