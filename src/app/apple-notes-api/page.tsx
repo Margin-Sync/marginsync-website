@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { pageMeta } from "@/lib/meta";
 import { Article, Part, A, Verdict } from "@/components/Article";
 import { JsonLd } from "@/components/JsonLd";
+import { articles } from "@/lib/articles";
 import { articleSchema, breadcrumbSchema } from "@/lib/schema";
 
 const PATH = "/apple-notes-api";
@@ -9,7 +10,7 @@ const PUBLISHED = "2026-08-03";
 
 const TITLE = "Is there an Apple Notes API?";
 const DESCRIPTION =
-  "No. Apple doesn't offer an API for Notes, which is why Zapier and IFTTT have no Apple Notes trigger. Here's what does exist, what each option can do, and what that means if you want to automate your notes.";
+  "No. Apple has no API for Notes, which is why Zapier and IFTTT have no Apple Notes trigger. Here's what does exist, and what each option can do.";
 
 export const metadata: Metadata = {
   ...pageMeta({ title: TITLE, description: DESCRIPTION, path: PATH, shareTitle: TITLE }),
@@ -32,6 +33,7 @@ export default function AppleNotesApiPage() {
           description: DESCRIPTION,
           path: PATH,
           published: PUBLISHED,
+          modified: articles.find((a) => a.href === PATH)!.updated,
         })}
       />
       <JsonLd

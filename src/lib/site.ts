@@ -24,7 +24,7 @@ export const site = {
    * a claim a technical reader can disprove is worse than no claim at all.
    */
   description:
-    "Margin is a Mac app that copies the Apple Notes folders you pick into Notion and keeps them up to date. It does what Zapier and Shortcuts can't, because Apple has no Notes API.",
+    "A Mac app that copies the Apple Notes folders you pick into Notion and keeps them up to date. It does what Zapier and Shortcuts can't.",
 
   /** The repo holding the notarized DMG and the electron-updater feed. */
   releasesRepo: "martinoyovo/margin-releases",

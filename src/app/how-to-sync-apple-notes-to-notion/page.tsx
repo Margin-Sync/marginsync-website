@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { pageMeta } from "@/lib/meta";
 import { Article, Part, Step, A } from "@/components/Article";
 import { JsonLd } from "@/components/JsonLd";
+import { articles } from "@/lib/articles";
 import { articleSchema, breadcrumbSchema } from "@/lib/schema";
 import { site } from "@/lib/site";
 
@@ -32,6 +33,7 @@ export default function HowToPage() {
           description: DESCRIPTION,
           path: PATH,
           published: PUBLISHED,
+          modified: articles.find((a) => a.href === PATH)!.updated,
         })}
       />
       <JsonLd

@@ -6,7 +6,7 @@ import { site } from "@/lib/site";
 import { reveal } from "@/lib/reveal";
 
 export const metadata: Metadata = {
-  ...pageMeta({ title: "Roadmap", description: "What Margin does today, what's being built, what's next, and the two things it won't do on purpose.", path: "/roadmap" }),
+  ...pageMeta({ title: "Roadmap", shareTitle: "Roadmap | Margin", description: "What Margin does today, what's being built, what's next, and the two things it won't do on purpose.", path: "/roadmap" }),
 };
 
 /**

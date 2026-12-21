@@ -6,10 +6,13 @@ import { IconArrowRight } from "@/components/Icons";
 import { articles, type ArticleEntry } from "@/lib/articles";
 import { reveal } from "@/lib/reveal";
 import { ArticleArt } from "@/components/ArticleArt";
+import { JsonLd } from "@/components/JsonLd";
+import { guidesSchema } from "@/lib/schema";
 
 export const metadata: Metadata = {
   ...pageMeta({
-    title: "Guides",
+    title: "Apple Notes to Notion guides",
+    shareTitle: "Guides | Margin",
     description:
       "Guides to getting Apple Notes into Notion: how to set up a sync, why Zapier can't do it, and every method compared.",
     path: "/guides",
@@ -20,6 +23,7 @@ export default function GuidesPage() {
   const [featured, ...rest] = articles;
   return (
     <PageShell>
+      <JsonLd schema={guidesSchema(articles)} />
       <PageHero
         title="Guides."
         body="How to get your Apple Notes into Notion, and why it's harder than it should be."

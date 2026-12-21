@@ -8,7 +8,7 @@ import { site } from "@/lib/site";
 import { reveal } from "@/lib/reveal";
 
 export const metadata: Metadata = {
-  ...pageMeta({ title: "FAQ", description: "Answers to the questions people ask before installing Margin: privacy, editing in Notion, deletes, images, pricing and requirements.", path: "/faq" }),
+  ...pageMeta({ title: "Apple Notes to Notion sync FAQ", shareTitle: "FAQ | Margin", description: "Answers to the questions people ask before installing Margin: privacy, editing in Notion, deletes, images, pricing and requirements.", path: "/faq" }),
 };
 
 /** The FAQ schema lives here because this is where the answers are visible. */

@@ -4,7 +4,7 @@ import { LegalPage, Section } from "@/components/Legal";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  ...pageMeta({ title: "Terms", description: "The terms for using Margin.", path: "/terms" }),
+  ...pageMeta({ title: "Terms", description: "The terms for using Margin, the Mac app that syncs Apple Notes to Notion.", path: "/terms" }),
 };
 
 export default function TermsPage() {

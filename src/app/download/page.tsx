@@ -9,7 +9,7 @@ import { getLatestRelease, formatSize, formatDate } from "@/lib/releases";
 import { reveal } from "@/lib/reveal";
 
 export const metadata: Metadata = {
-  ...pageMeta({ title: "Download", description: `Download the free beta of Margin for macOS. ${site.requirements}.`, path: "/download" }),
+  ...pageMeta({ title: "Download for Mac", shareTitle: "Download Margin for Mac", description: `Download the free beta of Margin, the Mac app that syncs Apple Notes to Notion. ${site.requirements}.`, path: "/download" }),
 };
 
 export default async function DownloadPage() {

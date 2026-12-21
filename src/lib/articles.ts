@@ -12,6 +12,9 @@ export type ArticleEntry = {
   kind: "Guide" | "Explainer" | "Comparison";
   art: ArtKind;
   readMinutes: number;
+  /** When the article last changed for real (YYYY-MM-DD). Feeds the sitemap
+      and the article schema; bump it only when the content changes. */
+  updated: string;
 };
 
 export const articles: ArticleEntry[] = [
@@ -23,6 +26,7 @@ export const articles: ArticleEntry[] = [
     kind: "Guide",
     art: "sync",
     readMinutes: 3,
+    updated: "2026-12-20",
   },
   {
     href: "/apple-notes-api",
@@ -31,6 +35,7 @@ export const articles: ArticleEntry[] = [
     kind: "Explainer",
     art: "api",
     readMinutes: 3,
+    updated: "2026-12-20",
   },
   {
     href: "/alternatives",
@@ -39,5 +44,6 @@ export const articles: ArticleEntry[] = [
     kind: "Comparison",
     art: "compare",
     readMinutes: 3,
+    updated: "2026-12-20",
   },
 ];

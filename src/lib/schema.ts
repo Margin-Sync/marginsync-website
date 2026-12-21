@@ -69,16 +69,47 @@ export function faqPageSchema(): Json {
   };
 }
 
+/** Margin as the publisher: the name and logo Google shows beside results. */
+const ORG = {
+  "@type": "Organization",
+  "@id": `${site.url}/#org`,
+  name: site.name,
+  url: site.url,
+  logo: `${site.url}/logo.png`,
+};
+
 /**
- * A named article, for the guide pages. Kept minimal on purpose: headline,
- * description, and the person responsible. No fake datePublished - if a date
- * is wrong it is worse than absent, so callers pass the real one.
+ * Who publishes the site and what it's called. Goes on the homepage, where
+ * Google looks for it; every other page points back to it by @id.
+ */
+export function siteSchema(): Json {
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      { ...ORG, email: site.email },
+      {
+        "@type": "WebSite",
+        "@id": `${site.url}/#website`,
+        name: site.name,
+        alternateName: site.domain,
+        url: site.url,
+        publisher: { "@id": ORG["@id"] },
+      },
+    ],
+  };
+}
+
+/**
+ * A named article, for the guide pages. No fake dates - if a date is wrong it
+ * is worse than absent, so callers pass the real ones. The byline says
+ * "From Margin", so the author here is Margin too.
  */
 export function articleSchema(opts: {
   headline: string;
   description: string;
   path: string;
   published: string;
+  modified: string;
 }): Json {
   return {
     "@context": "https://schema.org",
@@ -86,11 +117,33 @@ export function articleSchema(opts: {
     headline: opts.headline,
     description: opts.description,
     url: `${site.url}${opts.path}`,
+    mainEntityOfPage: `${site.url}${opts.path}`,
+    image: `${site.url}${opts.path}/opengraph-image.jpg`,
     datePublished: opts.published,
-    dateModified: opts.published,
-    author: { "@type": "Person", name: site.author.name },
-    publisher: { "@type": "Person", name: site.author.name },
-    isPartOf: { "@type": "WebSite", name: site.name, url: site.url },
+    dateModified: opts.modified,
+    author: ORG,
+    publisher: ORG,
+    isPartOf: { "@id": `${site.url}/#website` },
+  };
+}
+
+/** The Guides page: the articles it lists, in order. */
+export function guidesSchema(items: { title: string; href: string }[]): Json {
+  return {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: "Guides",
+    url: `${site.url}/guides`,
+    isPartOf: { "@id": `${site.url}/#website` },
+    mainEntity: {
+      "@type": "ItemList",
+      itemListElement: items.map((a, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        url: `${site.url}${a.href}`,
+        name: a.title,
+      })),
+    },
   };
 }
 

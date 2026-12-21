@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { Shot } from "@/components/Shot";
 import { HeroFlow } from "@/components/HeroFlow";
@@ -17,7 +18,7 @@ import {
   IconShield,
 } from "@/components/Icons";
 import { getStats, floorLabel, floorNice, type Stats } from "@/lib/stats";
-import { softwareApplicationSchema } from "@/lib/schema";
+import { siteSchema, softwareApplicationSchema } from "@/lib/schema";
 import { reveal } from "@/lib/reveal";
 
 /**
@@ -28,10 +29,13 @@ import { reveal } from "@/lib/reveal";
 /** The usage numbers refresh from the sync backend at most once an hour. */
 export const revalidate = 3600;
 
+export const metadata: Metadata = { alternates: { canonical: "/" } };
+
 export default async function Home() {
   const stats = await getStats();
   return (
     <PageShell>
+      <JsonLd schema={siteSchema()} />
       <JsonLd schema={softwareApplicationSchema()} />
       <Hero stats={stats} />
       <Numbers stats={stats} />

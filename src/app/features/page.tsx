@@ -7,7 +7,7 @@ import { IconCheck } from "@/components/Icons";
 import { reveal } from "@/lib/reveal";
 
 export const metadata: Metadata = {
-  ...pageMeta({ title: "Features", description: "Pick folders, set a schedule, and see every change. Notes arrive in Notion as normal blocks, images included.", path: "/features" }),
+  ...pageMeta({ title: "Features: Apple Notes to Notion sync", shareTitle: "Features | Margin", description: "Pick folders, set a schedule, and see every change. Notes arrive in Notion as normal blocks, images included.", path: "/features" }),
 };
 
 /**
