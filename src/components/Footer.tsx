@@ -11,9 +11,6 @@ export function Footer() {
           <p className="mt-4 text-sm leading-relaxed text-muted">
             Apple Notes, synced to Notion. Quietly, from your menu bar.
           </p>
-          <p className="mt-4 text-[12.5px] text-faint">
-            Made for macOS. Notarized by Apple.
-          </p>
           <div className="mt-5 flex flex-wrap gap-x-4 gap-y-2">
             {site.author.socials.map((s) => (
               <a

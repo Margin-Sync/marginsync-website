@@ -47,7 +47,7 @@ export function softwareApplicationSchema(): Json {
     author: {
       "@type": "Person",
       name: site.author.name,
-      url: site.author.socials.find((s) => s.label === "GitHub")?.href,
+      url: site.author.socials.find((s) => s.label === "LinkedIn")?.href,
     },
     publisher: { "@type": "Person", name: site.author.name },
   };

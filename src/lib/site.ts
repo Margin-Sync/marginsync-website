@@ -70,11 +70,8 @@ export const site = {
     socials: [
       { label: "X", href: "https://x.com/martinoyovo" },
       { label: "LinkedIn", href: "https://linkedin.com/in/martino-yovo" },
-      { label: "Instagram", href: "https://instagram.com/martinoyovo" },
-      // TikTok profiles only resolve with the @ prefix; without it the path
-      // 404s rather than redirecting.
-      { label: "TikTok", href: "https://tiktok.com/@martinoyovo1" },
-      { label: "GitHub", href: "https://github.com/martinoyovo" },
+      { label: "Threads", href: "https://www.threads.com/@martino.yovo" },
+      { label: "Instagram", href: "https://www.instagram.com/martino.yovo" },
     ] as { label: string; href: string }[],
   },
 
