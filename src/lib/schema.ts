@@ -28,7 +28,7 @@ export function softwareApplicationSchema(): Json {
     name: site.name,
     applicationCategory: "UtilitiesApplication",
     applicationSubCategory: "Productivity",
-    operatingSystem: "macOS 11.0 or later",
+    operatingSystem: "macOS 13.0 or later",
     processorRequirements: "Apple silicon",
     url: site.url,
     downloadUrl: `${site.url}/download`,

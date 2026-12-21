@@ -304,8 +304,8 @@ html.motion [data-reveal].is-in {
 }
 .flow-gate {
   background: linear-gradient(transparent, var(--color-green), transparent);
-  box-shadow: 0 0 18px 4px rgba(64, 197, 88, 0.25);
-  opacity: 0.55;
+  box-shadow: 0 0 14px 2px rgba(64, 197, 88, 0.15);
+  opacity: 0.4;
   animation: flow-breathe 4s ease-in-out infinite;
 }
 @keyframes flow-breathe {
@@ -325,20 +325,23 @@ html.motion [data-reveal].is-in {
 .flow-face {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
   white-space: nowrap;
-  border-radius: 12px;
-  padding: 7px 12px;
-  font-size: 13px;
+  border-radius: 10px;
+  padding: 5px 10px;
+  font-size: 12px;
   font-weight: 500;
   animation: var(--dur) linear infinite;
   animation-delay: var(--delay);
 }
+/* Backdrop, not foreground: faint, flat, barely tinted. */
+.flow-chip {
+  opacity: 0.55;
+}
 .flow-note {
-  background: #fff6d8;
-  border: 1px solid rgba(232, 163, 23, 0.35);
-  color: #6b4d00;
-  box-shadow: 0 8px 22px -14px rgba(160, 110, 0, 0.5);
+  background: color-mix(in srgb, var(--color-card) 80%, #f6c343 8%);
+  border: 1px solid var(--color-line);
+  color: var(--color-faint);
   animation-name: flow-out;
 }
 .flow-page {
@@ -346,30 +349,19 @@ html.motion [data-reveal].is-in {
   left: 0;
   top: 0;
   background: var(--color-card);
-  border: 1px solid var(--color-line-2);
-  color: var(--color-paper);
-  box-shadow: 0 8px 22px -14px rgba(0, 0, 0, 0.4);
+  border: 1px solid var(--color-line);
+  color: var(--color-faint);
   opacity: 0;
   animation-name: flow-in;
 }
 .flow-tag {
   margin-left: 2px;
-  border-radius: 6px;
-  background: var(--color-tile-blue);
-  padding: 1px 6px;
+  border-radius: 5px;
+  background: var(--color-surface);
+  padding: 0 5px;
   font-family: var(--font-mono);
-  font-size: 10.5px;
-  color: var(--color-blue);
-}
-html.dark .flow-note,
-html[data-theme="dark"] .flow-note {
-  background: rgba(246, 195, 67, 0.12);
-  border-color: rgba(246, 195, 67, 0.3);
-  color: #f6d27a;
-}
-html.dark .flow-tag,
-html[data-theme="dark"] .flow-tag {
-  color: #8fb0ff;
+  font-size: 10px;
+  color: var(--color-faint);
 }
 @keyframes flow-out {
   0%, 48% { opacity: 1; }

@@ -153,7 +153,6 @@ const formats: { name: string; demo: React.ReactNode }[] = [
 
 const notYet = [
   { t: "PDFs and other attachments", s: "Being built" },
-  { t: "Intel Macs", s: "On the list" },
   { t: "Syncing while your Mac sleeps", s: "Not possible" },
   { t: "Notion back to Apple Notes", s: "Not planned" },
 ];

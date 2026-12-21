@@ -40,17 +40,7 @@ const columns = [
       },
     ],
   },
-  {
-    name: "Up next",
-    tone: "bg-tile-violet text-violet dark:text-[#b4a0ff]",
-    dot: "bg-violet",
-    items: [
-      {
-        t: "Intel Macs",
-        d: "Margin only runs on Apple silicon today. Email us if you'd like to test an Intel build.",
-      },
-    ],
-  },
+
 ];
 
 export default function RoadmapPage() {
@@ -58,11 +48,11 @@ export default function RoadmapPage() {
     <PageShell>
       <PageHero
         title="Roadmap."
-        body="What's done, what we're working on, and what's next. We update it when things ship."
+        body="What's done and what we're working on. We update it when things ship."
       />
 
       <section className="px-6 pb-24">
-        <div className="mx-auto grid max-w-6xl gap-4 lg:grid-cols-3">
+        <div className="mx-auto grid max-w-6xl gap-4 lg:grid-cols-2">
           {columns.map((c, i) => (
             <div key={c.name} {...reveal(i)} className="card flex flex-col p-6 sm:p-7">
               <div className="flex items-center justify-between">

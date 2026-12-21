@@ -57,20 +57,10 @@ function Hero() {
             Free during the public beta
             <IconArrowRight size={14} />
           </Link>
-          <h1 className="display mt-8 text-[3.3rem] leading-[0.98] text-paper sm:text-[5.6rem] lg:text-[6.6rem]">
-            {["Your", "Apple", "Notes."].map((w, i) => (
-              <span key={w} className="word-rise" style={{ animationDelay: `${i * 110}ms` }}>
-                {w}
-                {i < 2 ? "\u00a0" : ""}
-              </span>
-            ))}
-            <span className="block">
-              {["Now", "in", "Notion."].map((w, i) => (
-                <span key={w} className="word-rise shimmer" style={{ animationDelay: `${330 + i * 110}ms, 0ms` }}>
-                  {w}
-                  {i < 2 ? "\u00a0" : ""}
-                </span>
-              ))}
+          <h1 className="display animate-rise mt-8 text-[3.3rem] leading-[0.98] text-paper sm:text-[5.6rem] lg:text-[6.6rem]">
+            Your Apple Notes.
+            <span className="block bg-[linear-gradient(90deg,var(--color-accent),#2fb3a0)] bg-clip-text text-transparent">
+              Now in Notion.
             </span>
           </h1>
           <p
@@ -261,7 +251,7 @@ function Explore() {
       icon: <IconClock size={19} />,
       tone: "bg-tile-violet text-violet dark:text-[#b4a0ff]",
       t: "Roadmap",
-      d: "What's done, what we're working on, and what's next.",
+      d: "What's done and what we're working on.",
     },
   ];
   return (

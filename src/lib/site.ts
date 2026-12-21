@@ -47,10 +47,10 @@ export const site = {
   /**
    * Only an arm64 DMG is published today (release.sh builds for the host arch),
    * so the site advertises Apple silicon only. The macOS floor follows Electron 28
-   * plus the PyInstaller JIT entitlement, which wants macOS 11+.
+   * plus the PyInstaller JIT entitlement; the app sets minimumSystemVersion 13.0.
    * If an Intel build starts shipping, the download page picks it up automatically.
    */
-  requirements: "macOS 11 or later, Apple silicon",
+  requirements: "macOS 13 or later, Apple silicon",
 
   email: "hello@marginsync.app",
 
