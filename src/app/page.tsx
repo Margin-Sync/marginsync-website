@@ -79,7 +79,7 @@ function Hero() {
               <AppleIcon />
               Download for Mac
             </Link>
-            <a href="#tour" className="btn-secondary px-7 py-4 text-[16px]">
+            <a href="#app" className="btn-secondary px-7 py-4 text-[16px]">
               See the app
             </a>
           </div>
@@ -99,8 +99,12 @@ function Hero() {
         </div>
         </div>
 
-        <div className="mx-auto mt-16 max-w-5xl sm:mt-20">
-          <div {...reveal(0, "tilt")}>
+        <div id="app" className="mx-auto mt-16 max-w-5xl scroll-mt-24 sm:mt-20">
+          {/* Desktop: the real app, clickable. Phones: a screenshot. */}
+          <div {...reveal(0, "tilt")} className="hidden lg:block">
+            <LiveApp />
+          </div>
+          <div className="lg:hidden">
             <Shot
               name="hero"
               alt="Margin's Home screen: 331 notes synced from 10 folders, recent changes and sync health"
@@ -199,24 +203,10 @@ function Tour() {
   ];
 
   return (
-    <Section id="tour" className="section-band">
-      {/* Desktop: the real app, clickable. */}
-      <div className="hidden lg:block">
-        <Head
-          center
-          title="Try the app."
-          body="This is the real Margin interface with sample data. Open a folder, tick a checkbox, or search with ⌘K."
-        />
-        <div {...reveal(0, "zoom")} className="mt-12">
-          <LiveApp />
-        </div>
-      </div>
-      {/* Phones and tablets: the app isn't laid out for small screens, so screenshots. */}
-      <div className="lg:hidden">
-        <Head center title="See the app." body="Screenshots from the current version." />
-        <div className="mt-12">
-          <ProductTour items={items} />
-        </div>
+    <Section id="tour" className="section-band lg:hidden">
+      <Head center title="See the app." body="Screenshots from the current version." />
+      <div className="mt-12">
+        <ProductTour items={items} />
       </div>
     </Section>
   );

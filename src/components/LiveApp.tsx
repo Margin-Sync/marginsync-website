@@ -12,10 +12,11 @@ import { useEffect, useRef, useState, useSyncExternalStore } from "react";
  * network requests at all. See public/demo/README.md for how to rebuild it.
  *
  * The app is laid out for a 1360px window, so it renders at that size and is
- * scaled down to fit. Desktop only: on phones the page shows screenshots.
+ * scaled down to fit. Desktop only, in the hero: phones get the screenshot.
  */
 const APP_W = 1360;
-const APP_H = 820;
+/** Same window height as the hero screenshot, so the placeholder fits exactly. */
+const APP_H = 790;
 
 function siteTheme(): "light" | "dark" {
   return document.documentElement.dataset.theme === "dark" ? "dark" : "light";
@@ -27,6 +28,14 @@ function onThemeChange(cb: () => void) {
   return () => mo.disconnect();
 }
 
+const WIDE = "(min-width: 1024px)";
+function onWidthChange(cb: () => void) {
+  const mq = window.matchMedia(WIDE);
+  mq.addEventListener("change", cb);
+  return () => mq.removeEventListener("change", cb);
+}
+const isWide = () => window.matchMedia(WIDE).matches;
+
 export function LiveApp() {
   const frame = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(0.7);
@@ -34,6 +43,8 @@ export function LiveApp() {
   const theme = useSyncExternalStore(onThemeChange, siteTheme, () => null);
   const [loadedTheme, setLoadedTheme] = useState<string | null>(null);
   const loaded = loadedTheme === theme;
+  // Only load the app where it's shown (desktop); phones never download it.
+  const wide = useSyncExternalStore(onWidthChange, isWide, () => false);
 
   // Fit the 1360px app to the available width.
   useEffect(() => {
@@ -56,14 +67,18 @@ export function LiveApp() {
         className="absolute left-0 top-0 origin-top-left"
         style={{ width: APP_W, height: APP_H, transform: `scale(${scale})` }}
       >
-        {theme && (
+        {/* The screenshot holds the space until the live app has loaded. */}
+        {theme && !loaded && (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={`/shots/hero-${theme}.png`} alt="" className="absolute inset-0 h-full w-full" />
+        )}
+        {theme && wide && (
           <iframe
             key={theme}
             title="Margin, interactive demo with sample data"
             src={`/demo/index.html?view=home&theme=${theme}`}
-            loading="lazy"
             onLoad={() => setLoadedTheme(theme)}
-            className={`h-full w-full border-0 transition-opacity duration-500 ${loaded ? "opacity-100" : "opacity-0"}`}
+            className={`relative h-full w-full border-0 transition-opacity duration-500 ${loaded ? "opacity-100" : "opacity-0"}`}
           />
         )}
         {/* The window's lights, in the app's own top row (as on the screenshots). */}
