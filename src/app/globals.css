@@ -522,6 +522,129 @@ html:not(.motion) .wa {
   }
 }
 
+/* ── Format tiles: each format being "written", on a 5s loop ─────────── */
+.fa {
+  animation-duration: 5s;
+  animation-iteration-count: infinite;
+  animation-timing-function: var(--ease-out-brand);
+  animation-delay: var(--fd, 0s);
+  animation-fill-mode: both;
+  animation-play-state: paused;
+}
+.is-in .fa,
+html:not(.motion) .fa {
+  animation-play-state: running;
+}
+/* Each keyframe set ends with the finished format held, then a quick reset. */
+.fa-grow { animation-name: fa-grow; }
+@keyframes fa-grow {
+  0% { transform: scale(0.55); opacity: 0.4; }
+  18%, 90% { transform: none; opacity: 1; }
+  100% { transform: scale(0.55); opacity: 0.4; }
+}
+.fa-fade { animation-name: fa-fade; }
+@keyframes fa-fade {
+  0%, 8% { opacity: 0; transform: translateY(4px); }
+  22%, 90% { opacity: 1; transform: none; }
+  100% { opacity: 0; }
+}
+.fa-write { transform-origin: left center; animation-name: fa-write; }
+.fa-write.origin-center { transform-origin: center; }
+@keyframes fa-write {
+  0%, 4% { transform: scaleX(0); }
+  22%, 90% { transform: scaleX(1); }
+  100% { transform: scaleX(0); }
+}
+.fa-pop { animation-name: fa-pop; }
+@keyframes fa-pop {
+  0%, 4% { transform: scale(0); opacity: 0; }
+  14%, 90% { transform: none; opacity: 1; }
+  100% { transform: scale(0); opacity: 0; }
+}
+.fa-check { animation-name: fa-check; }
+@keyframes fa-check {
+  0%, 12% { transform: scale(0); opacity: 0; }
+  20% { transform: scale(1.2); opacity: 1; }
+  26%, 88% { transform: none; opacity: 1; }
+  96%, 100% { transform: scale(0); opacity: 0; }
+}
+.fa-done { animation-name: fa-done; }
+@keyframes fa-done {
+  0%, 14% { opacity: 1; }
+  26%, 88% { opacity: 0.45; }
+  100% { opacity: 1; }
+}
+.fa-cell { animation-name: fa-cell; opacity: 0; }
+@keyframes fa-cell {
+  0% { opacity: 0; }
+  6% { opacity: 1; }
+  20%, 100% { opacity: 0; }
+}
+.fa-type { animation-name: fa-type; animation-timing-function: steps(18, end); }
+@keyframes fa-type {
+  0% { max-width: 0; }
+  30%, 90% { max-width: 12em; }
+  100% { max-width: 0; }
+}
+.fa-caret { animation: fa-caret 1s steps(1) infinite; animation-play-state: paused; }
+.is-in .fa-caret, html:not(.motion) .fa-caret { animation-play-state: running; }
+@keyframes fa-caret {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+.fa-grow-y { animation-name: fa-grow-y; }
+@keyframes fa-grow-y {
+  0%, 4% { transform: scaleY(0); }
+  20%, 90% { transform: none; }
+  100% { transform: scaleY(0); }
+}
+.fa-bold { animation-name: fa-bold; }
+@keyframes fa-bold {
+  0%, 12% { font-weight: 400; }
+  28%, 86% { font-weight: 800; }
+  100% { font-weight: 400; }
+}
+.fa-italic { display: inline-block; animation-name: fa-italic; }
+@keyframes fa-italic {
+  0%, 12% { transform: none; }
+  28%, 86% { transform: skewX(-13deg); }
+  100% { transform: none; }
+}
+.fa-chip { animation-name: fa-pop; }
+.fa-code { animation-name: fa-code; }
+@keyframes fa-code {
+  0%, 4% { color: var(--color-paper); }
+  16%, 90% { color: var(--color-danger); }
+  100% { color: var(--color-paper); }
+}
+.fa-link { animation-name: fa-link; }
+@keyframes fa-link {
+  0%, 8% { color: var(--color-muted); }
+  24%, 90% { color: #2383e2; }
+  100% { color: var(--color-muted); }
+}
+.fa-zoom { animation-name: fa-zoom; animation-timing-function: ease-in-out; }
+@keyframes fa-zoom {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.12); }
+}
+.fa-sun { animation-name: fa-sun; animation-timing-function: ease-in-out; }
+@keyframes fa-sun {
+  0%, 100% { transform: translateY(8px); }
+  50% { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fa,
+  .fa-caret {
+    animation: none;
+  }
+  .fa-cell { opacity: 0; }
+  .fa-bold { font-weight: 800; }
+  .fa-italic { transform: skewX(-13deg); }
+  .fa-code { color: var(--color-danger); }
+  .fa-link { color: #2383e2; }
+}
+
 /* Lift on hover for cards that link somewhere. */
 .lift {
   transition:
