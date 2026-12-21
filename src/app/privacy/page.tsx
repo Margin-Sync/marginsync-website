@@ -123,9 +123,10 @@ export default function PrivacyPage() {
           effect immediately.
         </p>
         <p>
-          When it is on, a failed sync sends the type of error, how long the run
-          took, how many notes were involved, the app and macOS versions, and a
-          random install identifier. That identifier is not your account: it
+          When it is on, each sync reports whether it worked, the type of error if
+          it failed, how long it took, how many notes were involved, the app and
+          macOS versions, the kind of Mac (its model, chip and memory, never its
+          serial number or name), and a random install identifier. That identifier is not your account: it
           exists so one person failing forty times can be told apart from forty
           people failing once.
         </p>
