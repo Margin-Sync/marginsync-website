@@ -83,24 +83,24 @@ function Sync() {
       cells.push({ c, r, fill: (r * 3 + c) % 4 === 0 ? INK : r === 1 && c === 2 ? SUN : CREAM });
   return (
     <g>
-      <circle className="art-drift" cx="1330" cy="150" r="74" fill={SUN} stroke={INK} strokeWidth="4" />
+      <circle className="art-drift" cx="1280" cy="160" r="70" fill={SUN} stroke={INK} strokeWidth="4" />
       <g className="art-float">
-        <Sheet x={190} y={250} r={-14} />
-        <Sheet x={300} y={210} r={-3} />
-        <Sheet x={410} y={240} r={9} header />
+        <Sheet x={240} y={250} r={-14} />
+        <Sheet x={350} y={210} r={-3} />
+        <Sheet x={460} y={240} r={9} header />
       </g>
       <path
-        d="M650 420 C 760 300, 860 560, 980 420 S 1110 300, 1150 400"
+        d="M690 420 C 790 300, 870 560, 970 420 S 1070 300, 1090 400"
         fill="none"
         stroke={INK}
         strokeWidth="5"
         strokeLinecap="round"
       />
-      <circle cx="650" cy="420" r="9" fill={INK} />
+      <circle cx="690" cy="420" r="9" fill={INK} />
       {cells.map(({ c, r, fill }) => (
         <rect
           key={`${c}-${r}`}
-          x={1180 + c * 92}
+          x={1110 + c * 92}
           y={330 + r * 92}
           width="76"
           height="76"
@@ -111,9 +111,9 @@ function Sync() {
         />
       ))}
       {[
-        [860, 250],
-        [1060, 560],
-        [140, 140],
+        [880, 250],
+        [1040, 580],
+        [190, 150],
       ].map(([x, y]) => (
         <path key={`${x}`} d={`M${x - 14} ${y}h28M${x} ${y - 14}v28`} stroke={INK} strokeWidth="4" strokeLinecap="round" />
       ))}

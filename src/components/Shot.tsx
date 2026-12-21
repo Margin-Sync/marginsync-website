@@ -64,7 +64,7 @@ export function Shot({
   return (
     <div className={`relative ${className}`}>
       {glow && <Glow />}
-      <div className="relative overflow-hidden rounded-[14px] border border-line-2 bg-card [container-type:inline-size] shadow-[0_1px_2px_rgba(0,0,0,0.04),0_24px_60px_-30px_rgba(0,0,0,0.28)]">
+      <div className="shot-frame relative overflow-hidden rounded-[9px] border bg-card sm:rounded-[14px] [container-type:inline-size] shadow-[0_1px_2px_rgba(0,0,0,0.04),0_24px_60px_-30px_rgba(0,0,0,0.28)]">
         <TrafficLights />
         {sources.dark && sources.light ? (
           <>

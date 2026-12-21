@@ -129,7 +129,7 @@ export function CtaBand({
 }) {
   return (
     <section className="px-3 pb-10 pt-6 sm:px-6">
-      <div {...reveal(0, "zoom")} className="ink-band relative mx-auto max-w-[84rem] overflow-hidden rounded-[32px] px-6 py-24 text-center sm:py-32">
+      <div {...reveal(0, "zoom")} className="ink-band relative mx-auto max-w-[84rem] overflow-hidden rounded-[20px] px-6 sm:rounded-[32px] py-24 text-center sm:py-32">
         <div className="mx-auto grid h-20 w-20 place-items-center rounded-[24px] bg-white text-ink shadow-[0_0_0_8px_rgba(64,197,88,0.14)]">
           <Logo size={44} pulse />
         </div>

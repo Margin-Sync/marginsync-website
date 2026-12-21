@@ -131,7 +131,7 @@ function Numbers({ stats }: { stats: Stats }) {
   ];
   return (
     <section className="px-3 py-10 sm:px-6">
-      <div {...reveal(0, "zoom")} className="ink-band mx-auto max-w-[84rem] overflow-hidden rounded-[32px] px-6 py-20 sm:px-12 sm:py-24">
+      <div {...reveal(0, "zoom")} className="ink-band mx-auto max-w-[84rem] overflow-hidden rounded-[20px] px-6 sm:rounded-[32px] py-20 sm:px-12 sm:py-24">
         <div className="mx-auto max-w-6xl">
           <h2 className="display-sm max-w-3xl text-[2.2rem] text-white sm:text-[3.2rem]">
             What people have synced so far.

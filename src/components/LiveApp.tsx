@@ -225,7 +225,7 @@ export function LiveApp() {
       )}
     <div
       ref={frame}
-      className="demo-frame relative overflow-hidden rounded-[14px] border border-line-2 bg-card"
+      className="demo-frame shot-frame relative overflow-hidden rounded-[14px] border bg-card"
       data-spotlight={spotlight ? "on" : "off"}
       style={{ height: APP_H * scale }}
     >

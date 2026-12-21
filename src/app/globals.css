@@ -242,7 +242,22 @@ html[data-theme="dark"] .theme-toggle-icon-moon {
     radial-gradient(60rem 30rem at 15% -10%, rgba(64, 197, 88, 0.18), transparent 60%),
     radial-gradient(50rem 30rem at 100% 120%, rgba(47, 179, 160, 0.14), transparent 60%),
     #0b0b0d;
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* App screenshots: an edge that holds up against the page in both themes,
+   even when the capture is scaled down to phone width. */
+.shot-frame {
+  border-color: rgba(20, 19, 26, 0.16);
+}
+html.dark .shot-frame {
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+@media (max-width: 639px) {
+  .card {
+    border-radius: 14px;
+  }
 }
 
 /* ══════════════════════════════════════════════════════════════════════════

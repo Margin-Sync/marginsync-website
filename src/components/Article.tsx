@@ -67,7 +67,7 @@ function ArticleBanner({ art }: { art: ArtKind }) {
   return (
     <div
       {...reveal(0, "zoom")}
-      className="relative mx-auto aspect-[16/9] max-w-5xl overflow-hidden rounded-[22px] sm:aspect-[2.2/1] sm:rounded-[28px]"
+      className="relative mx-auto aspect-[20/9] max-w-5xl overflow-hidden rounded-[14px] sm:rounded-[28px]"
     >
       <ArticleArt kind={art} id={`banner-${art}`} />
     </div>

@@ -74,7 +74,7 @@ function ArticleCard({ a, featured = false, index = 0 }: { a: ArticleEntry; feat
 /** The article's cover art, cropped to the card. */
 function Cover({ art, featured }: { art: ArticleEntry["art"]; featured: boolean }) {
   return (
-    <div className={`relative overflow-hidden ${featured ? "aspect-[16/9] lg:aspect-auto lg:min-h-[340px]" : "aspect-[16/9]"}`}>
+    <div className={`relative overflow-hidden ${featured ? "aspect-[20/9] lg:aspect-auto lg:min-h-[340px]" : "aspect-[20/9]"}`}>
       <div className="absolute inset-0 transition-transform duration-700 group-hover:scale-[1.03]">
         <ArticleArt kind={art} id={`card-${art}`} />
       </div>
