@@ -70,7 +70,8 @@ export const site = {
     socials: [
       { label: "X", href: "https://x.com/martinoyovo" },
       { label: "LinkedIn", href: "https://linkedin.com/in/martino-yovo" },
-      { label: "Threads", href: "https://www.threads.com/@martinoyovo" },
+      { label: "Threads", href: "https://www.threads.com/@martino.yovo" },
+      { label: "Instagram", href: "https://www.instagram.com/martino.yovo" },
     ] as { label: string; href: string }[],
   },
 
