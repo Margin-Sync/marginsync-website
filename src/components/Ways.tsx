@@ -126,24 +126,32 @@ function CopyPasteArt() {
       <Page x={22} y={20}>
         <path d="M22.6 30a9.4 9.4 0 0 1 9.4-9.4h50a9.4 9.4 0 0 1 9.4 9.4v6.6H22.6z" className="fill-[#f6c343]" />
         <Line x={32} y={48} w={48} />
-        <Line x={32} y={60} w={40} cls="fill-green" />
+        <g className="wa wa-type">
+          <Line x={32} y={60} w={40} cls="fill-green" />
+        </g>
         <Line x={32} y={72} w={44} />
         <Line x={32} y={84} w={30} />
       </Page>
       <Page x={128} y={20}>
         <text x="138" y="38" className="fill-paper" fontSize="12" fontWeight="800">N</text>
         <Line x={138} y={48} w={48} />
-        <Line x={138} y={60} w={40} cls="fill-[rgba(196,49,75,0.35)]" />
+        <g className="wa wa-stale-line">
+          <Line x={138} y={60} w={40} cls="fill-[rgba(196,49,75,0.35)]" />
+        </g>
         <Line x={138} y={72} w={44} />
         <Line x={138} y={84} w={30} />
       </Page>
-      {/* stale marker */}
-      <circle cx="194" cy="62" r="9" className="fill-danger" />
-      <path d="M190.5 58.5l7 7M197.5 58.5l-7 7" stroke="white" strokeWidth="1.8" strokeLinecap="round" />
-      {/* clipboard between */}
-      <rect x="99" y="50" width="22" height="28" rx="5" className="fill-card stroke-line-2" strokeWidth="1.2" />
-      <rect x="104" y="46" width="12" height="7" rx="2.5" className="fill-surface-2" />
-      <path d="M104 64h12M104 70h8" className="stroke-faint" strokeWidth="1.6" strokeLinecap="round" />
+      {/* stale marker: pops in after the edit, because nothing carries it over */}
+      <g className="wa wa-pop">
+        <circle cx="194" cy="62" r="9" className="fill-danger" />
+        <path d="M190.5 58.5l7 7M197.5 58.5l-7 7" stroke="white" strokeWidth="1.8" strokeLinecap="round" />
+      </g>
+      {/* clipboard between, waiting to be used again */}
+      <g className="wa wa-bob">
+        <rect x="99" y="50" width="22" height="28" rx="5" className="fill-card stroke-line-2" strokeWidth="1.2" />
+        <rect x="104" y="46" width="12" height="7" rx="2.5" className="fill-surface-2" />
+        <path d="M104 64h12M104 70h8" className="stroke-faint" strokeWidth="1.6" strokeLinecap="round" />
+      </g>
     </svg>
   );
 }
@@ -157,10 +165,14 @@ function NoPlugArt() {
 
       {/* cable and plug, reaching for a socket that isn't there */}
       <path d="M70 64h24" className="stroke-faint" strokeWidth="2.2" strokeLinecap="round" />
-      <rect x="94" y="56" width="14" height="16" rx="3.5" className="fill-surface-2 stroke-line-2" strokeWidth="1.2" />
-      <path d="M108 60.5h6M108 67.5h6" className="stroke-faint" strokeWidth="2" strokeLinecap="round" />
-      <circle cx="131" cy="64" r="9" className="fill-danger" />
-      <path d="M127.5 60.5l7 7M134.5 60.5l-7 7" stroke="white" strokeWidth="1.8" strokeLinecap="round" />
+      <g className="wa wa-plug">
+        <rect x="94" y="56" width="14" height="16" rx="3.5" className="fill-surface-2 stroke-line-2" strokeWidth="1.2" />
+        <path d="M108 60.5h6M108 67.5h6" className="stroke-faint" strokeWidth="2" strokeLinecap="round" />
+      </g>
+      <g className="wa wa-reject">
+        <circle cx="131" cy="64" r="9" className="fill-danger" />
+        <path d="M127.5 60.5l7 7M134.5 60.5l-7 7" stroke="white" strokeWidth="1.8" strokeLinecap="round" />
+      </g>
 
       {/* Apple Notes, the same tile size and shape as the automation node */}
       <rect x="150" y="36" width="56" height="56" rx="14" className="fill-card stroke-line-2" strokeWidth="1.2" />
@@ -180,10 +192,14 @@ function TapArt() {
     <svg {...svgProps}>
       {/* ripple */}
       <circle cx="100" cy="54" r="38" className="stroke-line-2" strokeWidth="1.2" strokeDasharray="3 5" />
-      <circle cx="100" cy="54" r="27" className="fill-card stroke-line-2" strokeWidth="1.2" />
-      {/* play */}
-      <path d="M94 43v22l18-11-18-11z" className="fill-[#5b5bd6]" />
+      <circle cx="100" cy="54" r="27" className="wa wa-ripple stroke-[#5b5bd6]" strokeWidth="2" />
+      <g className="wa wa-press">
+        <circle cx="100" cy="54" r="27" className="fill-card stroke-line-2" strokeWidth="1.2" />
+        {/* play */}
+        <path d="M94 43v22l18-11-18-11z" className="fill-[#5b5bd6]" />
+      </g>
       {/* pointer hand */}
+      <g className="wa wa-hand">
       <g transform="translate(110 58) scale(0.85)">
         <path
           d="M8 2c1.7 0 3 1.3 3 3v12l3-1.2c1.6-.6 3.3.4 3.6 2l.3 1.2 4.6-1.4c1.9-.6 3.8.8 3.8 2.8V30c0 6.6-5.4 12-12 12h-2c-4.3 0-8.1-2.6-9.7-6.6L.4 27.6c-.7-1.6.2-3.5 1.9-4l3.7-1V5c0-1.7 1.3-3 3-3z"
@@ -191,6 +207,7 @@ function TapArt() {
           strokeWidth="1.6"
           strokeLinejoin="round"
         />
+      </g>
       </g>
       <text x="110" y="120" textAnchor="middle" className="fill-faint" fontSize="9.5" fontWeight="500">runs only when you tap</text>
     </svg>
@@ -207,7 +224,8 @@ function FilesArt() {
   return (
     <svg {...svgProps}>
       {files.map((f, i) => (
-        <g key={i} transform={`rotate(${f.r} ${f.x + 18} ${f.y + 24})`}>
+        <g key={i} className="wa wa-drop" style={{ animationDelay: `${i * 0.22}s` }}>
+        <g transform={`rotate(${f.r} ${f.x + 18} ${f.y + 24})`}>
           <path
             d={`M${f.x} ${f.y + 6}a6 6 0 0 1 6-6h18l12 12v30a6 6 0 0 1-6 6H${f.x + 6}a6 6 0 0 1-6-6z`}
             className="fill-card stroke-line-2"
@@ -217,6 +235,7 @@ function FilesArt() {
           <text x={f.x + 18} y={f.y + 36} textAnchor="middle" className="fill-faint" fontSize="8.5" fontWeight="600">
             {f.t}
           </text>
+        </g>
         </g>
       ))}
       {/* flattened folder */}

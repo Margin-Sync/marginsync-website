@@ -393,6 +393,98 @@ html[data-theme="dark"] .flow-tag {
   50% { background-position: 100% 50%; }
 }
 
+/* ── "Other ways" drawings: short loops, started once the card is on screen ── */
+.wa {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation-duration: 5s;
+  animation-iteration-count: infinite;
+  animation-timing-function: var(--ease-out-brand);
+  animation-play-state: paused;
+}
+.is-in .wa,
+html:not(.motion) .wa {
+  animation-play-state: running;
+}
+
+/* Copy and paste: the note gets edited, the pasted copy goes stale. */
+.wa-type { transform-origin: left center; animation-name: wa-type; }
+@keyframes wa-type {
+  0%, 6% { transform: scaleX(0); }
+  26%, 90% { transform: scaleX(1); }
+  100% { transform: scaleX(0); }
+}
+.wa-stale-line { animation-name: wa-stale-line; }
+@keyframes wa-stale-line {
+  0%, 30% { opacity: 0.25; }
+  40%, 92% { opacity: 1; }
+  100% { opacity: 0.25; }
+}
+.wa-pop { animation-name: wa-pop; }
+@keyframes wa-pop {
+  0%, 34% { opacity: 0; transform: scale(0.3); }
+  42% { opacity: 1; transform: scale(1.25); }
+  48%, 90% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(0.3); }
+}
+.wa-bob { animation-name: wa-bob; }
+@keyframes wa-bob {
+  0%, 50%, 100% { transform: none; }
+  60% { transform: translateY(-4px) rotate(-4deg); }
+  70% { transform: translateY(0) rotate(3deg); }
+}
+
+/* Zapier: the plug reaches for a socket that isn't there and bounces off. */
+.wa-plug { animation-name: wa-plug; }
+@keyframes wa-plug {
+  0%, 10% { transform: translateX(0); }
+  30% { transform: translateX(11px); }
+  36% { transform: translateX(3px); }
+  44% { transform: translateX(11px); }
+  52%, 100% { transform: translateX(0); }
+}
+.wa-reject { animation-name: wa-reject; }
+@keyframes wa-reject {
+  0%, 26%, 40%, 48%, 100% { transform: scale(1); }
+  31%, 45% { transform: scale(1.3); }
+}
+
+/* Shortcuts: nothing happens until a hand taps the button. */
+.wa-hand { animation-name: wa-hand; }
+@keyframes wa-hand {
+  0%, 8% { transform: translate(26px, 22px); opacity: 0; }
+  28% { transform: translate(0, 0); opacity: 1; }
+  36% { transform: translate(-2px, -2px) scale(0.9); }
+  44% { transform: translate(0, 0); }
+  70% { transform: translate(0, 0); opacity: 1; }
+  86%, 100% { transform: translate(26px, 22px); opacity: 0; }
+}
+.wa-press { animation-name: wa-press; }
+@keyframes wa-press {
+  0%, 32%, 44%, 100% { transform: scale(1); }
+  37% { transform: scale(0.9); }
+}
+.wa-ripple { fill: none; animation-name: wa-ripple; }
+@keyframes wa-ripple {
+  0%, 35% { transform: scale(1); opacity: 0; }
+  38% { opacity: 0.6; }
+  70%, 100% { transform: scale(1.55); opacity: 0; }
+}
+
+/* Export: files drop out one by one onto a flattened folder. */
+.wa-drop { animation-name: wa-drop; }
+@keyframes wa-drop {
+  0% { transform: translateY(-34px) rotate(-10deg); opacity: 0; }
+  14% { transform: translateY(4px); opacity: 1; }
+  20%, 84% { transform: none; opacity: 1; }
+  96%, 100% { transform: translateY(10px); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wa { animation: none; }
+  .wa-ripple { opacity: 0; }
+}
+
 /* Lift on hover for cards that link somewhere. */
 .lift {
   transition:
