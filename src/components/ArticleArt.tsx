@@ -4,7 +4,7 @@
  *
  *   sync     - loose note sheets, one thread, a tidy grid of blocks
  *   api      - a closed door with a keyhole, a plug lying in front of it
- *   compare  - keys hanging from an open lock: the gold one is in it, the rest just hang
+ *   compare  - a shape-sorter: the star fits its hole, the other shapes don't
  *
  * Fixed colours (not theme tokens): it's art, and it should look the same in
  * light and dark mode. Drawn on a 1600x720 canvas and cropped to fit.
@@ -158,70 +158,69 @@ function Api() {
   );
 }
 
-/* ── Compare: a ring of keys that don't fit, one that opens the lock ─────── */
+/* ── Compare: a shape-sorter. Only the star fits. ─────────────────────── */
 
-/** A key with its bow's hole at the origin, shaft pointing along +x. */
-function Key({ fill, teeth = true }: { fill: string; teeth?: boolean }) {
-  return (
-    <g>
-      <path d="M34 -10 H214 a6 6 0 0 1 6 6 V4 H34 Z" fill={fill} stroke={INK} strokeWidth="5" strokeLinejoin="round" />
-      {teeth && (
-        <path d="M168 4 V30 H184 V4 M194 4 V22 H208 V4" fill={fill} stroke={INK} strokeWidth="5" strokeLinejoin="round" />
-      )}
-      <circle cx="18" r="40" fill={fill} stroke={INK} strokeWidth="5" />
-      <circle cx="0" r="12" fill={BG.compare} stroke={INK} strokeWidth="4" />
-    </g>
-  );
+/** A five-point star as a path, centred on (cx, cy). */
+function star(cx: number, cy: number, outer: number, inner: number) {
+  const pts: string[] = [];
+  for (let i = 0; i < 10; i++) {
+    const rad = ((i * 36 - 90) * Math.PI) / 180;
+    const r = i % 2 === 0 ? outer : inner;
+    pts.push(`${(cx + r * Math.cos(rad)).toFixed(1)} ${(cy + r * Math.sin(rad)).toFixed(1)}`);
+  }
+  return `M${pts.join(" L")} Z`;
 }
 
 function Compare() {
-  // Lock in the middle. The gold key is in the keyhole: we see its head, the
-  // shaft is inside. A ring hangs from that head with the keys that didn't
-  // fit dangling from it, the way keys hang from a front door.
-  const head = { x: 800, y: 330 };            // centre of the gold key's head
-  const hole = { x: 800, y: 340 };            // its hole: the ring passes through here
-  const ring = { x: 800, y: 402, r: 62 };     // ring centre and radius (top touches `hole`)
-  const angles = [64, 82, 100, 118];          // where the other keys hang on the ring
+  const SHADE = "#9db3d4"; // the hole, a darker blue
+  const FLOOR = 590;
   return (
     <g>
-      <circle className="art-drift" cx="1270" cy="160" r="54" fill={SUN} stroke={INK} strokeWidth="4" />
+      <circle className="art-drift" cx="1290" cy="150" r="54" fill={SUN} stroke={INK} strokeWidth="4" />
 
-      {/* the lock, popped open */}
-      <path d="M738 172 V112 a62 62 0 0 1 124 0 V134" fill="none" stroke={INK} strokeWidth="14" strokeLinecap="round" />
-      <rect x="676" y="170" width="248" height="196" rx="30" fill={CREAM} stroke={INK} strokeWidth="5" />
-      <circle cx="800" cy="248" r="15" fill={INK} />
+      {/* floor */}
+      <path d={`M120 ${FLOOR} H1480`} stroke={INK} strokeWidth="4" strokeLinecap="round" />
 
-      {/* the gold key's neck and head, coming out of the keyhole */}
-      <rect x="790" y="250" width="20" height="44" rx="4" fill={SUN} stroke={INK} strokeWidth="5" />
-      <circle cx={head.x} cy={head.y} r="38" fill={SUN} stroke={INK} strokeWidth="5" />
-      <circle cx={hole.x} cy={hole.y} r="11" fill={CREAM} stroke={INK} strokeWidth="4" />
+      {/* the board, with one star-shaped hole */}
+      <rect x="610" y="250" width="380" height={FLOOR - 250} rx="26" fill={CREAM} stroke={INK} strokeWidth="5" />
+      <path d={star(800, 400, 92, 40)} fill={SHADE} stroke={INK} strokeWidth="5" strokeLinejoin="round" />
 
-      {/* the ring and the keys that didn't fit, swaying a little */}
-      <g className="art-sway" style={{ transformOrigin: `${hole.x}px ${hole.y}px` }}>
-        {angles.map((a, i) => {
-          const rad = (a * Math.PI) / 180;
-          const x = ring.x + ring.r * Math.cos(rad);
-          const y = ring.y + ring.r * Math.sin(rad);
-          return (
-            <g key={a} transform={`translate(${x} ${y}) rotate(${a})`}>
-              <Key fill={i === 2 ? "#a9bedb" : CREAM} />
-            </g>
-          );
-        })}
-        <circle cx={ring.x} cy={ring.y} r={ring.r} fill="none" stroke={INK} strokeWidth="8" />
+      {/* the one that fits, settling into the hole */}
+      <g className="art-settle">
+        <path d={star(800, 400, 84, 36)} fill={SUN} stroke={INK} strokeWidth="5" strokeLinejoin="round" />
       </g>
-
-      {/* it clicked */}
       <g stroke={INK} strokeWidth="5" strokeLinecap="round">
-        <path d="M884 92 l26 -22" />
-        <path d="M896 132 h36" />
-        <path d="M858 66 l10 -32" />
+        <path d="M800 262 v-34" />
+        <path d="M740 276 l-20 -26" />
+        <path d="M860 276 l20 -26" />
       </g>
+
+      {/* the ones that don't, left on the floor */}
+      <rect
+        x="330"
+        y={FLOOR - 110}
+        width="110"
+        height="110"
+        rx="16"
+        fill={CREAM}
+        stroke={INK}
+        strokeWidth="5"
+        transform={`rotate(-8 385 ${FLOOR - 55})`}
+      />
+      <circle cx="510" cy={FLOOR - 52} r="52" fill={SHADE} stroke={INK} strokeWidth="5" />
+      <path
+        d={`M1110 ${FLOOR} L1180 ${FLOOR - 120} L1250 ${FLOOR} Z`}
+        fill={CREAM}
+        stroke={INK}
+        strokeWidth="5"
+        strokeLinejoin="round"
+      />
+
       {[
-        [400, 190],
-        [1180, 560],
-        [330, 560],
-        [1420, 330],
+        [300, 200],
+        [1120, 300],
+        [470, 330],
+        [1420, 420],
       ].map(([x, y]) => (
         <path key={`${x}-${y}`} d={`M${x - 12} ${y}h24M${x} ${y - 12}v24`} stroke={INK} strokeWidth="4" strokeLinecap="round" />
       ))}

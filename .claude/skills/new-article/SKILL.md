@@ -75,12 +75,18 @@ meaning second.
 reads at a glance without explanation. Test it by asking "would someone
 who hasn't read the article say what's going on?" A cover that needs a
 caption has failed.
+- Build it from simple geometry (circles, rounded rectangles, stars,
+  triangles, straight and gently curved lines). Hand-coded SVG can draw
+  those precisely; it can't fake realistic mechanical objects, which need
+  perspective and overlap to look right.
 - Worked: loose note sheets threading into a neat grid (syncing); a plug
-  in front of a closed door with a question bubble (no API); a ring of
-  keys that don't fit and a gold key in an open padlock (comparing
-  options).
-- Failed: abstract winding paths with dead-end bars. It read as a tangle
-  of lines and the owner couldn't tell what it meant.
+  in front of a closed door with a question bubble (no API); a
+  shape-sorter where only the gold star fits the hole (comparing options).
+- Failed: abstract winding paths with dead-end bars (read as a tangle of
+  lines); a key ring with keys and a padlock, redrawn three times (keys
+  fanned like spokes, a key painted across the lock, a ring that didn't
+  look like a ring). Don't draw keys, chains, hands or other objects that
+  only look right in perspective.
 
 ## 4. Add it to the article list
 

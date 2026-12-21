@@ -709,6 +709,15 @@ html:not(.motion) .fa {
   0%, 100% { transform: rotate(-4deg); }
   50% { transform: rotate(4deg); }
 }
+.art-settle {
+  transform-box: view-box;
+  transform-origin: 800px 400px;
+  animation: art-settle 5s ease-in-out infinite;
+}
+@keyframes art-settle {
+  0%, 100% { transform: translateY(-10px) rotate(-6deg); }
+  45%, 70% { transform: none; }
+}
 @media (prefers-reduced-motion: reduce) {
-  .art-float, .art-drift, .art-dash, .art-sway { animation: none; }
+  .art-float, .art-drift, .art-dash, .art-sway, .art-settle { animation: none; }
 }
