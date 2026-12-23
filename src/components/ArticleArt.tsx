@@ -5,11 +5,12 @@
  *   sync     - loose note sheets, one thread, a tidy grid of blocks
  *   api      - a closed door with a keyhole, a plug lying in front of it
  *   compare  - a shape-sorter: the star fits its hole, the other shapes don't
+ *   export   - a note sent off once in an envelope, toward a mailbox
  *
  * Fixed colours (not theme tokens): it's art, and it should look the same in
  * light and dark mode. Drawn on a 1600x720 canvas and cropped to fit.
  */
-export type ArtKind = "sync" | "api" | "compare";
+export type ArtKind = "sync" | "api" | "compare" | "export";
 
 const INK = "#1d1c1a";
 const CREAM = "#f6f1e7";
@@ -19,6 +20,7 @@ const BG: Record<ArtKind, string> = {
   sync: "#cddcc6",
   api: "#e8c1ad",
   compare: "#c4d4ea",
+  export: "#d6cde6",
 };
 
 export function ArticleArt({
@@ -55,6 +57,7 @@ export function ArticleArt({
       {kind === "sync" && <Sync />}
       {kind === "api" && <Api />}
       {kind === "compare" && <Compare />}
+      {kind === "export" && <Export />}
       <rect width="1600" height="720" filter={`url(#${grain})`} />
     </svg>
   );
@@ -238,6 +241,56 @@ function Compare() {
         [1120, 300],
         [470, 330],
         [1420, 420],
+      ].map(([x, y]) => (
+        <path key={`${x}-${y}`} d={`M${x - 12} ${y}h24M${x} ${y - 12}v24`} stroke={INK} strokeWidth="4" strokeLinecap="round" />
+      ))}
+    </g>
+  );
+}
+
+/* ── Export: one note, sealed and sent once ────────────────────────────── */
+function Export() {
+  const SHADE = "#b6a9d0"; // a darker lilac
+  const FLOOR = 600;
+  return (
+    <g>
+      <circle className="art-drift" cx="1250" cy="150" r="50" fill={SUN} stroke={INK} strokeWidth="4" />
+      <path d={`M140 ${FLOOR} H1460`} stroke={INK} strokeWidth="4" strokeLinecap="round" />
+
+      {/* the note it came from */}
+      <Sheet x={270} y={250} r={-6} header />
+
+      {/* the trail: it went one way, once */}
+      <path
+        d="M520 400 C 600 330, 680 330, 760 360"
+        fill="none"
+        stroke={INK}
+        strokeWidth="5"
+        strokeLinecap="round"
+        strokeDasharray="2 18"
+      />
+
+      {/* the envelope, in flight */}
+      <g className="art-float">
+        <g transform="rotate(-7 890 340)">
+          <rect x="780" y="270" width="220" height="140" rx="14" fill={CREAM} stroke={INK} strokeWidth="5" />
+          <path d="M786 278 L890 352 L994 278" fill="none" stroke={INK} strokeWidth="5" strokeLinejoin="round" strokeLinecap="round" />
+          <rect x="948" y="290" width="34" height="40" rx="4" fill={SUN} stroke={INK} strokeWidth="4" />
+        </g>
+      </g>
+
+      {/* the mailbox it's headed for */}
+      <rect x="1178" y="470" width="34" height={FLOOR - 470} fill={SHADE} stroke={INK} strokeWidth="5" />
+      <path d="M1080 470 V410 a115 80 0 0 1 230 0 V470 Z" fill={SHADE} stroke={INK} strokeWidth="5" strokeLinejoin="round" />
+      <path d="M1110 470 V420 a85 58 0 0 1 170 0 V470" fill="none" stroke={INK} strokeWidth="4" strokeLinejoin="round" />
+      <path d="M1330 470 V360" stroke={INK} strokeWidth="5" strokeLinecap="round" />
+      <path d="M1330 362 h52 v34 h-52 Z" fill={SUN} stroke={INK} strokeWidth="4" strokeLinejoin="round" />
+
+      {[
+        [250, 150],
+        [640, 230],
+        [1040, 200],
+        [1430, 300],
       ].map(([x, y]) => (
         <path key={`${x}-${y}`} d={`M${x - 12} ${y}h24M${x} ${y - 12}v24`} stroke={INK} strokeWidth="4" strokeLinecap="round" />
       ))}

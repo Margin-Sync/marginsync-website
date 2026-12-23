@@ -26,7 +26,17 @@ export const articles: ArticleEntry[] = [
     kind: "Guide",
     art: "sync",
     readMinutes: 3,
-    updated: "2026-12-20",
+    updated: "2026-12-22",
+  },
+  {
+    href: "/export-apple-notes-to-notion",
+    title: "Export Apple Notes to Notion for free, with Markdown",
+    summary:
+      "The free one-time move on macOS Tahoe: export notes as Markdown, import them into Notion, and know where it stops.",
+    kind: "Guide",
+    art: "export",
+    readMinutes: 3,
+    updated: "2026-12-22",
   },
   {
     href: "/apple-notes-api",
@@ -44,6 +54,6 @@ export const articles: ArticleEntry[] = [
     kind: "Comparison",
     art: "compare",
     readMinutes: 3,
-    updated: "2026-12-20",
+    updated: "2026-12-22",
   },
 ];

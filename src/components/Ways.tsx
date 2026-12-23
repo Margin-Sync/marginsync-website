@@ -32,7 +32,7 @@ const ways = [
   {
     name: "Export to files",
     verdict: "A pile of files",
-    why: "You get HTML or PDF files with no folders, loose images, and no updates.",
+    why: "One note at a time as Markdown (macOS Tahoe) or PDF, with no folders and no updates.",
     art: <FilesArt />,
   },
 ];

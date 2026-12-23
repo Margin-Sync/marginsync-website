@@ -22,6 +22,7 @@ const CARDS: [slug: string, kind: ArtKind][] = [
   ["how-to-sync-apple-notes-to-notion", "sync"],
   ["apple-notes-api", "api"],
   ["alternatives", "compare"],
+  ["export-apple-notes-to-notion", "export"],
 ];
 const PILL = `<div style="position:absolute;left:40px;bottom:36px;display:flex;align-items:center;gap:10px;padding:12px 20px 12px 16px;background:#f6f1e7;border:3px solid #1d1c1a;border-radius:999px;font:24px -apple-system,BlinkMacSystemFont,'Helvetica Neue',sans-serif;color:#1d1c1a"><svg width="28" height="28" viewBox="0 0 200 200"><path d="M 38.37 71.26 A 68.0 68.0 0 1 0 71.26 38.37" fill="none" stroke="#1d1c1a" stroke-width="19" stroke-linecap="round"/><circle cx="100" cy="100" r="21" fill="#40C558"/></svg><span style="font-weight:600">Margin</span><span style="opacity:.55">· Guides</span></div>`;
 const CHROME = process.env.CHROME ?? "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";

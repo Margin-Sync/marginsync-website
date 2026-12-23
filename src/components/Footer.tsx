@@ -46,6 +46,7 @@ export function Footer() {
                 href: "/how-to-sync-apple-notes-to-notion",
                 label: "Sync setup guide",
               },
+              { href: "/export-apple-notes-to-notion", label: "Free Markdown export" },
               { href: "/alternatives", label: "Every method compared" },
               { href: "/apple-notes-api", label: "Apple Notes API" },
             ]}

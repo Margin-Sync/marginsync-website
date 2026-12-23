@@ -58,9 +58,11 @@ export default function HowToPage() {
           </p>
           <p>
             <strong className="text-paper">Moving everything, one time.</strong>{" "}
-            Export your notes and import the files into Notion. It&apos;s free and
-            you&apos;ll be done in an afternoon. You will lose your folders, though,
-            and images end up as separate files.
+            Export your notes and import the files into Notion. On macOS Tahoe,
+            Notes can export Markdown, which Notion imports as editable pages.
+            It&apos;s free, but it goes one note at a time and your folders
+            don&apos;t come with it.{" "}
+            <A href="/export-apple-notes-to-notion">Here&apos;s how</A>.
           </p>
           <p>
             <strong className="text-paper">Keeping Notion up to date.</strong>{" "}

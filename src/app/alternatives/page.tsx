@@ -10,7 +10,7 @@ const PUBLISHED = "2026-08-03";
 
 const TITLE = "Every way to get Apple Notes into Notion, compared";
 const DESCRIPTION =
-  "Copy and paste, Zapier, Shortcuts, export, the Web Clipper and open-source scripts: what each one does with your Apple Notes, and where it stops working.";
+  "Copy and paste, Zapier, Shortcuts, Markdown export, the Web Clipper and open-source scripts: what each one does with your Apple Notes, and where it stops working.";
 
 export const metadata: Metadata = {
   ...pageMeta({ title: TITLE, description: DESCRIPTION, path: PATH, shareTitle: TITLE }),
@@ -107,18 +107,20 @@ export default function AlternativesPage() {
 
         <Part heading="Export, then import" id="export">
           <p>
-            Apple Notes can export to PDF, and other tools can produce HTML.
-            Notion imports HTML and Markdown. So you can get files out and pages
-            in, and for archiving everything at once that&apos;s a fair option.
+            Since macOS Tahoe, Apple Notes can export a note as Markdown (File →
+            Export as → Markdown), and Notion imports Markdown. That&apos;s the
+            best free way to move notes once, and the pages you get are
+            editable.{" "}
+            <A href="/export-apple-notes-to-notion">Here&apos;s how to do it step by step</A>.
+            On older versions of macOS, Notes can only export PDFs.
           </p>
           <p>
-            What you lose: your folders get flattened, some formatting gets lost
-            along the way, and images end up as separate files. Like copy and
-            paste, it&apos;s a one-time snapshot that&apos;s out of date the moment
-            you edit anything.
+            What you lose: Notes exports one note at a time, your folders
+            don&apos;t come with it, and it&apos;s a one-time snapshot. Like copy
+            and paste, it&apos;s out of date the moment you edit anything.
           </p>
           <Verdict works="partly">
-            Fine for a one-time archive if you don&apos;t need your folders. It
+            The best free option for moving notes once, on macOS Tahoe. It
             won&apos;t keep anything in sync.
           </Verdict>
         </Part>

@@ -21,6 +21,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
        lands here first, so they rank above the reference pages. */
     { path: "/how-to-sync-apple-notes-to-notion", priority: 0.8 },
     { path: "/apple-notes-api", priority: 0.8 },
+    { path: "/export-apple-notes-to-notion", priority: 0.8 },
     { path: "/alternatives", priority: 0.7 },
     { path: "/roadmap", priority: 0.6 },
     { path: "/privacy", priority: 0.3 },

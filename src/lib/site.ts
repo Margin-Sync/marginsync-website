@@ -76,5 +76,5 @@ export const site = {
   },
 
   /** How often the app syncs, stated once so the copy can't drift. */
-  syncInterval: "every 15 minutes or on your schedule",
+  syncInterval: "every hour, or as often as every 15 minutes",
 } as const;

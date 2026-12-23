@@ -18,7 +18,7 @@ export const faqItems = [
   },
   {
     q: "How is this different from exporting my notes?",
-    a: "An export gives you a folder of HTML or PDF files that's out of date as soon as it finishes. Folders get flattened and images come out as separate files. Margin keeps Notion updated, turns each note into Notion blocks, and only re-sends notes that changed.",
+    a: "An export is a one-time copy: on macOS Tahoe, Notes can export one note at a time as Markdown, and the copy is out of date as soon as you edit the note. Folders don't come with it. Margin keeps Notion updated, turns each note into Notion blocks, and only re-sends notes that changed.",
   },
   {
     q: "Can Margin change or delete my Apple Notes?",
